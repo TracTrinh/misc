@@ -8,406 +8,137 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:       #fdf6e8;
-  --bg-inner: #fef9f0;
-  --gold:     #8b6914;
-  --gold-bd:  #d4a843;
-  --sep:      #c9a96e;
-  --shadow:   rgba(100,60,10,0.10);
-  --ca:       #8b4f00;
-  --crimson:  #7b1c1d;
-  --fn-main:  'Noto Serif','Times New Roman',serif;
+:root{
+  --bg:#fdf6e8; --gold:#8b6914; --gold-bd:#d4a843; --sep:#c9a96e;
+  --line:rgba(201,169,110,.5); --sub:#8a6234; --viet:#7a5a3a;
+  --crimson:#7b1c1d; --crimson-bd:#c8a0a0;
+  --fn:'Noto Serif','Times New Roman',serif;
 }
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; }
-body {
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(212,168,67,.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 90%, rgba(158,42,43,.05) 0%, transparent 50%),
-    url('hero.png');
-  background-size: auto, auto, cover;
-  background-position: center top, center bottom, center center;
-  background-attachment: fixed, fixed, fixed;
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  font-family: var(--fn-main);
-  color: var(--ca);
-  min-height: 100vh;
-  padding: 2rem 1rem 4rem;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 20% 10%,rgba(212,168,67,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(158,42,43,.05) 0%,transparent 50%),url('hero.png');
+  background-size:auto,auto,cover;background-position:center top,center bottom,center center;
+  background-attachment:fixed,fixed,fixed;background-repeat:no-repeat;
+  font-family:var(--fn);color:#8b4f00;min-height:100vh;padding:2rem 1rem 4rem;
 }
-.page { max-width: 640px; margin: 0 auto; }
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.page{max-width:640px;margin:0 auto}
 
-/* ── Header ── */
-.header {
-  text-align: center;
-  padding: 2.6rem 2rem 2rem;
-  margin-bottom: 2.4rem;
-  position: relative;
-}
-.header::after {
-  content: '';
-  display: block;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold-bd) 20%, var(--gold-bd) 80%, transparent);
-  margin-top: 1.6rem;
-}
-.title-quote {
-  font-family: var(--fn-main);
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-  letter-spacing: .06em;
-}
+/* Header */
+.header{text-align:center;padding:2.6rem 2rem 1.4rem;margin-bottom:1.2rem}
+.header::after{content:'';display:block;height:1px;margin-top:1.4rem;background:linear-gradient(to right,transparent,var(--gold-bd) 20%,var(--gold-bd) 80%,transparent)}
+.title-quote{font-size:1.15rem;font-style:italic;color:var(--gold);letter-spacing:.06em}
 
-/* ── Accordion — native <details> ── */
-details {
-  margin-bottom: 1.1rem;
+/* Section (accordion) — mỗi mục có màu riêng qua --sec / --sec-bar */
+details{margin-bottom:.6rem}
+details.s1{--sec:#5e4308;--sec-bar:#d4a843;--title:#6b4423}
+details.s2{--sec:#1f5a55;--sec-bar:#4a978c;--title:#1f5a55}
+details.s3{--sec:#4f3280;--sec-bar:#8c70c0;--title:#4f3280}
+details.s4{--sec:#2f5a2f;--sec-bar:#6a9e6a;--title:#2f5a2f}
+details>summary{
+  list-style:none;display:flex;width:max-content;max-width:100%;min-height:44px;
+  padding:.95rem 0 .75rem .85rem;border-left:2px solid transparent;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  color:var(--gold);transition:transform .2s ease,color .2s ease,border-color .2s ease;
 }
+details>summary::-webkit-details-marker{display:none}
+details>summary:focus-visible{outline:2px solid var(--gold-bd);outline-offset:2px}
+details[open]>summary{color:var(--sec);border-left-color:var(--sec-bar)}
+.acc-label{display:flex;flex-direction:column;flex-shrink:0}
+.acc-label-main{font-size:1rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.acc-label-sub{font-size:.9rem;font-style:italic;color:var(--sub);margin-top:.2rem;white-space:nowrap}
 
-details > summary {
-  list-style: none;
-  -webkit-appearance: none;
-  display: inline-flex;
-  align-items: flex-start;
-  flex-direction: column;
-  padding: .95rem 0 .75rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  transition: padding-left .2s ease;
-}
-details > summary:hover {
-  padding-left: .5rem;
-}
-details > summary::-webkit-details-marker { display: none; }
-details > summary:focus-visible {
-  outline: 2px solid var(--gold-bd);
-  outline-offset: 2px;
-}
+.acc-panel{display:flex;flex-direction:column;padding:.6rem 0 .8rem 1.5rem}
 
-.acc-label { }
-.acc-label-main {
-  font-family: var(--fn-main);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--gold);
-  display: block;
-  transition: color .2s ease;
-  position: relative;
-  padding-bottom: .18rem;
-}
-.acc-label-main::after {
-  content: '';
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, var(--gold-bd), transparent);
-  opacity: 0;
-  transition: opacity .25s ease;
-}
-details > summary:hover .acc-label-main {
-  color: var(--gold-bd);
-}
-details > summary:hover .acc-label-main::after {
-  opacity: 1;
-}
-.acc-label-sub {
-  font-size: .85rem;
-  font-style: italic;
-  color: #9a7040;
-  letter-spacing: .03em;
-  margin-top: .2rem;
-  display: block;
-  transition: color .2s ease;
-}
-details > summary:hover .acc-label-sub {
-  color: var(--gold);
-}
+.panel-sublabel{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.9rem 0 .2rem}
+.panel-sublabel:first-child{margin-top:.2rem}
+.panel-sublabel.practice{color:var(--crimson)}
 
-/* panel */
-.acc-panel {
-  padding: .85rem 0 .3rem;
-}
+/* Item — dạng danh sách kẻ đường mảnh */
+.item{display:block;padding:.8rem .5rem;border-bottom:1px solid var(--line);transition:padding-left .2s ease,border-color .2s ease}
+.item-pali{font-size:.95rem;font-weight:500;letter-spacing:.02em;color:var(--title)}
+.item-viet{font-size:.84rem;font-style:italic;color:var(--viet);margin-top:.15rem}
+.item.practice .item-pali{color:var(--crimson)}
+.item-pali .ext{float:right;font-weight:400;color:#a8823c}
+.item:active{background:rgba(212,168,67,.12)}
 
-/* ── Card ── */
-.card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  background: var(--bg-inner);
-  border: 1px solid var(--sep);
-  border-radius: 10px;
-  padding: .85rem 1.15rem;
-  margin-bottom: .65rem;
-  box-shadow: 2px 2px 8px var(--shadow);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color .15s, box-shadow .15s, transform .1s;
-}
-.card:hover {
-  border-color: var(--gold-bd);
-  box-shadow: 2px 3px 14px rgba(100,60,10,.18);
-  transform: translateY(-1px);
-}
-.card:active { transform: translateY(0); }
-.card-text { flex: 1; }
-.card-pali {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--gold);
-  letter-spacing: .03em;
-}
-.card-viet {
-  font-size: .78rem;
-  color: #7a4f28;
-  margin-top: .15rem;
-  font-style: italic;
-}
-.card-arrow {
-  font-size: .95rem;
-  color: var(--sep);
-  flex-shrink: 0;
-}
+/* Item có nhiều dạng (Ratanasuttaṁ…) */
+.item.multi{display:flex;flex-direction:column;gap:.7rem}
+.modes{display:flex;flex-wrap:wrap;gap:.5rem}
+.mode{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;white-space:nowrap;font-size:.875rem;
+  border:1px solid var(--sep);border-radius:999px;background:var(--bg);color:var(--gold);transition:background .15s,border-color .15s}
+.mode.practice{border-color:var(--crimson-bd);background:#fff9f9;color:var(--crimson)}
+.mode:active{background:#f1dfb8}
+.mode.practice:active{background:#f5dcd8}
 
-/* card variants */
-.card.practice {
-  border-color: #c8a0a0;
-  background: linear-gradient(135deg, #fff9f9 0%, #fdf3f0 100%);
-}
-.card.practice .card-pali { color: var(--crimson); }
-.card.practice:hover { border-color: var(--crimson); }
-
-.card.study {
-  border-color: #a0bfc8;
-  background: linear-gradient(135deg, #f6fbfc 0%, #eef6f8 100%);
-}
-.card.study .card-pali { color: #1a5c55; }
-.card.study:hover { border-color: #2d8a80; }
-
-.card.book {
-  border-color: #b5afc8;
-  background: linear-gradient(135deg, #f9f7fd 0%, #f2eef8 100%);
-}
-.card.book .card-pali { color: #4a2d7a; }
-.card.book:hover { border-color: #7a5abf; }
-
-.card.qa {
-  border-color: #a0b8a0;
-  background: linear-gradient(135deg, #f6fbf6 0%, #eef5ee 100%);
-}
-.card.qa .card-pali { color: #2d5a2d; }
-.card.qa:hover { border-color: #4a8a4a; }
-
-/* sub-label inside panel */
-.panel-sublabel {
-  font-family: var(--fn-main);
-  font-size: .6rem;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: var(--gold);
-  opacity: .65;
-  margin: .9rem 0 .5rem .05rem;
-}
-.panel-sublabel:first-child { margin-top: 0; }
-
-@media (max-width: 420px) {
-  .card-pali   { font-size: .93rem; }
-  .title-quote { font-size: 1rem; }
+/* Hiệu ứng rê chuột chỉ cho thiết bị có chuột */
+@media (hover:hover){
+  details>summary:hover{color:var(--sec);transform:translateX(4px)}
+  a.item:hover{padding-left:.9rem;border-bottom-color:var(--sep)}
+  a.item.practice:hover{border-bottom-color:var(--crimson-bd)}
+  .mode:hover{border-color:var(--gold);background:#f8ecd2}
+  .mode.practice:hover{border-color:var(--crimson);background:#fbecea}
 }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <div class="header">
-    <div class="title-quote">bhāvanābhiratā hontu</div>
-  </div>
+  <div class="header"><div class="title-quote">bhāvanābhiratā hontu</div></div>
 
-  <!-- I · Pāḷi Chanting -->
-  <details>
-    <summary>
-
-      <span class="acc-label">
-        <span class="acc-label-main">Pāḷi Chanting</span>
-        <span class="acc-label-sub">Kinh tụng &amp; luyện tập</span>
-      </span>
-
-    </summary>
+  <details class="s1" open>
+    <summary><span class="acc-label"><span class="acc-label-main">Pāḷi Chanting</span><span class="acc-label-sub">Kinh tụng &amp; luyện tập</span></span></summary>
     <div class="acc-panel">
+      <div class="panel-sublabel">Kinh tụng</div>
 
-      <div class="panel-sublabel">KINH TỤNG</div>
-
-      <a class="card" href="patthana.html">
-        <div class="card-text">
-          <div class="card-pali">Paṭṭhāna — Paccayaniddeso</div>          
-		  <div class="card-viet">Duyên hệ - Diễn giải các duyên</div>
+      <div class="item multi">
+        <div><div class="item-pali">Ratanasuttaṁ</div><div class="item-viet">Kinh Châu Báu</div></div>
+        <div class="modes">
+          <a class="mode" href="rs2.html">Học thuộc</a>
+          <a class="mode" href="ratana-sutta-interlinear.html">Interlinear</a>
+          <a class="mode practice" href="Ratanasuttam_cloze.html">Điền chỗ trống · 20 kệ</a>
         </div>
-        <div class="card-arrow">→</div>
-      </a>
- <a class="card" href="Namakkara.html">
-        <div class="card-text">
-          <div class="card-pali">Mahā Namakkārapāḷi</div>          
-		  <div class="card-viet">Đại lễ kính</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-      <a class="card" href="rs2.html">
-        <div class="card-text">
-          <div class="card-pali">Ratanasuttaṁ</div>
-          <div class="card-viet">Kinh Châu Báu · bản học thuộc Pāḷi</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="card" href="bhikkhu_paccavekkhana.html">
-        <div class="card-text">
-          <div class="card-pali">Bhikkhupaccavekkhaṇā</div>
-          <div class="card-viet">Quán Tưởng Tứ Vật Dụng</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
+      <div class="item multi">
+        <div><div class="item-pali">Pubbaṇhasuttaṁ</div><div class="item-viet">Kinh Ban Mai</div></div>
+        <div class="modes"><a class="mode" href="pbs.html">Interlinear</a></div>
+      </div>
 
-      <div class="panel-sublabel">Kinh Tụng — Interlinear</div>
+      <a class="item" href="patthana.html"><div class="item-pali">Paṭṭhāna — Paccayaniddeso</div><div class="item-viet">Duyên hệ — Diễn giải các duyên</div></a>
+      <a class="item" href="Namakkara.html"><div class="item-pali">Mahā Namakkārapāḷi</div><div class="item-viet">Đại lễ kính</div></a>
+      <a class="item" href="bhikkhu_paccavekkhana.html"><div class="item-pali">Bhikkhupaccavekkhaṇā</div><div class="item-viet">Quán tưởng tứ vật dụng</div></a>
 
-      <a class="card" href="ratana-sutta-interlinear.html">
-        <div class="card-text">
-          <div class="card-pali">Ratanasuttaṁ</div>
-          <div class="card-viet">Kinh Châu Báu</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <a class="card" href="pbs.html">
-        <div class="card-text">
-          <div class="card-pali">Pubbaṇhasuttaṁ</div>
-          <div class="card-viet">Kinh Ban Mai</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <div class="panel-sublabel">Luyện Tập — Practice</div>
-
-      <a class="card practice" href="Ratanasuttam_cloze.html">
-        <div class="card-text">
-          <div class="card-pali">Ratanasuttaṁ — Điền Vào Chỗ Trống</div>
-          <div class="card-viet">Cloze exercise · 20 kệ</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <a class="card practice" href="hoc-thuoc-kinh.html">
-        <div class="card-text">
-          <div class="card-pali">Học Thuộc Kinh Pāḷi</div>
-          <div class="card-viet">Che dần chữ &amp; lặp lại ngắt quãng (SRS) · nhiều bài</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
+      <div class="panel-sublabel practice">Luyện tập</div>
+      <a class="item practice" href="hoc-thuoc-kinh.html"><div class="item-pali">Học thuộc kinh Pāḷi</div><div class="item-viet">Che dần chữ &amp; lặp lại ngắt quãng (SRS) · nhiều bài</div></a>
     </div>
   </details>
 
-  <!-- II · Học Kinh -->
-  <details>
-    <summary>
-
-      <span class="acc-label">
-        <span class="acc-label-main">Học Kinh</span>
-        <span class="acc-label-sub">Nghiên cứu văn bản</span>
-      </span>
-
-    </summary>
+  <details class="s2">
+    <summary><span class="acc-label"><span class="acc-label-main">Học Kinh</span><span class="acc-label-sub">Nghiên cứu văn bản</span></span></summary>
     <div class="acc-panel">
-
-      <a class="card study" href="kunala_jataka.html">
-        <div class="card-text">
-          <div class="card-pali">Kuṇāla Jātaka</div>
-          <div class="card-viet">Bổn Sanh số 536</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <a class="card study" href="Vattaka_Paritta.html">
-        <div class="card-text">
-          <div class="card-pali">Vattaka Paritta</div>
-          <div class="card-viet">Bổn Sanh số 5 - Paritta Chim Cút Non</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <a class="card study" href="Khandha_Paritta.html">
-        <div class="card-text">
-          <div class="card-pali">Khandha Paritta</div>
-          <div class="card-viet">Kinh Bảo Hộ Bốn Tộc Rắn</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
+      <a class="item" href="kunala_jataka.html"><div class="item-pali">Kuṇāla Jātaka</div><div class="item-viet">Bổn sanh số 536</div></a>
+      <a class="item" href="Vattaka_Paritta.html"><div class="item-pali">Vattaka Paritta</div><div class="item-viet">Bổn sanh số 5 — Paritta chim cút non</div></a>
+      <a class="item" href="Khandha_Paritta.html"><div class="item-pali">Khandha Paritta</div><div class="item-viet">Kinh bảo hộ bốn tộc rắn</div></a>
     </div>
   </details>
 
-  <!-- III · Sách -->
-  <details>
-    <summary>
-
-      <span class="acc-label">
-        <span class="acc-label-main">Sách</span>
-        <span class="acc-label-sub">Luận đề &amp; tham khảo</span>
-      </span>
-
-    </summary>
+  <details class="s3">
+    <summary><span class="acc-label"><span class="acc-label-main">Sách</span><span class="acc-label-sub">Luận đề &amp; tham khảo</span></span></summary>
     <div class="acc-panel">
-
-      <a class="card book" href="papanca.html">
-        <div class="card-text">
-          <div class="card-pali">Papañca &amp; Papañca-Saññā-Saṅkhā</div>
-          <div class="card-viet">Luận đề phân tích khái niệm</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
-      <a class="card book" href="https://dppn.bhavana.vn">
-        <div class="card-text">
-          <div class="card-pali">Dictionary of Pāli Proper Names</div>
-          <div class="card-viet">Từ điển danh từ riêng Pāli</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-<a class="card book" href="BMC/index.html">
-        <div class="card-text">
-          <div class="card-pali">Buddhist Monastic Code</div>
-          <div class="card-viet">Vinaya</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
+      <a class="item" href="papanca.html"><div class="item-pali">Papañca &amp; Papañca-Saññā-Saṅkhā</div><div class="item-viet">Luận đề phân tích khái niệm</div></a>
+	  <a class="item" href="mangala.html"><div class="item-pali">Maṅgalasutta - The 38 Blessings</div><div class="item-viet">Kinh Điềm Lành</div></a>
+      <a class="item" href="https://dppn.bhavana.vn" target="_blank" rel="noopener"><div class="item-pali">Dictionary of Pāli Proper Names<span class="ext">↗</span></div><div class="item-viet">Từ điển danh từ riêng Pāli</div></a>
+      <a class="item" href="BMC/index.html" target="_blank"><div class="item-pali">Buddhist Monastic Code<span class="ext">↗</span></div><div class="item-viet">Vinaya</div></a>
     </div>
   </details>
 
-  <!-- IV · Q&A -->
-  <details>
-    <summary>
-
-      <span class="acc-label">
-        <span class="acc-label-main">Q &amp; A</span>
-        <span class="acc-label-sub">Câu hỏi &amp; giải đáp</span>
-      </span>
-
-    </summary>
+  <details class="s4">
+    <summary><span class="acc-label"><span class="acc-label-main">Q &amp; A</span><span class="acc-label-sub">Câu hỏi &amp; giải đáp</span></span></summary>
     <div class="acc-panel">
-
-      <a class="card qa" href="qa-viewer.html">
-        <div class="card-text">
-          <div class="card-pali">Q&amp;A Viewer</div>
-          <div class="card-viet">Hỏi đáp</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </a>
-
+      <a class="item" href="qa-viewer.html"><div class="item-pali">Q&amp;A Viewer</div><div class="item-viet">Hỏi đáp</div></a>
     </div>
   </details>
 
