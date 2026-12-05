@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="description" content="Học tám cách Pāli qua những bài tụng quen, với tra chữ và bài tập dùng được offline.">
+  <title>Học Pāli qua bài tụng quen</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f7f6ef;
+  --surface: #fffdf7;
+  --ink: #212e27;
+  --muted: #535f55;
+  --line: #d9ddce;
+  --line-strong: #aab5a9;
+  --accent: #285444;
+  --accent-hover: #183e30;
+  --accent-soft: #eaf0e4;
+  --forest: #203d32;
+  --forest-deep: #183228;
+  --forest-ink: #fffdf0;
+  --forest-muted: #d2ddca;
+  --gold: #b49458;
+  --good: #22613e;
+  --good-bg: #e6f3e8;
+  --bad: #972c24;
+  --bad-bg: #fcebe4;
+  --neutral: #5b6472;
+  --case: var(--accent);
+  --case-soft: var(--accent-soft);
+  --serif: "Noto Serif", "Gentium Plus", Georgia, serif;
+  --sans: system-ui, "Segoe UI", sans-serif;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --gutter: clamp(1rem, 4.5vw, 3rem);
+  --wrap: 74rem;
+  --radius: .75rem;
+  --radius-sm: .4rem;
+  --touch: 2.75rem;
+}
+
+.nominative   { --case: #1d4ed8; --case-soft: #dbeafe; }
+.accusative   { --case: #b91c1c; --case-soft: #fee2e2; }
+.instrumental { --case: #15803d; --case-soft: #dcfce7; }
+.dative       { --case: #7e22ce; --case-soft: #f3e8ff; }
+.ablative     { --case: #c2410c; --case-soft: #ffedd5; }
+.genitive     { --case: #0f766e; --case-soft: #ccfbf1; }
+.locative     { --case: #be185d; --case-soft: #fce7f3; }
+.vocative     { --case: #6b4423; --case-soft: #efe3d3; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-width: 18rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .64; }
+a { color: var(--accent); text-underline-offset: .22em; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); line-height: 1.15; font-weight: 600; }
+h2 { font-size: clamp(1.55rem, 3.5vw, 2.05rem); }
+h3 { font-size: clamp(1.22rem, 2.8vw, 1.55rem); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1:focus { outline: none; }
+
+.wrap { width: 100%; max-width: var(--wrap); padding-inline: var(--gutter); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 2; inset: var(--s3) auto auto var(--s3); transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+.masthead { border-bottom: 1px solid var(--line); }
+.mast-inner { min-height: 4.15rem; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: var(--touch); color: var(--ink); text-decoration: none; font: 600 1.45rem var(--serif); }
+.brand-mark { position: relative; width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--forest); color: var(--forest-ink); }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; top: .52rem; width: .43rem; height: .87rem; border: 1px solid currentColor; }
+.brand-mark::before { left: .51rem; transform: skewY(12deg); border-radius: 2px 0 0 2px; }
+.brand-mark::after { right: .51rem; transform: skewY(-12deg); border-radius: 0 2px 2px 0; }
+.head-link { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--touch); color: var(--accent); text-decoration: none; font-size: .92rem; font-weight: 650; }
+.head-link:hover, .text-action:hover { text-decoration: underline; }
+.main { min-height: 70vh; }
+.eyebrow { color: var(--muted); font-size: .75rem; line-height: 1.45; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.pali { font-family: var(--serif); }
+.button {
+  min-height: var(--touch); display: inline-flex; justify-content: center; align-items: center; gap: var(--s2);
+  padding: var(--s2) var(--s4); border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--accent); font-size: .92rem; font-weight: 700; text-decoration: none;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+.button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: white; }
+.button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+.button.danger { background: var(--bad); border-color: var(--bad); color: white; }
+.button.danger:hover:not(:disabled) { background: #75241d; border-color: #75241d; }
+.text-action { min-height: var(--touch); display: inline-flex; align-items: center; background: none; border: 0; color: var(--accent); padding: 0 var(--s2); font-weight: 650; }
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.pill { color: var(--case); background: var(--case-soft); padding: .2em .58em; border-radius: var(--radius-sm); }
+.dot { width: .66rem; height: .66rem; border-radius: 50%; background: var(--case); flex: none; }
+.tag { font-size: .82rem; font-weight: 700; line-height: 1.4; }
+
+.hero { display: grid; gap: var(--s5); align-items: stretch; padding-block: clamp(2.1rem, 6vw, 4.5rem) var(--s6); }
+.hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hero h1 { font-size: clamp(2.48rem, 6.25vw, 5.1rem); letter-spacing: -.045em; line-height: 1.03; text-wrap: balance; margin-top: var(--s3); }
+.hero h1 em { display: block; color: var(--accent); font-weight: 500; }
+.hero-copy > p:not(.eyebrow) { margin-top: var(--s4); max-width: 39ch; color: var(--muted); font-size: clamp(1rem, 2.3vw, 1.1rem); }
+.hero-copy .row-actions { margin-top: var(--s5); gap: var(--s4); }
+.hero-next { font-size: .89rem; color: var(--muted); }
+.specimen {
+  margin: 0; position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4);
+  padding: clamp(1.2rem, 4vw, 2.2rem); border-radius: var(--radius);
+  color: var(--forest-ink); background: linear-gradient(135deg, var(--forest), var(--forest-deep));
+}
+.specimen::after {
+  content: ""; position: absolute; inset: -8rem -6rem auto auto; z-index: -1; width: 23rem; height: 23rem;
+  pointer-events: none; opacity: .21; border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 1.06rem, var(--gold) 1.09rem 1.13rem);
+  mask-image: linear-gradient(210deg, #000, transparent 72%);
+}
+.specimen-top { color: var(--forest-muted); border-bottom: 1px solid #688273; padding-bottom: var(--s3); }
+.specimen .pali { font-size: clamp(1.32rem, 3vw, 2rem); line-height: 1.7; font-weight: 550; }
+.specimen .pill { padding: .08em .24em; white-space: nowrap; }
+.specimen figcaption { align-self: start; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); padding-top: var(--s3); border-top: 1px solid #688273; color: var(--forest-muted); font-size: .8rem; }
+.specimen figcaption span { display: inline-flex; align-items: center; gap: var(--s2); }
+.specimen figcaption .dot { background: var(--case-soft); }
+
+.course { border-top: 1px solid var(--line); padding-block: var(--s5) var(--s7); }
+.course-heading, .panel-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3); }
+.progress-summary { display: grid; gap: var(--s1); min-width: min(100%, 11rem); text-align: left; font-size: .8rem; color: var(--muted); }
+progress { width: 100%; height: .48rem; border: 0; display: block; appearance: none; border-radius: 5rem; overflow: hidden; background: var(--line); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 5rem; }
+progress::-moz-progress-bar { background: var(--accent); }
+.stage { margin-top: var(--s5); }
+.stage-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s2) var(--s3); margin-bottom: var(--s2); color: var(--muted); font-size: .86rem; }
+.stage-heading strong { color: var(--ink); }
+.stage-grid { display: grid; gap: var(--s2); }
+.course-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s3);
+  min-width: 0; min-height: 5rem; padding: var(--s3); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); text-decoration: none; color: var(--ink);
+}
+.course-card:hover { border-color: var(--case); background: var(--case-soft); }
+.course-card.next-card { border-color: var(--accent); }
+.course-card strong { display: block; font-size: .98rem; line-height: 1.4; }
+.course-card .card-question { display: block; color: var(--muted); font-size: .82rem; margin-top: var(--s1); line-height: 1.4; }
+.card-pali { display: block; color: var(--muted); font: .94rem/1.4 var(--serif); }
+.card-arrow { display: block; color: var(--case); font-weight: 750; }
+.review-card { background: var(--accent-soft); }
+.review-mark { color: var(--accent); line-height: 1; }
+
+.home-reference { display: grid; gap: var(--s3); padding-bottom: var(--s7); }
+details.disclosure { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+details.disclosure > summary {
+  min-height: var(--touch); display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  list-style: none; color: var(--ink); cursor: pointer; font-weight: 700; padding: var(--s3) var(--s4);
+}
+summary::-webkit-details-marker { display: none; }
+.disclosure > summary::after { content: "+"; flex: none; font-size: 1.14rem; color: var(--accent); }
+.disclosure[open] > summary::after { content: "−"; }
+.disclosure[open] > summary { border-bottom: 1px solid var(--line); }
+.inside { padding: var(--s4); min-width: 0; }
+.table { border-collapse: collapse; width: 100%; text-align: left; }
+.table th, .table td { border-bottom: 1px solid var(--line); padding: var(--s2); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table th { font-size: .86rem; }
+.table td { font-family: var(--serif); }
+.sources-list { display: grid; gap: var(--s3); }
+.sources-list p { color: var(--muted); }
+.source-links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.source-links a { display: inline-flex; align-items: center; min-height: var(--touch); font-size: .88rem; }
+.cleanup { justify-self: start; color: var(--bad); }
+
+.study { padding-block: var(--s4) var(--s7); }
+.study-nav {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s2) var(--s4);
+  padding-bottom: var(--s4); color: var(--muted); font-size: .88rem;
+}
+.study-nav .row-actions { gap: var(--s2); }
+.study-hero { position: relative; padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--surface); border: 1px solid var(--line); border-top: .22rem solid var(--case); border-radius: var(--radius); }
+.study-hero h1 { font-size: clamp(2.25rem, 7vw, 4.4rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.study-hero .subtitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-bottom: var(--s2); }
+.study-hero .lead { font-size: clamp(1.12rem, 3.5vw, 1.52rem); margin-top: var(--s3); }
+.study-hero .muted { margin-top: var(--s2); }
+.study-grid { display: grid; gap: var(--s5); margin-top: var(--s5); align-items: start; min-width: 0; }
+.study-section { min-width: 0; display: grid; gap: var(--s4); }
+.study-extra { margin-top: var(--s6); }
+.section-intro { display: grid; gap: var(--s2); }
+.source-filter { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; font-size: .88rem; color: var(--muted); }
+.source-filter select { min-height: var(--touch); max-width: 100%; padding: var(--s1) var(--s2); border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius-sm); }
+.example-list { display: grid; gap: var(--s3); }
+.example, .exercise, .verse, .memory {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--s4); min-width: 0;
+}
+.example .reference, .verse .reference, .exercise .reference { color: var(--muted); font-size: .76rem; font-weight: 680; line-height: 1.45; overflow-wrap: anywhere; }
+.pali-quote { margin-block: var(--s2); color: var(--neutral); font-size: clamp(1.28rem, 3vw, 1.62rem); line-height: 1.65; overflow-wrap: anywhere; }
+.word, .pick-word, .verse-word {
+  display: inline-block; max-width: 100%; padding: .17em .28em; border: 0; border-radius: var(--radius-sm); min-height: var(--touch);
+  background: var(--case-soft); color: var(--case); font-family: inherit; font-size: inherit; font-weight: 650; line-height: 1.42;
+  text-decoration: underline dotted; text-underline-offset: .2em; overflow-wrap: anywhere;
+}
+.word:hover, .verse-word:hover, .pick-word:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.explanation { font-size: .93rem; color: var(--muted); }
+.translation { margin-top: var(--s1); }
+.translation > summary { min-height: var(--touch); display: flex; align-items: center; font-size: .88rem; font-weight: 650; color: var(--accent); cursor: pointer; }
+.translation > summary::before { content: "+"; margin-right: var(--s2); }
+.translation[open] > summary::before { content: "−"; }
+.translation p { padding-left: var(--s3); border-left: 2px solid var(--line); font-size: .96rem; }
+.empty { color: var(--muted); padding: var(--s4); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); }
+.subtopics { display: grid; gap: var(--s3); }
+.subtopics .inside { display: grid; gap: var(--s3); }
+.form-box { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.form-box h3 { font: 650 .9rem/1.3 var(--sans); margin-bottom: var(--s2); }
+.form-box p { line-height: 1.8; }
+.trap + .trap { margin-top: var(--s4); }
+.trap h3 { font: 700 1rem/1.45 var(--sans); margin-bottom: var(--s1); }
+.memory { background: var(--accent-soft); border-color: var(--line-strong); }
+.memory strong { display: block; margin-bottom: var(--s1); color: var(--accent); }
+
+.quiz-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s2); font-size: .78rem; color: var(--muted); font-weight: 700; }
+.quiz-meta + progress { margin-bottom: var(--s4); }
+.exercise fieldset { border: 0; margin: 0; min-inline-size: 0; padding: 0; }
+.exercise legend { font-weight: 700; margin-bottom: var(--s1); }
+.exercise .reference { margin-top: var(--s1); }
+.quiz-target { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: .19em; }
+.quiz-target.pill { color: var(--case); }
+.choices { display: grid; gap: var(--s2); margin-block: var(--s3); }
+.choice { display: flex; align-items: center; gap: var(--s3); min-height: var(--touch); padding: var(--s2) var(--s3); border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius-sm); cursor: pointer; }
+.choice:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.choice:hover { border-color: var(--accent); }
+.choice input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.pick-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); margin-block: var(--s3); }
+.pick-word, .verse-word { background: transparent; color: var(--ink); }
+.pick-word { padding-inline: var(--s2); text-decoration: none; border: 1px solid var(--line); }
+.pick-word[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pick-word.answer-correct, .verse-word.solved { background: var(--case-soft); color: var(--case); border-color: var(--case); }
+.ending { display: grid; gap: var(--s2); max-width: 15rem; margin-block: var(--s3); font-size: .9rem; font-weight: 650; }
+.ending input { min-height: var(--touch); width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: var(--s2) var(--s3); font: 1.25rem var(--serif); }
+.feedback { margin-block: var(--s3); padding: var(--s3); border-radius: var(--radius-sm); font-size: .92rem; }
+.feedback.correct { color: var(--good); background: var(--good-bg); }
+.feedback.incorrect { color: var(--bad); background: var(--bad-bg); }
+.feedback:not(.correct):not(.incorrect), .feedback:empty { display: none; }
+.quiz-controls { margin-top: var(--s4); }
+.score { font: 600 1.9rem/1.2 var(--serif); margin-bottom: var(--s2); }
+.done-row { margin-top: var(--s3); }
+.done-note { color: var(--good); font-weight: 700; }
+.quiz-wrap { display: grid; gap: var(--s3); }
+.verse-word { padding-inline: .2em; }
+.review-area { display: grid; gap: var(--s4); margin-top: var(--s5); max-width: 56rem; }
+.review-status { min-height: 1.5rem; color: var(--accent); font-size: .92rem; }
+.storage { padding: var(--s3) var(--gutter); background: var(--accent-soft); color: var(--ink); text-align: center; font-size: .88rem; }
+
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+.footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); min-height: 4rem; }
+.footer a { display: inline-flex; align-items: center; min-height: var(--touch); }
+dialog {
+  padding: 0; max-width: min(30rem, calc(100% - 2rem)); width: 100%; max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+}
+dialog::backdrop { background: #182c23a8; }
+.dialog-body { display: grid; gap: var(--s4); padding: var(--s5); }
+.dialog-actions { justify-content: flex-end; }
+.definition { display: grid; grid-template-columns: minmax(4rem, auto) 1fr; gap: var(--s1) var(--s3); margin: 0; }
+.definition dt { color: var(--muted); }
+.definition dd { margin: 0; overflow-wrap: anywhere; }
+.dialog-cases { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--s2); }
+.dialog-cases .button { min-width: 0; padding-inline: var(--s2); overflow-wrap: anywhere; }
+
+@media (min-width: 39rem) {
+  .stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .home-reference { width: min(100%, 47rem); }
+  .inside, .example, .exercise, .verse, .memory { padding: var(--s5); }
+}
+@media (min-width: 55rem) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--s7); padding-bottom: var(--s7); }
+  .specimen { gap: var(--s5); }
+  .stage-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .stage-grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .study-grid { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); gap: var(--s5); }
+  .study-extra { max-width: 58rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link button" href="#noi-dung">Đến nội dung</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#lo-trinh" aria-label="Pāli, về lộ trình">
+        <span class="brand-mark" aria-hidden="true"></span><span>Pāli</span>
+      </a>
+      <nav aria-label="Điều hướng chính"><a class="head-link" href="#lo-trinh">Lộ trình</a></nav>
+    </div>
+  </header>
+  <p class="storage" id="storage-notice" role="status" hidden>Tiến độ chỉ được giữ khi trang này còn mở.</p>
+  <main id="noi-dung" class="main" tabindex="-1">
+    <noscript>
+      <div class="wrap study"><h1>Học Pāli qua bài tụng quen</h1>
+        <p>Bật JavaScript trong trình duyệt để mở bài học và làm bài tập trong file này.</p></div>
+    </noscript>
+  </main>
+  <footer class="footer">
+    <div class="wrap"><span>Học Pāli qua bài tụng quen</span><a href="#nguon">Nguồn ví dụ</a></div>
+  </footer>
+  <dialog id="action-dialog" aria-labelledby="dialog-title"><div class="dialog-body"></div></dialog>
+  <script>
+"use strict";
+const sources = {
+  all: "Tất cả",
+  ratana: "Kinh Châu Báu",
+  refuge: "Quy y – Ngũ giới – Lễ Tam bảo",
+  jaya: "Kệ Khải Hoàn",
+  metta: "Rải tâm từ – Hồi hướng",
+  extra: "Ví dụ bổ sung"
+};
+
+const sourceLinks = {
+  ratana: [
+    ["Ratanasutta (Snp 2.1), bản đối chiếu SuttaCentral", "https://dhammatalks.net/suttacentral/sc2016/sc/pi/snp2.1.html"]
+  ],
+  jaya: [
+    ["Jaya Maṅgala Aṭṭha Gāthā, bản đối chiếu", "https://www.aimwell.org/jayamangala.html"]
+  ],
+  extra: [
+    ["Bhaddekarattasutta (MN 131), Pāli", "https://mail.dhammatalks.net/suttacentral/sc2016/sc/pi/mn131.html"],
+    ["Aggappasādasutta (AN 4.34), Pāli", "https://dhammatalks.net/suttacentral/sc2016/sc/pi/an4.34.html"],
+    ["Pāli Primer, Lily de Silva", "https://budsas.panha.vn/uni/u-palicb/e05.html"],
+    ["Pāli Grammar, Allan R. Bomhard · So sánh", "https://ibc-elibrary.thanhsiang.org/files/public/An%20Introductory%20Grammar%20of%20the%20Pali%20Language%20-%20Bomhard.pdf#page=136"],
+    ["Wijesekera, Syntax of the Cases in the Pali Nikayas", "https://ancient-buddhist-texts.net/Textual-Studies/Syntax-of-the-Cases/00-Case-Forms.htm"]
+  ]
+};
+
+const lessons = [
+  {
+    id: "nominative", name: "Nominative", pali: "Paṭhamā", number: 1,
+    question: "Ai hoặc điều gì được nói đến?", cue: "Nhìn xem hành động hay lời chúc đang nói về ai.",
+    translate: "Dịch tự nhiên theo chủ ngữ hoặc phần nói về chủ ngữ.",
+    forms: [["-o"], ["-ā"]],
+    other: "sabbā itthiyo · itthī (giống cái); ratanaṁ · ratana (trung tính).",
+    reminder: "Tìm người hay sự vật mà câu đang nói đến, rồi xem những chữ đi cùng.",
+    traps: [
+      ["Cùng đuôi -ā", "Sattā trong Sabbe sattā … averā hontu là chủ ngữ số nhiều. Dukkhā trong Dukkhā muccantu cho biết điều được thoát khỏi, nên là Ablative."],
+      ["Cùng một chữ paṇītaṁ", "Ở đầu kệ 6, paṇītaṁ đi với amataṁ, điều được chứng đạt (Accusative). Trong điệp khúc idampi dhamme ratanaṁ paṇītaṁ, chữ ấy đi với ratanaṁ (Nominative)."]
+    ],
+    groups: [
+      ["Chủ ngữ", "Tìm người hay sự vật mà hành động hoặc lời chúc đang nói đến.", [
+        ["n-satta","metta","Đoạn Sabbe sattā","Sabbe [[sattā]] … averā hontu.","Mong tất cả chúng sinh không có oán thù.","Sattā là đối tượng được chúc. Hontu ở số nhiều đi với nhóm này.","satta","số nhiều","đực","chúng sinh"],
+        ["n-buddha","ratana","Bhavana · Kệ 7 · Yaṁ buddhaseṭṭho","Yaṁ [[buddhaseṭṭho]] parivaṇṇayī suciṁ…","Điều thanh tịnh mà Đức Phật tối thượng đã tán thán…","Buddhaseṭṭho là người tán thán (parivaṇṇayī).","buddhaseṭṭha","số ít","đực","Đức Phật tối thượng"],
+        ["n-bhuta","ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","Sabbeva [[bhūtā]] sumanā bhavantu.","Mong tất cả chúng sinh đều hoan hỷ.","Bhūtā là chủ ngữ của lời chúc với bhavantu. Cùng chữ này ở kệ 4 là Vocative vì người nói gọi trực tiếp.","bhūta","số nhiều","đực","các chúng sinh"],
+        ["n-muni","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ","Khayaṁ virāgaṁ amataṁ paṇītaṁ, yadajjhagā [[sakyamunī]] samāhito.","Sự đoạn tận, ly tham, bất tử thù thắng mà bậc Thánh dòng Sakya với tâm định tĩnh đã chứng đạt.","Sakyamunī là người đã chứng đạt (ajjhagā).","sakyamuni","số ít","đực","bậc Thánh dòng Sakya"],
+        ["n-itthi","metta","Đoạn Sabbe sattā","Sabbā [[itthiyo]] … averā hontu.","Mong tất cả nữ giới không có oán thù.","Itthiyo là chủ ngữ. Sabbā đi theo số nhiều và giống cái của itthiyo.","itthī","số nhiều","cái","nữ giới"],
+        ["n-muninda","jaya","Jayamaṅgala Aṭṭhagāthā · Kệ 1","Dānādidhammavidhinā jitavā [[munindo]].","Bậc Chúa của các bậc hiền trí đã chiến thắng bằng pháp bố thí và các pháp lành khác.","Munindo là người đã chiến thắng (jitavā).","muninda","số ít","đực","bậc Chúa của các bậc hiền trí"]
+      ]],
+      ["Vị ngữ", "Chữ nói thêm người ấy là ai hoặc ra sao có thể cùng cách với chủ ngữ.", [
+        ["n-avera","metta","Đoạn Sabbe sattā","Sabbe sattā … [[averā]] hontu.","Mong tất cả chúng sinh không có oán thù.","Averā nói chúng sinh được mong là ra sao và đi cùng sabbe sattā ở số nhiều.","avera","số nhiều","đực","không có oán thù"],
+        ["n-paccaya","metta","Đoạn Idaṁ me puññaṁ","Idaṁ me puññaṁ nibbānassa [[paccayo]] hotu.","Mong phước này của con làm duyên cho Niết-bàn.","Paccayo nói phước này sẽ là gì. Chữ đích là paccayo.","paccaya","số ít","đực","điều kiện, duyên"],
+        ["n-panita","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ, dòng điệp khúc","Idampi dhamme ratanaṁ [[paṇītaṁ]].","Đây cũng là châu báu thù thắng nơi Pháp.","Paṇītaṁ đi với ratanaṁ trong câu giới thiệu châu báu nơi Pháp.","paṇīta","số ít","trung tính","thù thắng"],
+        ["n-bhagava","refuge","Lễ Tam bảo · Ân đức Phật","Itipi so bhagavā arahaṁ [[sammāsambuddho]]…","Đức Thế Tôn ấy là bậc A-la-hán, bậc Chánh Đẳng Giác…","Sammāsambuddho nói Đức Thế Tôn là ai.","sammāsambuddha","số ít","đực","bậc Chánh Đẳng Giác"]
+      ]]
+    ]
+  },
+  {
+    id: "accusative", name: "Accusative", pali: "Dutiyā", number: 2,
+    question: "Hành động tác động đến ai, điều gì? Đi đâu?", cue: "Tìm động từ rồi hỏi hành động hướng đến điều gì.",
+    translate: "Thường dịch trực tiếp. Khi chỉ đích đi đến, có thể dùng “đến”, “vào”.",
+    forms: [["-aṁ"], ["-e"]],
+    other: "attānaṁ · attan; ariyasaccāni · ariyasacca (trung tính số nhiều).",
+    reminder: "Hỏi hành động tác động đến ai hoặc điều gì, rồi nhìn đuôi để kiểm tra.",
+    traps: [
+      ["-aṁ cũng có thể là Nominative", "Đối chiếu amataṁ paṇītaṁ ở đầu kệ 6 với ratanaṁ paṇītaṁ ở điệp khúc. Chữ paṇītaṁ giữ nguyên dạng nhưng vai trò khác nhau."],
+      ["-e có thể là Locative", "So buddhe trong mẫu số nhiều của Accusative với buddhe trong Idampi buddhe ratanaṁ paṇītaṁ. Ở điệp khúc, buddhe nghĩa là “nơi Đức Phật”."]
+    ],
+    groups: [
+      ["Tân ngữ", "Hỏi ai hoặc điều gì được nghe, làm, thấy hay được lễ kính.", [
+        ["a-buddha","refuge","Quy y · Buddhaṁ saraṇaṁ gacchāmi","[[Buddhaṁ]] saraṇaṁ gacchāmi.","Con quy y Phật.","Buddhaṁ là bậc người tụng hướng đến để nương tựa. Cụm này còn có Accusative saraṇaṁ.","buddha","số ít","đực","Đức Phật"],
+        ["a-puja","metta","Phát nguyện · Imāya dhammānudhammapaṭipattiyā","Imāya dhammānudhammapaṭipattiyā [[Buddhaṁ]] pūjemi.","Bằng sự thực hành đúng theo Pháp này, con lễ kính Đức Phật.","Buddhaṁ là đối tượng của pūjemi, “con lễ kính”.","buddha","số ít","đực","Đức Phật"],
+        ["a-attana","metta","Đoạn Sabbe sattā","Sukhī [[attānaṁ]] pariharantu.","Mong họ an vui, gìn giữ chính mình.","Attānaṁ chỉ người được gìn giữ trong pariharantu.","attan","số ít","đực","chính mình"],
+        ["a-bhasita","ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","Athopi sakkacca suṇantu [[bhāsitaṁ]].","Và mong hãy chú tâm nghe lời được nói.","Bhāsitaṁ là điều được nghe (suṇantu).","bhāsita","số ít","trung tính","lời được nói"],
+        ["a-panita","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ, dòng đầu","Khayaṁ virāgaṁ amataṁ [[paṇītaṁ]], yadajjhagā sakyamunī samāhito.","Sự đoạn tận, ly tham, bất tử thù thắng mà bậc Thánh dòng Sakya với tâm định tĩnh đã chứng đạt.","Paṇītaṁ bổ nghĩa cho amataṁ, thuộc cụm chỉ điều đã chứng đạt.","paṇīta","số ít","trung tính","thù thắng"]
+      ]],
+      ["Đích đi đến", "Với động từ chỉ chuyển động, dạng này có thể cho biết nơi người hoặc vật hướng đến.", [
+        ["a-ratha","extra","Pāli Primer · Bài 5, bài dịch câu 21","… [[rathaṁ]] pavisanti.","… đi vào cỗ xe.","Rathaṁ là nơi các con sư tử trong câu đầy đủ đi vào (pavisanti).","ratha","số ít","đực","cỗ xe"],
+        ["a-nagara","extra","Pāli Primer · Bài 5, bài dịch câu 20","Manussā gāmehi [[nagaraṁ]] dhāvanti.","Người ta chạy từ các làng đến thành phố.","Nagaraṁ cho biết đích đến của dhāvanti.","nagara","số ít","trung tính","thành phố"]
+      ]],
+      ["Khoảng thời gian", "Cho biết hành động kéo dài bao lâu hoặc diễn ra lần thứ mấy.", [
+        ["a-cira","metta","Phát nguyện · Ciraṁ tiṭṭhatu saddhammo","[[Ciraṁ]] tiṭṭhatu saddhammo.","Mong Chánh pháp tồn tại lâu dài.","Ciraṁ dùng như trạng từ để chỉ độ lâu của tiṭṭhatu.","cira","số ít (dạng)","trung tính","lâu dài"],
+        ["a-ratti","jaya","Jayamaṅgala Aṭṭhagāthā · Kệ 2","Mārātirekam abhiyujjhita [[sabbarattiṁ]]…","Đã giao chiến suốt cả đêm, còn hơn cả Ma vương…","Sabbarattiṁ nói cuộc giao chiến dài bao lâu.","sabbaratti","số ít","cái","suốt cả đêm"]
+      ]],
+      ["Hai chữ cùng Accusative", "Một chữ chỉ người hoặc vật, chữ kia cho biết gọi, xem hoặc lấy người hay vật ấy làm gì.", [
+        ["a-sappurisa","ratana","Bhavana · Kệ 10 · Yathindakhīlo","Tathūpamaṁ [[sappurisaṁ]] vadāmi, yo ariyasaccāni avecca passati.","Ta nói bậc chân nhân thấy rõ các Thánh đế giống như vậy.","Sappurisaṁ chỉ người được nói đến. Tathūpamaṁ cho biết người ấy giống thế nào.","sappurisa","số ít","đực","bậc chân nhân"],
+        ["a-sarana","refuge","Quy y · Dhammaṁ saraṇaṁ gacchāmi","Dhammaṁ [[saraṇaṁ]] gacchāmi.","Con nương tựa Pháp.","Saraṇaṁ cho biết người tụng lấy Pháp làm nơi nương tựa.","saraṇa","số ít","trung tính","nơi nương tựa"]
+      ]]
+    ]
+  },
+  {
+    id: "locative", name: "Locative", pali: "Sattamī", number: 3,
+    question: "Ở đâu? Khi nào? Đối với ai?", cue: "Tìm nơi, lúc hoặc người mà lời nói hướng đến.",
+    translate: "Có thể dịch “ở”, “trong”, “nơi”, “lúc” hoặc “đối với”.",
+    forms: [["-e","-asmiṁ","-amhi"], ["-esu"]],
+    other: "disāya · disā (giống cái); tasmiṁ · ta (đại từ).",
+    reminder: "Đọc cả cụm để biết chữ ấy chỉ nơi, thời điểm hay đối tượng.",
+    traps: [
+      ["-e có thể là Accusative số nhiều", "Buddhe trong Idampi buddhe ratanaṁ paṇītaṁ chỉ nơi. Hãy đọc chữ đi cùng trước khi chọn cách."],
+      ["-āya và -iyā có thể gặp ở nhiều cách", "Puratthimāya disāya chỉ hướng đông, còn imāya paṭipattiyā là “bằng sự thực hành này”. Hai cụm có chức năng khác nhau."]
+    ],
+    groups: [
+      ["Nơi chốn hoặc phương hướng", "Tìm chỗ, cõi hoặc hướng đang được nói đến.", [
+        ["l-anta","ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","Yānīdha bhūtāni samāgatāni, bhummāni vā yāni va [[antalikkhe]].","Những chúng sinh tụ hội ở đây, dù trên đất hay trong hư không.","Antalikkhe chỉ nơi các chúng sinh hiện diện.","antalikkha","số ít","trung tính","trong hư không"],
+        ["l-sagga","ratana","Bhavana · Kệ 5 · Yaṁ kiñci vittaṁ","[[Saggesu]] vā yaṁ ratanaṁ paṇītaṁ.","Hay bất cứ châu báu thù thắng nào ở các cõi trời.","Saggesu chỉ nơi có châu báu và có đuôi số nhiều -esu.","sagga","số nhiều","đực","ở các cõi trời"],
+        ["l-buddha","ratana","Bhavana · Kệ 5 · Yaṁ kiñci vittaṁ","Idampi [[buddhe]] ratanaṁ paṇītaṁ.","Đây cũng là châu báu thù thắng nơi Đức Phật.","Buddhe mang nghĩa “nơi Đức Phật” trong điệp khúc.","buddha","số ít","đực","nơi Đức Phật"],
+        ["l-disa","metta","Rải tâm từ theo phương hướng","Puratthimāya [[disāya]] … sabbe sattā averā hontu.","Ở phương Đông, mong tất cả chúng sinh không có oán thù.","Disāya đi với puratthimāya để chỉ phương hướng đang rải tâm từ.","disā","số ít","cái","ở phương hướng"],
+        ["l-sangha","ratana","Bhavana · Kệ 9 · Ye suppayuttā","Idampi [[saṅghe]] ratanaṁ paṇītaṁ.","Đây cũng là châu báu thù thắng nơi Tăng.","Saṅghe chỉ nơi nhận ra châu báu.","saṅgha","số ít","đực","nơi Tăng"]
+      ]],
+      ["Thời điểm hoặc phạm vi", "Một cụm mang Locative có thể cho biết lúc xảy ra hoặc phạm vi của điều được nói đến.", [
+        ["l-samaya","extra","Công thức mở kinh · Tasmiṁ samaye (§4.5)","Tasmiṁ [[samaye]]…","Vào lúc ấy…","Samaye nói sự việc xảy ra lúc nào. Tasmiṁ, “ấy”, đi cùng cách với samaye.","samaya","số ít","đực","vào thời điểm"],
+        ["l-paccuppanna","extra","Bhaddekarattasutta · MN 131","Evaṁ kho, bhikkhave, paccuppannesu [[dhammesu]] na saṁhīrati.","Này các tỳ-kheo, như vậy vị ấy không bị cuốn đi trong các pháp hiện tại.","Dhammesu ở số nhiều, cùng với paccuppannesu để chỉ phạm vi các pháp hiện tại. Đây là ví dụ mở rộng từ “khi nào” sang “trong phạm vi nào”.","dhamma","số nhiều","đực","trong các pháp"]
+      ]],
+      ["Đối tượng tôn kính hoặc tin tưởng", "Tìm điều mà sự kính trọng hoặc niềm tin hướng đến.", [
+        ["l-dhamma","metta","Phát nguyện · Ciraṁ tiṭṭhatu saddhammo","[[Dhamme]] hontu sagāravā.","Mong họ kính trọng Pháp.","Dhamme là đối tượng của lòng tôn kính trong sagāravā.","dhamma","số ít","đực","đối với Pháp"],
+        ["l-pasanna","extra","Aggappasādasutta · AN 4.34","Ye, bhikkhave, [[buddhe]] pasannā, agge te pasannā.","Này các tỳ-kheo, ai có lòng tin nơi Phật thì có lòng tin nơi bậc tối thượng.","Buddhe cho biết niềm tin của họ hướng đến ai, theo chữ pasannā.","buddha","số ít","đực","nơi Đức Phật"]
+      ]],
+      ["Người nhận trong kệ", "Một số câu kệ dùng Locative cho người nhận sự cúng dường.", [
+        ["l-etesu","ratana","Bhavana · Kệ 8 · Ye puggalā","[[Etesu]] dinnāni mahapphalāni.","Vật dâng đến những vị ấy có quả lớn.","Etesu chỉ các vị nhận vật dâng (dinnāni).","eta","số nhiều","đực","đến những vị ấy"],
+        ["l-brahma","jaya","Mahājayamaṅgala Gāthā · Jayanto","Suyiṭṭhaṁ [[brahmacārisu]].","Được cúng dường tốt đẹp đến các bậc sống Phạm hạnh.","Brahmacārisu chỉ các vị nhận cúng dường. Câu tụng dùng -isu, dạng thường gặp ngoài câu kệ là -īsu.","brahmacārī","số nhiều","đực","đến các bậc sống Phạm hạnh"]
+      ]]
+    ]
+  },
+  {
+    id: "instrumental", name: "Instrumental", pali: "Tatiyā", number: 4,
+    question: "Bằng gì? Bởi ai? Với ai?", cue: "Tìm phương tiện, cách làm hoặc người thực hiện.",
+    translate: "Có thể dịch “bằng”, “nhờ”, “bởi”, “với” hay “do”.",
+    forms: [["-ena"], ["-ehi","-ebhi"]],
+    other: "samādhinā · samādhi (mẫu -i); manasā · manas; paṭipattiyā · paṭipatti (giống cái).",
+    reminder: "Ở kệ 6 nhớ “tena dhammena”, ở kệ 7 nhớ “samādhinā tena”: Pháp thì na đứng đầu, Định thì Định đứng đầu.",
+    traps: [
+      ["-ehi và -ebhi cũng có thể là Ablative", "Vātehi ở kệ 10 cho biết thứ tác động lên cột trụ. Trong rukkhehi oruhanti (Pāli Primer, bài 5, câu 14), rukkhehi cho biết nơi đi xuống từ đó."],
+      ["Một câu quen có nhiều cách phân tích", "Đọc thêm · Trong evaṁ me sutaṁ, me chỉ người nghe. Chữ me có thể được phân tích là Instrumental hoặc Genitive."]
+    ],
+    groups: [
+      ["Công cụ hoặc phương tiện", "Hỏi điều gì được dùng để làm việc đang nói tới.", [
+        ["i-sacca","ratana","Bhavana · Kệ 5 · Yaṁ kiñci vittaṁ, điệp khúc","Etena [[saccena]] suvatthi hotu.","Do sự thật này, mong được an lành.","Saccena nêu điều làm cơ sở cho lời chúc, cùng với etena.","sacca","số ít","trung tính","do sự thật"],
+        ["i-patipatti","metta","Phát nguyện · Imāya dhammānudhammapaṭipattiyā","Imāya [[dhammānudhammapaṭipattiyā]] Buddhaṁ pūjemi.","Bằng sự thực hành đúng theo Pháp này, con lễ kính Đức Phật.","Dhammānudhammapaṭipattiyā cho biết người tụng lễ kính bằng cách thực hành.","dhammānudhammapaṭipatti","số ít","cái","bằng sự thực hành đúng theo Pháp"],
+        ["i-manas","ratana","Bhavana · Kệ 9 · Ye suppayuttā","Ye suppayuttā [[manasā]] daḷhena, nikkāmino gotamasāsanamhi.","Những vị tinh cần với tâm kiên cố, không còn dục vọng trong giáo pháp Gotama.","Manasā cùng với daḷhena nêu tâm kiên cố mà các vị dùng để tinh cần.","manas","số ít","trung tính","với tâm"],
+        ["i-vidhi","jaya","Jayamaṅgala Aṭṭhagāthā · Kệ 1","[[Dānādidhammavidhinā]] jitavā munindo.","Bậc Chúa của các bậc hiền trí đã chiến thắng bằng pháp bố thí và các pháp lành khác.","Đuôi -inā trong vidhinā cho biết phương pháp chiến thắng.","dānādidhammavidhi","số ít","đực","bằng phương pháp bố thí và các pháp khác"]
+      ]],
+      ["Người hoặc vật thực hiện", "Trong lời diễn đạt bị động, hỏi hành động được thực hiện bởi ai hoặc do vật gì.", [
+        ["i-bhagava","refuge","Lễ Tam bảo · Ân đức Pháp","Svākkhāto [[bhagavatā]] dhammo.","Pháp được Đức Thế Tôn khéo thuyết.","Bhagavatā chỉ người đã thuyết Pháp.","bhagavant","số ít","đực","bởi Đức Thế Tôn"],
+        ["i-vinnu","refuge","Lễ Tam bảo · Ân đức Pháp","Paccattaṁ veditabbo [[viññūhi]].","Được người có trí tự mình biết rõ.","Viññūhi chỉ những người biết rõ.","viññū","số nhiều","đực","bởi những người có trí"],
+        ["i-vata","ratana","Bhavana · Kệ 10 · Yathindakhīlo","Yathindakhīlo pathavissito siyā, catubbhi [[vātehi]] asampakampiyo.","Như cột trụ cắm vào đất, không bị bốn luồng gió lay động.","Vātehi chỉ các luồng gió có thể tác động lên cột trụ.","vāta","số nhiều","đực","bởi các luồng gió"]
+      ]],
+      ["So sánh ngang bằng", "Với sama hoặc samo, tìm người hay điều dùng làm chuẩn so sánh.", [
+        ["i-tatha","ratana","Bhavana · Kệ 5 · Yaṁ kiñci vittaṁ","Na no samaṁ atthi [[tathāgatena]].","Không có gì ngang bằng Như Lai.","Tathāgatena là bậc được đem ra so sánh với samaṁ.","tathāgata","số ít","đực","ngang với Như Lai"],
+        ["i-dhamma","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ","Na tena [[dhammena]] samatthi kiñci.","Không có gì ngang bằng Pháp ấy.","Dhammena làm chuẩn so sánh với sama, nằm trong samatthi.","dhamma","số ít","đực","ngang với Pháp"],
+        ["i-samadhi","ratana","Bhavana · Kệ 7 · Yaṁ buddhaseṭṭho","[[Samādhinā]] tena samo na vijjati.","Không tìm thấy gì ngang với định ấy.","Samādhinā làm chuẩn so sánh với samo.","samādhi","số ít","đực","ngang với định"]
+      ]],
+      ["Cách thức hoặc thời điểm thích hợp", "Cụm từ có thể chỉ việc được làm theo cách nào hoặc đúng lúc nào.", [
+        ["i-dhammaraja","metta","Phát nguyện · Rājā rakkhatu dhammena","Rājā rakkhatu [[dhammena]], attanova pajaṁ pajaṁ.","Mong vua bảo hộ từng người dân đúng theo Pháp, như con mình.","Dhammena nêu cách vua bảo hộ dân.","dhamma","số ít","đực","đúng theo Pháp"],
+        ["i-kalena","metta","Phát nguyện · Ciraṁ tiṭṭhatu saddhammo","… [[kālena]], sammā devo pavassatu.","Mong trời mưa thuận, đúng thời.","Kālena chỉ lúc thích hợp, “đúng thời”.","kāla","số ít","đực","đúng thời"]
+      ]],
+      ["Đi cùng", "Các chữ như saddhiṁ hoặc saha có thể đi cùng Instrumental để chỉ bạn đồng hành.", [
+        ["i-saddhim","extra","Pāli Primer · Bài 5, bài dịch câu 28","… [[sahāyakehi]] saddhiṁ pabbataṁ āruhanti.","… cùng các bạn leo lên núi.","Sahāyakehi đi với saddhiṁ, cho biết ai đi cùng.","sahāyaka","số nhiều","đực","cùng các bạn"],
+        ["i-saha","extra","Pāli Primer · Bài 5, bài dịch câu 17","Makkaṭo [[puttena]] saha rukkhaṁ āruhati.","Con khỉ leo lên cây cùng con của nó.","Puttena đi với saha, cho biết ai leo cùng.","putta","số ít","đực","cùng với con"]
+      ]]
+    ]
+  },
+  {
+    id: "genitive", name: "Genitive", pali: "Chaṭṭhī", number: 5,
+    question: "Của ai? Thuộc về ai?", cue: "Tìm người sở hữu hoặc quan hệ giữa hai chữ.",
+    translate: "Thường có thể dịch bằng “của”.",
+    forms: [["-assa"], ["-ānaṁ"]],
+    other: "bhagavato · bhagavant; mama và me · đại từ ngôi thứ nhất.",
+    reminder: "Khi gặp -assa hoặc -ānaṁ, hãy hỏi “của ai?” và thử đối chiếu với “cho ai?”.",
+    traps: [
+      ["Dative có cùng dạng", "Sugatassa sāvakā là “đệ tử của Đức Thiện Thệ”. Sabbasattānaṁ trong bhājemi là “chia cho tất cả chúng sinh”."],
+      ["Đọc thêm · Nghĩa của me và lokassa", "Me trong Idaṁ me puññaṁ là “của con”. Trong te sabbe me samaṁ, nghĩa của me còn tùy cách phân tích. Lokassa trong anuttaraṁ puññakkhettaṁ lokassa có thể hiểu là Genitive hoặc Dative."]
+    ],
+    groups: [
+      ["Sở hữu hoặc quan hệ", "Hỏi người, vật hoặc điều đang nói đến thuộc về ai, hay có quan hệ với ai.", [
+        ["g-sugata","ratana","Bhavana · Kệ 8 · Ye puggalā","Te dakkhiṇeyyā [[sugatassa]] sāvakā.","Các đệ tử của Đức Thiện Thệ ấy đáng được cúng dường.","Sugatassa trả lời “các đệ tử của ai?”.","sugata","số ít","đực","của Đức Thiện Thệ"],
+        ["g-bhagava","refuge","Lễ Tam bảo · Ân đức Tăng","Suppaṭipanno [[bhagavato]] sāvakasaṅgho.","Tăng chúng đệ tử của Đức Thế Tôn đã khéo thực hành.","Bhagavato chỉ vị mà Tăng chúng làm đệ tử.","bhagavant","số ít","đực","của Đức Thế Tôn"],
+        ["g-me","metta","Hồi hướng · Idaṁ me puññaṁ","Idaṁ [[me]] puññaṁ āsavakkhayāvahaṁ hotu.","Mong phước này của con đưa đến sự đoạn tận các lậu hoặc.","Me đi với puññaṁ và trả lời “phước của ai?”.","ahaṁ","số ít","đại từ, không phân giống","của con"],
+        ["g-mama","metta","Hồi hướng · Mama puññabhāgaṁ","[[Mama]] puññabhāgaṁ sabbasattānaṁ bhājemi.","Con chia phần phước của con cho tất cả chúng sinh.","Mama đi với puññabhāgaṁ, chỉ người có phần phước.","ahaṁ","số ít","đại từ, không phân giống","của con"],
+        ["g-raja","metta","Phát nguyện · Sabbe saddhammarājassa","Sabbe [[saddhammarājassa]] ñatvā dhammaṁ sukhāvahaṁ, pāpuṇantu…","Mong tất cả, sau khi hiểu Pháp đem lại an vui của bậc vua Chánh pháp, đạt đến…","Saddhammarājassa cho biết Pháp ấy là của ai.","saddhammarāja","số ít","đực","của bậc vua Chánh pháp"]
+      ]],
+      ["Toàn thể và bộ phận", "Dạng này có thể đứng bên từ chỉ một phần để cho biết phần đó thuộc toàn thể nào.", [
+        ["g-masa","ratana","Ratanasutta · Snp 2.1, ngoài kệ 3–10 · Vanappagumbe, tách cụm gimhānamāse","[[Gimhānaṁ]] māse…","Vào tháng của mùa nóng…","Gimhānaṁ là phần Genitive số nhiều trong cụm gimhānamāse. Māse cho biết “vào tháng”, còn gimhānaṁ xác định tháng của mùa nào.","gimha","số nhiều","đực","của mùa nóng"]
+      ]],
+      ["Người thực hiện đi với phân từ", "Giống như “bởi ai”, cách dùng này xuất hiện trong một số cấu trúc với quá khứ phân từ.", [
+        ["g-sata","ratana","Bhavana · Kệ 8 · Ye puggalā","Ye puggalā aṭṭha [[sataṁ]] pasatthā.","Tám bậc được các bậc chân nhân tán thán.","Sataṁ đi với pasatthā và cho biết ai tán thán.","sant","số nhiều","đực","bởi các bậc chân nhân"]
+      ]]
+    ]
+  },
+  {
+    id: "dative", name: "Dative", pali: "Catutthī", number: 6,
+    question: "Cho ai? Để làm gì?", cue: "Tìm người nhận hoặc mục đích.",
+    translate: "Có thể dịch “cho”, “đến”, “để”.",
+    forms: [["-āya","-assa"], ["-ānaṁ"]],
+    other: "te · đại từ ngôi thứ hai; tassa · ta (đại từ).",
+    reminder: "Đọc quanh chữ mang -assa hay -ānaṁ để tìm người nhận hoặc mục đích.",
+    traps: [
+      ["Dative và Genitive có thể trùng đuôi", "Sabbasattānaṁ chỉ người nhận trong bhājemi. Còn bhagavato trong bhagavato sāvakasaṅgho chỉ quan hệ “đệ tử của Đức Thế Tôn”."],
+      ["Đọc thêm · Có nhiều cách hiểu", "Mānusiyā pajāya ở kệ 4 có thể hiểu là Dative hoặc Locative. Nibbānassa paccayo có thể hiểu là Dative hoặc Genitive."]
+    ],
+    groups: [
+      ["Người nhận", "Hỏi phần được chia hay lời chúc hướng đến ai.", [
+        ["d-satta","metta","Hồi hướng · Mama puññabhāgaṁ","Mama puññabhāgaṁ [[sabbasattānaṁ]] bhājemi.","Con chia phần phước của con cho tất cả chúng sinh.","Sabbasattānaṁ cho biết ai nhận phần phước.","sabbasatta","số nhiều","đực","cho tất cả chúng sinh"],
+        ["d-te","jaya","Jayamaṅgala Aṭṭhagāthā · Điệp khúc","Taṁ tejasā bhavatu [[te]] jayamaṅgalāni.","Nhờ oai lực ấy, mong bạn được những điều chiến thắng và an lành.","Te cho biết người nhận lời chúc.","tvaṁ","số ít","đại từ, không phân giống","cho bạn"],
+        ["d-nara","extra","Pāli Primer · Bài 5, ví dụ 1","Dhīvaro [[narāya]] macchaṁ āharati.","Người đánh cá mang một con cá cho người đàn ông.","Narāya cho biết ai là người nhận cá.","nara","số ít","đực","cho người đàn ông"]
+      ]],
+      ["Đối tượng kính lễ với namo", "Tìm người được hướng lời kính lễ đến sau namo.", [
+        ["d-tassa","refuge","Bài kính lễ · Namo tassa","Namo tassa bhagavato arahato [[sammāsambuddhassa]].","Đảnh lễ Đức Thế Tôn, bậc A-la-hán, bậc Chánh Đẳng Giác ấy.","Sammāsambuddhassa là một phần của cụm gọi bậc được kính lễ.","sammāsambuddha","số ít","đực","đến bậc Chánh Đẳng Giác"],
+        ["d-buddha","extra","Công thức kính lễ · Ví dụ ở mục 4.5","Namo [[buddhāya]].","Đảnh lễ Đức Phật.","Buddhāya là bậc được kính lễ, có đuôi -āya ở mẫu giống đực -a.","buddha","số ít","đực","đến Đức Phật"]
+      ]],
+      ["Mục đích", "Tìm lợi ích hay kết quả mà hành động hướng đến.", [
+        ["d-hita","ratana","Ratanasutta · Snp 2.1, ngoài kệ 3–10 · Vanappagumbe","Tathūpamaṁ dhammavaraṁ adesayi, nibbānagāmiṁ paramaṁ [[hitāya]].","Ngài dạy Pháp tối thắng ví như thế, dẫn đến Niết-bàn, vì lợi ích cao nhất.","Hitāya cho biết mục đích hay lợi ích của việc thuyết Pháp.","hita","số ít","trung tính","vì lợi ích"],
+        ["d-bahu","extra","Công thức bahujanahitāya bahujanasukhāya · Ví dụ ở mục 4.5","[[Bahujanahitāya]] bahujanasukhāya…","Vì lợi ích, vì an vui của nhiều người…","Bahujanahitāya nêu lợi ích mà việc làm hướng đến.","bahujanahita","số ít","trung tính","vì lợi ích của nhiều người"]
+      ]]
+    ]
+  },
+  {
+    id: "ablative", name: "Ablative", pali: "Pañcamī", number: 7,
+    question: "Từ đâu? Khỏi điều gì?", cue: "Tìm nơi bắt đầu, điều rời khỏi hoặc nguyên nhân.",
+    translate: "Có thể dịch “từ”, “khỏi”, “vì”, “hơn” hoặc “đến tận”, tùy câu.",
+    forms: [["-ā","-asmā","-amhā"], ["-ehi","-ebhi"]],
+    other: "tasmā · ta (đại từ); sampattito · sampatti, dạng -to.",
+    reminder: "Với muccantu, hãy hỏi “thoát khỏi điều gì?” rồi xét chữ đứng cạnh.",
+    traps: [
+      ["-ā cũng có thể là Nominative hoặc Vocative", "Dukkhā muccantu là “thoát khỏi khổ”. Sattā trong Sabbe sattā là chủ ngữ. Bhūtā trong bhūtā nisāmetha là tiếng gọi."],
+      ["-ehi cũng có thể là Instrumental", "Rukkhehi trong rukkhehi oruhanti nghĩa là “từ trên cây”. Vātehi ở kệ 10 cho biết tác động của các luồng gió."]
+    ],
+    groups: [
+      ["Thoát hoặc tránh khỏi", "Tìm điều người ta thoát khỏi, từ bỏ hoặc tránh xa.", [
+        ["ab-dukkha","metta","Rải tâm từ · Dukkhā muccantu","[[Dukkhā]] muccantu.","Mong họ thoát khỏi khổ đau.","Muccantu là “mong thoát khỏi”. Dukkhā nêu điều được thoát khỏi.","dukkha","số ít","trung tính","khỏi khổ đau"],
+        ["ab-pana","refuge","Ngũ giới · Giới thứ nhất","[[Pāṇātipātā]] veramaṇī sikkhāpadaṁ samādiyāmi.","Con thọ trì điều học tránh xa sự sát sinh.","Pāṇātipātā nêu hành vi cần tránh, đi cùng veramaṇī.","pāṇātipāta","số ít","đực","tránh xa sự sát sinh"],
+        ["ab-marana","metta","Phát nguyện · Addhā imāya paṭipattiyā","Addhā imāya paṭipattiyā [[jāti-jarā-byādhi-maraṇamhā]] parimuccissāmi.","Nhờ sự thực hành này, chắc chắn con sẽ thoát khỏi sinh, già, bệnh, chết.","Cụm kết thúc bằng -amhā cho biết những gì người tụng sẽ thoát khỏi.","jāti-jarā-byādhi-maraṇa","số ít","trung tính","khỏi sinh, già, bệnh, chết"],
+        ["ab-sampatti","metta","Rải tâm từ · Yathāladdhasampattito","[[Yathāladdhasampattito]] mā vigacchantu.","Mong họ đừng lìa xa những gì tốt đẹp đã có được.","Dạng -to đứng với vigacchantu để nêu điều có thể bị lìa xa.","yathāladdhasampatti","số ít","cái","khỏi sự tốt đẹp đã có"]
+      ]],
+      ["Điểm xuất phát hoặc nguồn gốc", "Hỏi chuyển động bắt đầu từ đâu hoặc một điều sinh ra từ gì.", [
+        ["ab-grama","extra","Pāli Primer · Bài 5, bài dịch câu 20","Manussā [[gāmehi]] nagaraṁ dhāvanti.","Người ta chạy từ các làng đến thành phố.","Gāmehi chỉ điểm xuất phát. Nagaraṁ mới là đích đến.","gāma","số nhiều","đực","từ các làng"],
+        ["ab-tanha","extra","Pháp Cú · Kệ 216","[[Taṇhāya]] jāyatī soko.","Do ái mà sầu sinh.","Taṇhāya nêu nguồn sinh ra sầu.","taṇhā","số ít","cái","do ái"]
+      ]],
+      ["Nguyên nhân", "Hỏi vì sao việc đang nói đến xảy ra hoặc được khuyên làm.", [
+        ["ab-tasma","ratana","Bhavana · Kệ 4 · Tasmā hi bhūtā","[[Tasmā]] hi bhūtā nisāmetha sabbe.","Vì thế, hỡi tất cả chúng sinh, hãy lắng nghe.","Tasmā dùng như “vì thế”, nối lời nhắc với nội dung trước đó.","ta","số ít","trung tính","vì thế"],
+        ["ab-tasma2","ratana","Bhavana · Kệ 4 · Tasmā hi bhūtā, dòng cuối","[[Tasmā]] hi ne rakkhatha appamattā.","Vì thế, hãy bảo vệ họ một cách chuyên tâm.","Tasmā trở lại ở dòng cuối để nêu lý do cho lời dặn bảo vệ.","ta","số ít","trung tính","vì thế"]
+      ]],
+      ["Giới hạn với yāva", "Trong các cụm dưới đây, yāva đi với dạng Ablative để chỉ giới hạn xa nhất.", [
+        ["ab-bhava","metta","Rải tâm từ · Uddhaṁ yāva bhavaggā","Uddhaṁ yāva [[bhavaggā]] ca, adho yāva avīcito.","Lên trên đến tận cõi cao nhất, xuống dưới đến tận Avīci.","Bhavaggā nêu giới hạn cao nhất trong cụm uddhaṁ yāva.","bhavagga","số ít","trung tính","đến tận cõi cao nhất"],
+        ["ab-avici","metta","Rải tâm từ · Uddhaṁ yāva bhavaggā","Uddhaṁ yāva bhavaggā ca, adho yāva [[avīcito]].","Lên trên đến tận cõi cao nhất, xuống dưới đến tận Avīci.","Avīcito nêu giới hạn thấp nhất trong cụm adho yāva.","avīci","số ít","đực","đến tận Avīci"]
+      ]],
+      ["So sánh hơn", "Trong một số câu so sánh, dạng Ablative đứng ở phía sau ý “hơn”.", [
+        ["ab-suta","extra","Bomhard · Ngữ pháp Pāli, phần so sánh","Sīlaṁ eva [[sutā]] seyyo.","Giới hạnh tốt hơn sự học hỏi.","Sutā chỉ điều đem ra so sánh với giới hạnh. Seyyo cho biết ý “tốt hơn”.","suta","số ít","trung tính","hơn sự học hỏi"],
+        ["ab-patali","extra","Bomhard · Ngữ pháp Pāli, phần so sánh","Mādhurā [[pāṭaliputtakehi]] abhirūpā.","Người Mādhura đẹp hơn người Pāṭaliputta.","Pāṭaliputtakehi là nhóm đem ra so sánh. Trong câu này, đuôi -ehi được phân tích là Ablative.","pāṭaliputtaka","số nhiều","đực","hơn người Pāṭaliputta"]
+      ]]
+    ]
+  },
+  {
+    id: "vocative", name: "Vocative", pali: "Ālapana", number: 8,
+    question: "Đang gọi ai?", cue: "Tìm lời gọi trực tiếp người đang nghe.",
+    translate: "Có thể dùng “này”, “hỡi”, “bạch” hoặc xưng hô tự nhiên.",
+    forms: [["-a"], ["-ā"]],
+    other: "bhikkhave · bhikkhu; bhante và bhadante là cách xưng hô kính trọng.",
+    reminder: "Nếu người nói gọi thẳng người nghe, hãy kiểm tra Vocative.",
+    traps: [
+      ["-ā có thể giống Nominative số nhiều", "Bhūtā trong kệ 3 là chủ ngữ của lời chúc bhavantu. Trong kệ 4, bhūtā là lời gọi, vì nisāmetha nói trực tiếp với các chúng sinh."],
+      ["Đọc thêm · Khi tách lời gọi", "Dấu phẩy giúp người đọc hiện nay nhận ra lời gọi. Ngôi của động từ và ngữ cảnh mới cho biết lời nói đang hướng đến ai."]
+    ],
+    groups: [
+      ["Gọi trực tiếp người nghe", "Nhìn xem người nói đang gọi ai rồi nói với họ điều gì.", [
+        ["v-bhuta","ratana","Bhavana · Kệ 4 · Tasmā hi bhūtā","Tasmā hi [[bhūtā]] nisāmetha sabbe.","Vì thế, hỡi tất cả chúng sinh, hãy lắng nghe.","Bhūtā gọi những chúng sinh đang nghe. Nisāmetha là lời bảo trực tiếp ở ngôi thứ hai.","bhūta","số nhiều","đực","hỡi các chúng sinh"],
+        ["v-bhikkhu","extra","Bhaddekarattasutta · MN 131","Evaṁ kho, [[bhikkhave]], paccuppannesu dhammesu na saṁhīrati.","Này các tỳ-kheo, như vậy vị ấy không bị cuốn đi trong các pháp hiện tại.","Bhikkhave là cách Đức Phật gọi những vị tỳ-kheo đang nghe.","bhikkhu","số nhiều","đực","này các tỳ-kheo"],
+        ["v-bhante","extra","Bhaddekarattasutta · MN 131","“Evaṁ, [[bhante]]”ti kho te bhikkhū bhagavato paccassosuṁ.","“Thưa vâng, bạch Thế Tôn”, các vị tỳ-kheo đáp lời.","Bhante là cách các tỳ-kheo xưng hô trực tiếp với Đức Phật.","bhavant (dạng xưng hô)","số ít","đực","bạch ngài"],
+        ["v-bhadante","extra","Bhaddekarattasutta · MN 131","“[[Bhadante]]”ti te bhikkhū bhagavato paccassosuṁ.","“Bạch Thế Tôn”, các vị tỳ-kheo thưa đáp.","Bhadante là tiếng thưa trực tiếp, một dạng xưng hô kính trọng.","bhavant (dạng xưng hô)","số ít","đực","bạch ngài"]
+      ]]
+    ]
+  }
+];
+
+const reviews = [
+  {
+    id: "on-tap-1", name: "Ôn tập 1", count: 3,
+    lines: [
+      ["Kinh Châu Báu · Bhavana · Kệ 3 · Yānīdha bhūtāni",
+        "Yānīdha [[bhūtāni|nominative|Bhūtāni chỉ các chúng sinh tụ hội.]] samāgatāni, bhummāni vā yāni va [[antalikkhe|locative|Antalikkhe chỉ nơi hiện diện.]]; sabbeva bhūtā sumanā bhavantu, athopi sakkacca suṇantu [[bhāsitaṁ|accusative|Bhāsitaṁ là điều được nghe.]]."],
+      ["Kinh Châu Báu · Bhavana · Kệ 6 · Khayaṁ virāgaṁ",
+        "Khayaṁ virāgaṁ amataṁ [[paṇītaṁ|accusative|Paṇītaṁ đi với amataṁ, điều đã chứng đạt.]], yadajjhagā sakyamunī samāhito. Idampi [[dhamme|locative|Dhamme chỉ nơi có châu báu.]] ratanaṁ [[paṇītaṁ|nominative|Paṇītaṁ đi với ratanaṁ trong câu giới thiệu châu báu nơi Pháp.]]."]
+    ]
+  },
+  {
+    id: "on-tap-2", name: "Ôn tập 2", count: 6,
+    lines: [
+      ["Kinh Châu Báu · Bhavana · Kệ 8 · Ye puggalā",
+        "Te dakkhiṇeyyā [[sugatassa|genitive|Sugatassa chỉ vị mà họ làm đệ tử.]] [[sāvakā|nominative|Sāvakā nói các vị ấy là ai.]], etesu dinnāni mahapphalāni. Idampi [[saṅghe|locative|Saṅghe cho biết nơi có châu báu.]] ratanaṁ paṇītaṁ, etena [[saccena|instrumental|Saccena chỉ sự thật làm cơ sở cho lời chúc.]] suvatthi hotu."],
+      ["Hồi hướng · Mama puññabhāgaṁ",
+        "[[Mama|genitive|Mama xác định phần phước của ai.]] [[puññabhāgaṁ|accusative|Puññabhāgaṁ là điều được chia.]] [[sabbasattānaṁ|dative|Sabbasattānaṁ chỉ người nhận phần phước.]] bhājemi."]
+    ]
+  },
+  {
+    id: "on-tap-tong", name: "Ôn tập tổng", count: 8,
+    lines: [
+      ["Kinh Châu Báu · Bhavana · Kệ 4 · Tasmā hi bhūtā",
+        "[[Tasmā|ablative|Tasmā nêu lý do, “vì thế”.]] hi [[bhūtā|vocative|Bhūtā là lời gọi trực tiếp.]] nisāmetha sabbe, [[mettaṁ|accusative|Mettaṁ là điều được thực hành trong mettaṁ karotha.]] karotha mānusiyā pajāya; divā ca ratto ca haranti ye baliṁ, tasmā hi ne rakkhatha appamattā."],
+      ["Kinh Châu Báu · Bhavana · Kệ 8 · Ye puggalā",
+        "Te dakkhiṇeyyā [[sugatassa|genitive|Sugatassa trả lời “đệ tử của ai?”.]] [[sāvakā|nominative|Sāvakā nói các vị ấy là ai.]], etesu dinnāni mahapphalāni. Idampi [[saṅghe|locative|Saṅghe chỉ nơi có châu báu.]] ratanaṁ paṇītaṁ, etena [[saccena|instrumental|Saccena chỉ sự thật làm cơ sở cho lời chúc.]] suvatthi hotu."],
+      ["Hồi hướng · Mama puññabhāgaṁ",
+        "Mama puññabhāgaṁ [[sabbasattānaṁ|dative|Sabbasattānaṁ cho biết ai nhận phước.]] bhājemi."]
+    ]
+  }
+];
+const lessonsById = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
+const reviewsById = Object.fromEntries(reviews.map(review => [review.id, review]));
+const roadmap = [
+  "nominative", "accusative", "locative", "on-tap-1",
+  "instrumental", "genitive", "dative", "on-tap-2",
+  "ablative", "vocative", "on-tap-tong"
+].map(id => lessonsById[id] || reviewsById[id]);
+
+const examplesById = Object.fromEntries(lessons.flatMap(lesson =>
+  lesson.groups.flatMap(([use, description, examples]) =>
+    examples.map(([id, source, reference, pali, vi, why, stem, number, gender, gloss]) => [
+      id, { id, source, reference, pali, vi, why, stem, number, gender, gloss, use, lesson }
+    ])
+  )
+));
+
+const marked = text => text.replace(/\[\[([^\]]+)\]\]/gu, "‹$1›");
+const firstTarget = text => text.match(/\[\[([^\]]+)\]\]/u)[1];
+const findQuestions = {
+  nominative: [
+    ["ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","[[Sabbeva]] [[bhūtā]] [[sumanā]] bhavantu.","Trong sabbeva, phần sabbe đi với bhūtā, chỉ tất cả chúng sinh. Sumanā nói họ được mong là vui lòng."],
+    ["metta","Phát nguyện · Ciraṁ tiṭṭhatu saddhammo","Ciraṁ tiṭṭhatu [[saddhammo]].","Saddhammo là điều được mong tồn tại lâu dài."]
+  ],
+  accusative: [
+    ["refuge","Quy y · Buddhaṁ saraṇaṁ gacchāmi","[[Buddhaṁ]] [[saraṇaṁ]] gacchāmi.","Buddhaṁ là bậc mà người tụng hướng đến. Saraṇaṁ là nơi nương tựa."],
+    ["metta","Rải tâm từ · Sabbe sattā","Sukhī [[attānaṁ]] pariharantu.","Attānaṁ chỉ người được gìn giữ. Sukhī nói về những người được chúc an vui."]
+  ],
+  locative: [
+    ["ratana","Bhavana · Kệ 5 · Yaṁ kiñci vittaṁ, dòng điệp khúc","Idampi [[buddhe]] ratanaṁ paṇītaṁ.","Buddhe cho biết nơi có châu báu."],
+    ["metta","Rải tâm từ theo phương hướng","[[Puratthimāya]] [[disāya]] … sabbe sattā averā hontu.","Cả tính từ puratthimāya và danh từ disāya đi cùng nhau để chỉ hướng đông."]
+  ],
+  instrumental: [
+    ["ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ, điệp khúc","[[Etena]] [[saccena]] suvatthi hotu.","Etena đi cùng saccena để diễn đạt “do sự thật này”."],
+    ["refuge","Lễ Tam bảo · Ân đức Pháp","Svākkhāto [[bhagavatā]] dhammo.","Bhagavatā chỉ người đã thuyết Pháp."]
+  ],
+  genitive: [
+    ["ratana","Bhavana · Kệ 8 · Ye puggalā","Te dakkhiṇeyyā [[sugatassa]] sāvakā.","Sugatassa chỉ vị mà họ làm đệ tử."],
+    ["metta","Hồi hướng · Mama puññabhāgaṁ","[[Mama]] puññabhāgaṁ sabbasattānaṁ bhājemi.","Mama chỉ chủ sở hữu phần phước. Sabbasattānaṁ chỉ người nhận phần phước."]
+  ],
+  dative: [
+    ["metta","Hồi hướng · Mama puññabhāgaṁ","Mama puññabhāgaṁ [[sabbasattānaṁ]] bhājemi.","Sabbasattānaṁ chỉ người nhận phần phước."],
+    ["refuge","Bài kính lễ · Namo tassa","Namo [[tassa]] [[bhagavato]] [[arahato]] [[sammāsambuddhassa]].","Cả bốn chữ cùng xác định bậc được kính lễ sau namo."]
+  ],
+  ablative: [
+    ["metta","Rải tâm từ · Dukkhā muccantu","[[Dukkhā]] muccantu.","Dukkhā là điều được thoát khỏi."],
+    ["metta","Rải tâm từ · Uddhaṁ yāva bhavaggā","Uddhaṁ yāva [[bhavaggā]] ca, adho yāva [[avīcito]].","Cả hai chữ nêu giới hạn trong hai cụm yāva."]
+  ],
+  vocative: [
+    ["ratana","Bhavana · Kệ 4 · Tasmā hi bhūtā","Tasmā hi [[bhūtā]] nisāmetha [[sabbe]].","Bhūtā và sabbe cùng tạo lời gọi “hỡi tất cả chúng sinh”."],
+    ["extra","Bhaddekarattasutta · MN 131","“Evaṁ, [[bhante]]”ti kho te bhikkhū bhagavato paccassosuṁ.","Bhante là lời thưa hướng đến bậc đang nghe."]
+  ]
+};
+
+// Each list states which source occurrences to reuse, in learning order.
+const drillExamples = {
+  nominative: ["n-satta","n-buddha","n-avera","n-panita","n-itthi","n-bhagava","n-muni"],
+  accusative: ["a-puja","a-attana","a-bhasita","a-ratha","a-ratti","a-panita","a-sappurisa"],
+  locative: ["l-anta","l-sagga","l-buddha","l-disa","l-dhamma","l-etesu","l-samaya"],
+  instrumental: ["i-sacca","i-patipatti","i-bhagava","i-dhamma","i-samadhi","i-saha","i-vata"],
+  genitive: ["g-sugata","g-bhagava","g-me","g-mama","g-raja","g-sata","g-sugata"],
+  dative: ["d-satta","d-te","d-tassa","d-nara","d-hita","d-bahu","d-buddha"],
+  ablative: ["ab-dukkha","ab-pana","ab-marana","ab-grama","ab-tasma","ab-avici","ab-bhava"],
+  vocative: ["v-bhuta","v-bhikkhu","v-bhante","v-bhadante","v-bhikkhu","v-bhuta","v-bhante"]
+};
+
+const useChoices = ["Chủ ngữ", "Vị ngữ", "Tân ngữ", "Người nhận", "Khoảng thời gian",
+  "Công cụ hoặc phương tiện", "So sánh ngang bằng", "Sở hữu hoặc quan hệ", "Nguyên nhân",
+  "Gọi trực tiếp người nghe", "Nơi chốn hoặc phương hướng", "Đích đi đến"];
+
+const meaningDistractors = {
+  nominative: ["trong hư không","không có dục vọng","những bậc được lễ kính"],
+  accusative: ["tất cả chúng sinh","đối với Pháp","lời chúc an lành"],
+  locative: ["từ cõi trời","nhờ sự thật này","suốt cả đêm"],
+  instrumental: ["nơi Đức Phật","sự an vui","đến các bậc sống Phạm hạnh"],
+  genitive: ["bởi Đức Thế Tôn","cho người đang nghe","ở nơi hội họp"],
+  dative: ["lời chúc của bạn","từ những người có trí","sau khi hành lễ"],
+  ablative: ["ở cõi thấp nhất","nhờ sự giúp đỡ","quả của việc làm"],
+  vocative: ["do các vị tỳ-kheo","của bậc Đạo sư","cho những người đang nghe"]
+};
+
+const confusableCases = {
+  nominative: ["accusative","vocative","ablative"],
+  accusative: ["nominative","locative","dative"],
+  locative: ["accusative","instrumental","dative"],
+  instrumental: ["ablative","locative","genitive"],
+  genitive: ["dative","instrumental","locative"],
+  dative: ["genitive","locative","accusative"],
+  ablative: ["instrumental","nominative","locative"],
+  vocative: ["nominative","ablative","accusative"]
+};
+
+const endingDrills = {
+  nominative: [0,0,1,0],
+  accusative: [0,0,1,0],
+  locative: [0,0,1,0],
+  instrumental: [0,0,1,1],
+  genitive: [0,0,1,0],
+  dative: [0,0,1,0],
+  ablative: [0,2,1,0],
+  vocative: [0,0,1,0]
+};
+
+function optionsFor(answer, candidates, slot) {
+  const choices = [...new Set(candidates)].filter(value => value !== answer).slice(0, 2);
+  choices.splice(slot % (choices.length + 1), 0, answer);
+  return choices;
+}
+
+function exampleQuestion(type, id, slot, allowed = lessons) {
+  const ex = examplesById[id];
+  const { lesson, use, gloss } = ex;
+  const base = { source: ex.source, reference: ex.reference, snippet: marked(ex.pali), why: ex.why };
+  if (type === "case") {
+    const order = confusableCases[lesson.id];
+    const available = allowed.map(item => item.id);
+    const candidates = order.filter(id => available.includes(id)).concat(available).map(id => lessonsById[id].name);
+    return { ...base, type: "choice", label: "Chữ được đánh dấu thuộc cách nào?",
+      answer: lesson.name, options: optionsFor(lesson.name, candidates, slot) };
+  }
+  if (type === "use") {
+    const candidates = lesson.groups.map(group => group[0]).concat(useChoices);
+    return { ...base, type: "choice", targetCase: lesson.id, label: "Chữ được đánh dấu có vai trò gì trong câu?",
+      answer: use, options: optionsFor(use, candidates, slot) };
+  }
+  const candidates = drillExamples[lesson.id].map(key => examplesById[key].gloss);
+  return { ...base, type: "choice", label: "Chọn nghĩa của chữ được đánh dấu trong câu.",
+    answer: gloss, options: optionsFor(gloss, candidates.concat(meaningDistractors[lesson.id]), slot) };
+}
+
+function endingQuestion(lesson, variant) {
+  const [number, form] = endingDrills[lesson.id].slice(variant * 2, variant * 2 + 2);
+  const answer = lesson.forms[number][form];
+  const model = "buddh" + answer.slice(1);
+  const base = variant ? "saṅgh" : "dhamm";
+  const label = lesson.id === "dative" && !variant
+    ? "Theo mẫu Namo buddhāya, điền đuôi cho câu kính lễ Pháp."
+    : `Theo mẫu ${model}, điền đuôi ${lesson.name} ${number ? "số nhiều" : "số ít"}.`;
+  const snippet = lesson.id === "dative" && !variant ? "Namo dhamm___" : base + "___";
+  return { type: "ending", label, snippet, answer, reference: "Bảng mẫu giống đực -a",
+    why: `Dùng cùng đuôi ${answer} như ${model}, thành ${base + answer.slice(1)}.` };
+}
+
+function findQuestion(lesson, variant) {
+  const [source, reference, snippet, why] = findQuestions[lesson.id][variant];
+  return { type: "find", source, reference, snippet, why,
+    label: `Bấm vào tất cả các chữ thuộc ${lesson.name}.` };
+}
+
+function lessonQuestions(lesson) {
+  const keys = drillExamples[lesson.id];
+  const questions = [
+    findQuestion(lesson, 0), exampleQuestion("use", keys[0], 1), exampleQuestion("meaning", keys[1], 2),
+    findQuestion(lesson, 1), exampleQuestion("use", keys[2], 0), exampleQuestion("meaning", keys[3], 1),
+    endingQuestion(lesson, 0), exampleQuestion("use", keys[4], 2), exampleQuestion("meaning", keys[5], 0),
+    endingQuestion(lesson, 1), exampleQuestion("use", keys[6], 1)
+  ];
+  if (lesson.number === 2) {
+    questions.push(
+      { ...exampleQuestion("use", "n-avera", 1), recap: true },
+      { ...exampleQuestion("meaning", "n-itthi", 2), recap: true }
+    );
+  }
+  if (lesson.number > 2) {
+    const seen = lessons.slice(0, lesson.number);
+    const earlier = lessons.slice(0, lesson.number - 1);
+    const previous = earlier.at(-1);
+    const older = earlier.at(-2);
+    questions.push(
+      { ...exampleQuestion("case", drillExamples[previous.id][4], 1, seen), recap: true },
+      { ...exampleQuestion("case", drillExamples[older.id][2], 2, seen), recap: true }
+    );
+  }
+  return questions;
+}
+
+const reviewDrills = {
+  "on-tap-1": ["n-muni","a-bhasita","l-disa","a-panita","l-anta","n-avera",
+    "a-sappurisa","l-sagga","n-panita","a-attana","n-bhagava","l-etesu"],
+  "on-tap-2": ["i-dhamma","g-sugata","d-satta","l-etesu","n-muninda","a-puja",
+    "d-tassa","g-me","i-bhagava","l-buddha","a-panita","n-panita"],
+  "on-tap-tong": ["v-bhuta","ab-dukkha","n-buddha","a-bhasita","l-dhamma","g-bhagava",
+    "d-te","i-samadhi","ab-avici","v-bhikkhu","a-panita","n-panita"]
+};
+
+function reviewQuestions(review) {
+  const allowed = lessons.slice(0, review.count);
+  return reviewDrills[review.id].map((id, index) => exampleQuestion("case", id, index, allowed));
+}
+const main = document.querySelector("main");
+const storageNotice = document.querySelector("#storage-notice");
+const dialog = document.querySelector("#action-dialog");
+const dialogBody = dialog.querySelector(".dialog-body");
+const storageKey = "pali1:progress:v1";
+const validIds = new Set(roadmap.map(item => item.id));
+const exerciseStates = new Map();
+const lessonFilters = new Map();
+const verseAnswers = new Map();
+let storageAvailable = true;
+let completed = loadProgress();
+let dialogTrigger = null;
+let currentRoute = "";
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/gu, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+}
+const h = escapeHtml;
+
+function loadProgress() {
+  let raw;
+  try {
+    raw = window.localStorage.getItem(storageKey) || "[]";
+    window.localStorage.setItem(storageKey, raw);
+  } catch {
+    storageAvailable = false;
+    return new Set();
+  }
+  try {
+    const saved = JSON.parse(raw);
+    return new Set(Array.isArray(saved) ? saved.filter(id => validIds.has(id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveProgress() {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify([...completed]));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  storageNotice.hidden = storageAvailable;
+}
+
+function routeLink(id, label, classes = "button") {
+  return `<a class="${classes}" href="#${id}">${label}</a>`;
+}
+
+function renderSourceLinks(id) {
+  const links = sourceLinks[id] || [];
+  if (!links.length) return "";
+  return `<div class="source-links">${links.map(([label, url]) =>
+    `<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)} <span aria-hidden="true">↗</span></a>`
+  ).join("")}</div>`;
+}
+
+function sourceReference(source, reference) {
+  return h(source ? `${sources[source]} · ${reference}` : reference);
+}
+
+function nextItem() {
+  return roadmap.find(item => !completed.has(item.id)) || roadmap.at(-1);
+}
+
+function formToken(lesson, suffix, stem = "buddh") {
+  return `<span class="pill ${lesson.id} pali">${stem}${suffix.slice(1)}</span>`;
+}
+
+function courseCard(item, next) {
+  const isReview = !item.number;
+  const done = completed.has(item.id);
+  return `<a class="course-card ${isReview ? "review-card" : item.id}${next === item.id && !done ? " next-card" : ""}"
+      href="#${item.id}"${next === item.id && !done ? ' aria-current="step"' : ""}>
+    ${isReview ? '<span class="review-mark" aria-hidden="true">↺</span>' : '<span class="dot" aria-hidden="true"></span>'}
+    <span><strong>${item.name}</strong>
+      ${isReview ? "" : `<span class="card-pali" lang="pi">${item.pali}</span>`}
+      <span class="card-question">${item.question || `Ôn ${item.count} cách`}</span></span>
+    ${done ? '<span class="card-arrow" aria-label="Đã hoàn thành">✓</span>' : '<span class="card-arrow" aria-hidden="true">›</span>'}
+  </a>`;
+}
+
+function renderHome() {
+  const target = nextItem();
+  const phases = [
+    ["Ba cách đầu", roadmap.slice(0, 4)],
+    ["Ba cách tiếp theo", roadmap.slice(4, 8)],
+    ["Hai cách cuối", roadmap.slice(8)]
+  ];
+  main.innerHTML = `
+    <div class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Biến cách danh từ</p>
+          <h1 id="page-title" tabindex="-1">Học Pāli qua <em>bài tụng quen</em></h1>
+          <p>Học từng cách một. Học xong một bài, làm bài tập, rồi sang bài tiếp.</p>
+          <div class="row-actions">
+            ${routeLink(target.id, 'Học tiếp <span aria-hidden="true">→</span>', "button primary")}
+            <span class="hero-next">${target.number ? `Bài ${target.number} · ` : ""}${target.name}</span>
+          </div>
+        </div>
+        <figure class="specimen">
+          <div class="specimen-top eyebrow">Kinh Châu Báu · Kệ 3</div>
+          <p class="pali" lang="pi">
+            Yānīdha <span class="pill nominative">bhūtāni</span> samāgatāni,<br>
+            bhummāni vā yāni va <span class="pill locative">antalikkhe</span>.
+          </p>
+          <figcaption>
+            <span class="nominative"><i class="dot" aria-hidden="true"></i>Nominative</span>
+            <span class="locative"><i class="dot" aria-hidden="true"></i>Locative</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="course" aria-labelledby="course-title">
+        <div class="course-heading">
+          <h2 id="course-title">Lộ trình học</h2>
+          <div class="progress-summary">
+            <span>${completed.size} / ${roadmap.length} mục hoàn thành</span>
+            <progress value="${completed.size}" max="${roadmap.length}" aria-label="Tiến độ lộ trình"></progress>
+          </div>
+        </div>
+        ${phases.map(([label, items], index) => `
+          <section class="stage">
+            <div class="stage-heading"><strong>Chặng ${index + 1}</strong><span>${label}</span></div>
+            <div class="stage-grid${items.length === 3 ? " three" : ""}">
+              ${items.map(item => courseCard(item, target.id)).join("")}
+            </div>
+          </section>`).join("")}
+      </section>
+      <section class="home-reference" aria-label="Tra cứu và tiến độ">
+        <details class="disclosure">
+          <summary><span>8 cách của mẫu <span class="pali" lang="pi">buddha</span> ở số ít</span></summary>
+          <div class="inside">
+            <table class="table"><thead><tr><th scope="col">Cách</th><th scope="col">Dạng số ít</th></tr></thead>
+              <tbody>${lessons.map(lesson => `<tr><th scope="row">${lesson.name}</th><td lang="pi">
+                ${lesson.forms[0].map(suffix => formToken(lesson, suffix)).join(" ")}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+        </details>
+        <details class="disclosure" id="source-details">
+          <summary>Nguồn ví dụ</summary>
+          <div class="inside sources-list">
+            <div><strong>Kinh Châu Báu</strong><p>Bản Bhavana, kệ 3–10. Kệ 3 bắt đầu bằng Yānīdha bhūtāni.</p>${renderSourceLinks("ratana")}</div>
+            <div><strong>Rải tâm từ – Hồi hướng</strong><p>Bản tụng người học thuộc, theo tài liệu bàn giao.</p></div>
+            <div><strong>Quy y – Ngũ giới – Lễ Tam bảo</strong><p>Các đoạn tụng quen theo tài liệu bàn giao.</p></div>
+            <div><strong>Kệ Khải Hoàn</strong><p>Jayamaṅgala Aṭṭhagāthā và câu Jayanto được ghi trong tài liệu bàn giao.</p>${renderSourceLinks("jaya")}</div>
+            <div><strong>Ví dụ bổ sung</strong><p>Nguồn và vị trí cụ thể có ghi trên từng ví dụ. Các liên kết đối chiếu mở khi có mạng.</p>${renderSourceLinks("extra")}</div>
+          </div>
+        </details>
+        <button class="text-action cleanup" type="button" data-action="confirm-reset">Xóa tiến độ</button>
+      </section>
+    </div>`;
+}
+
+function studyNav(item) {
+  const index = roadmap.indexOf(item);
+  return `<nav class="study-nav" aria-label="Điều hướng bài học">
+    ${routeLink("lo-trinh", '← Lộ trình', "head-link")}
+    <div class="row-actions">
+      ${index > 0 ? routeLink(roadmap[index - 1].id, "← Bài trước") : ""}
+      ${index < roadmap.length - 1 ? routeLink(roadmap[index + 1].id, "Bài sau →") : ""}
+    </div>
+  </nav>`;
+}
+
+function lessonHeading(lesson) {
+  return `<header class="study-hero ${lesson.id}">
+    <div class="subtitle">
+      <span class="eyebrow">Bài ${lesson.number}/8</span>
+      <span class="pill tag pali" lang="pi">${lesson.pali}</span>
+    </div>
+    <h1 id="page-title" tabindex="-1">${lesson.name}</h1>
+    <p class="lead">${h(lesson.question)}</p>
+    <p class="muted">${h(lesson.translate)}</p>
+  </header>`;
+}
+
+function disclosure(title, html, extra = "") {
+  return `<details class="disclosure" ${extra}><summary><span>${title}</span></summary><div class="inside">${html}</div></details>`;
+}
+
+function renderLesson(lesson) {
+  const selectedSource = lessonFilters.get(lesson.id) || "all";
+  main.innerHTML = `<div class="wrap study ${lesson.id}">
+    ${studyNav(lesson)}
+    ${lessonHeading(lesson)}
+    <div class="study-grid">
+      <section class="study-section" aria-labelledby="lesson-examples-title">
+        <div class="panel-heading">
+          <h2 id="lesson-examples-title">Ví dụ</h2>
+          <label class="source-filter">Nguồn
+            <select id="example-source">
+              ${Object.entries(sources).filter(([id]) => id !== "extra").map(([id, label]) =>
+                `<option value="${id}"${id === selectedSource ? " selected" : ""}>${h(label)}</option>`
+              ).join("")}
+            </select>
+          </label>
+        </div>
+        <div id="lesson-examples" class="study-section"></div>
+      </section>
+      <section class="study-section" aria-labelledby="short-title">
+        <h2 id="short-title">Kiểm tra nhanh</h2>
+        <div id="short-quiz" class="quiz-wrap"></div>
+      </section>
+    </div>
+    <div class="study-section study-extra">
+      ${disclosure("Xem các đuôi của mẫu <span class=\"pali\" lang=\"pi\">buddha</span>", `
+        <div class="form-box">
+          ${lesson.forms.map((suffixes, index) => `<div><h3>${index ? "Số nhiều" : "Số ít"}</h3>
+            <p lang="pi">${suffixes.map(suffix => formToken(lesson, suffix)).join(" ")}</p>
+            <p class="muted" lang="pi">${suffixes.join(", ")}</p></div>`).join("")}
+        </div><p class="explanation"><strong>Gặp trong bài</strong> · ${h(lesson.other)}</p>`)}
+      ${disclosure("Bẫy dễ nhầm và đọc thêm", lesson.traps.map(([title, note]) =>
+        `<article class="trap"><h3>${h(title)}</h3><p>${h(note)}</p></article>`
+      ).join(""))}
+      ${disclosure("Bộ bài tập đầy đủ", '<div id="full-quiz" class="quiz-wrap"></div>', 'id="full-disclosure"')}
+      <div class="memory"><strong>Ghi nhớ</strong><p>${h(lesson.reminder)}</p></div>
+    </div>
+  </div>`;
+  renderExamples(lesson, selectedSource);
+  document.querySelector("#example-source").addEventListener("change", event => {
+    lessonFilters.set(lesson.id, event.target.value);
+    renderExamples(lesson, event.target.value);
+  });
+  renderLessonQuizzes(lesson, "short");
+}
+
+function renderExamples(lesson, source) {
+  const container = document.querySelector("#lesson-examples");
+  const groups = lesson.groups.map(([use, description, entries]) => ({
+    use, description, examples: entries.map(([id]) => examplesById[id]).filter(ex => source === "all" || ex.source === source)
+  })).filter(group => group.examples.length);
+  if (!groups.length) {
+    container.innerHTML = `<div class="empty" role="status">Chưa có ví dụ ${h(lesson.name)} từ nguồn này. Chọn <strong>Tất cả</strong> để xem các ví dụ hiện có.</div>`;
+    return;
+  }
+  const [current, ...other] = groups;
+  const short = current.examples.slice(0, 2);
+  const rest = current.examples.length > 2
+    ? [{ ...current, use: `Thêm ví dụ về ${current.use.toLocaleLowerCase("vi")}`, examples: current.examples.slice(2) }, ...other]
+    : other;
+  container.innerHTML = `
+    <div class="section-intro"><h3>${h(current.use)}</h3><p class="muted">${h(current.description)}</p></div>
+    <div class="example-list">${short.map(exampleCard).join("")}</div>
+    ${rest.length ? disclosure("Các cách dùng và ví dụ khác", `<div class="subtopics">
+      ${rest.map(group => disclosure(h(group.use), `<p class="muted">${h(group.description)}</p>${group.examples.map(exampleCard).join("")}`)).join("")}</div>`) : ""}`;
+}
+
+function exampleCard(ex) {
+  const parts = ex.pali.split(/(\[\[[^\]]+\]\])/gu);
+  const quote = parts.map(part => part.startsWith("[[")
+    ? `<button type="button" class="word" data-word="${ex.id}" aria-haspopup="dialog">${h(part.slice(2, -2))}</button>`
+    : h(part)).join("");
+  return `<article class="example">
+    <p class="reference">${sourceReference(ex.source, ex.reference)}</p>
+    <p class="pali pali-quote" lang="pi">${quote}</p>
+    <p class="explanation">${h(ex.why)}</p>
+    <details class="translation"><summary>Xem bản dịch</summary><p>${h(ex.vi)}</p></details>
+  </article>`;
+}
+
+function openWord(trigger, id) {
+  const ex = examplesById[id];
+  const fields = [
+    ["Cách", ex.lesson.name], ["Số", ex.number], ["Giống", ex.gender],
+    ["Gốc", `<span class="pali" lang="pi">${h(ex.stem)}</span>`], ["Nghĩa", h(ex.gloss)]
+  ];
+  showDialog(trigger, `
+    <h2 id="dialog-title" class="pali ${ex.lesson.id}" lang="pi"><span class="pill">${h(firstTarget(ex.pali))}</span></h2>
+    <dl class="definition">${fields.map(([key, value]) => `<dt>${key}</dt><dd>${value}</dd>`).join("")}</dl>
+    <p class="explanation">${h(ex.why)}</p>
+    <div class="row-actions dialog-actions"><button class="button primary" type="button" data-action="close-dialog">Đóng</button></div>`);
+}
+
+function getExerciseState(id) {
+  if (!exerciseStates.has(id)) exerciseStates.set(id, {
+    results: new Map(), drafts: new Map(), positions: { short: 0, full: 0, review: 0 }
+  });
+  return exerciseStates.get(id);
+}
+
+function renderLessonQuizzes(lesson, mode, focus = false) {
+  const questions = lessonQuestions(lesson);
+  renderQuiz(document.querySelector("#short-quiz"), lesson, questions.slice(0, 3), "short", focus && mode === "short");
+  renderQuiz(document.querySelector("#full-quiz"), lesson, questions, "full", focus && mode === "full");
+}
+
+function quizProgress(state, questions) {
+  const checked = questions.filter((_, index) => state.results.has(index));
+  return [checked.length, questions.filter((_, index) => state.results.get(index)?.correct).length];
+}
+
+function canComplete(item, count) {
+  const state = getExerciseState(item.id);
+  if (item.number) return [0, 1, 2].every(index => state.results.has(index));
+  return state.results.size === count;
+}
+
+function completionAction(item, count) {
+  if (completed.has(item.id)) return '<p class="done-note" role="status">✓ Đã hoàn thành</p>';
+  if (!canComplete(item, count)) return "";
+  return `<button type="button" class="button primary" data-action="finish" data-item="${item.id}">${item.number ? "Đánh dấu đã học xong" : "Đánh dấu hoàn thành"}</button>`;
+}
+
+function tokenizedFind(text) {
+  return text.match(/\[\[[^\]]+\]\](?:\p{L}+)?|\S+/gu).map(fragment => ({
+    text: fragment.replace(/\[\[|\]\]/gu, ""), correct: fragment.startsWith("[[")
+  }));
+}
+
+function plainMarkedSnippet(snippet, targetCase) {
+  return snippet.split(/(‹[^›]+›)/gu).map(part => part.startsWith("‹")
+    ? `<strong class="quiz-target${targetCase ? " pill " + targetCase : ""}">${h(part.slice(1, -1))}</strong>` : h(part)).join("");
+}
+
+function renderQuestionInput(item, question, answered, value) {
+  if (question.type === "find") {
+    const chosen = value || [];
+    return `<div class="pali pali-quote pick-words" lang="pi">
+      ${tokenizedFind(question.snippet).map((word, index) => /^\p{L}|^[“‘]\p{L}/u.test(word.text)
+        ? `<button type="button" class="pick-word${answered && word.correct ? " answer-correct " + item.id : ""}" data-token="${index}"
+            aria-pressed="${chosen.includes(index)}"${answered ? " disabled" : ""}>${h(word.text)}</button>`
+        : `<span>${h(word.text)}</span>`).join("")}</div>`;
+  }
+  const quote = `<p class="pali pali-quote" lang="pi">${plainMarkedSnippet(question.snippet, question.targetCase)}</p>`;
+  if (question.type === "ending") {
+    return quote + `<label class="ending">Điền đuôi
+      <input name="ending" type="text" required maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false"
+        value="${h(value || "")}"${answered ? " disabled" : ""}>
+    </label>`;
+  }
+  return quote + `<div class="choices">${question.options.map(option => `
+    <label class="choice"><input type="radio" name="choice" required value="${h(option)}"
+      ${option === value ? "checked" : ""}${answered ? " disabled" : ""}><span>${h(option)}</span></label>`
+  ).join("")}</div>`;
+}
+
+function renderQuiz(container, item, questions, mode, focus) {
+  const state = getExerciseState(item.id);
+  const limit = questions.length;
+  const [checked, matches] = quizProgress(state, questions);
+  const index = state.positions[mode];
+  const doneHtml = mode === "full" && !completed.has(item.id) && index < limit ? "" : completionAction(item, limit);
+  const completion = doneHtml ? `<div class="row-actions done-row">${doneHtml}</div>` : "";
+
+  if (index >= limit) {
+    container.innerHTML = `<div class="exercise">
+      <p class="score" tabindex="-1">${matches} / ${limit} câu đúng</p>
+      <p class="muted">Đã kiểm tra ${checked} câu.</p>
+      <div class="row-actions quiz-controls">
+        <button type="button" class="button" data-move="0">Xem lại câu hỏi</button>
+        <button type="button" class="button" data-quiz-reset>Làm lại</button>
+      </div>${completion}
+    </div>`;
+    container.querySelector("[data-quiz-reset]").addEventListener("click", () => {
+      for (let i = 0; i < limit; i++) {
+        state.results.delete(i);
+        state.drafts.delete(i);
+      }
+      Object.keys(state.positions).forEach(key => { state.positions[key] = 0; });
+      redrawQuiz(item, mode, true);
+    });
+    if (focus) container.querySelector(".score").focus();
+  } else {
+    const question = questions[index];
+    const result = state.results.get(index);
+    const value = state.drafts.get(index);
+    const label = result?.correct ? "Đúng." : "Chưa đúng.";
+    const correctAnswer = question.type === "find"
+      ? tokenizedFind(question.snippet).filter(token => token.correct).map(token => token.text).join(", ")
+      : question.answer;
+    container.innerHTML = `<div class="exercise">
+      <div class="quiz-meta"><span>${question.recap ? "Ôn bài cũ · " : ""}Câu ${index + 1}/${limit}</span>
+        <span>${matches} đúng · ${checked} đã kiểm tra</span></div>
+      <progress value="${checked}" max="${limit}" aria-label="Tiến độ bài tập"></progress>
+      <form class="quiz-form">
+        <fieldset><legend tabindex="-1">${h(question.label)}</legend>
+          <p class="reference">${sourceReference(question.source, question.reference)}</p>
+          ${renderQuestionInput(item, question, result, value)}
+        </fieldset>
+        <p class="feedback${result ? (result.correct ? " correct" : " incorrect") : ""}" aria-live="polite" tabindex="-1">
+          ${result ? `<strong>${label}</strong> ${result.correct ? "" : `Đáp án: <strong>${h(correctAnswer)}</strong>. `}${h(question.why)}` : ""}
+        </p>
+        <div class="row-actions quiz-controls">
+          ${index > 0 ? `<button type="button" class="button" data-move="${index - 1}">← Câu trước</button>` : ""}
+          ${result ? `<button type="button" class="button primary" data-move="${index + 1}">${index + 1 === limit ? "Xem điểm" : "Câu tiếp →"}</button>`
+            : '<button type="submit" class="button primary">Kiểm tra</button>'}
+        </div>
+      </form>${completion}
+    </div>`;
+    const form = container.querySelector("form");
+    if (!result) bindQuestion(form, item, mode, question, index, state);
+    if (focus) container.querySelector(result ? ".feedback" : "legend").focus();
+  }
+  container.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", () => {
+    state.positions[mode] = Number(button.dataset.move);
+    redrawQuiz(item, mode, true);
+  }));
+}
+
+function redrawQuiz(item, mode, focus) {
+  if (item.number) {
+    renderLessonQuizzes(item, mode, focus);
+  } else {
+    renderQuiz(document.querySelector("#review-quiz"), item, reviewQuestions(item), mode, focus);
+  }
+}
+
+function normalizeEnding(value) {
+  return value.trim().toLowerCase().normalize("NFC").replace(/^[\s\-–—]+/u, "");
+}
+
+function bindQuestion(form, item, mode, question, index, state) {
+  const error = form.querySelector(".feedback");
+  form.addEventListener("input", event => state.drafts.set(index, event.target.value));
+  form.querySelectorAll("[data-token]").forEach(button => button.addEventListener("click", () => {
+    const token = Number(button.dataset.token);
+    const next = new Set(state.drafts.get(index) || []);
+    if (next.has(token)) next.delete(token);
+    else next.add(token);
+    state.drafts.set(index, [...next]);
+    button.setAttribute("aria-pressed", next.has(token));
+    error.textContent = "";
+  }));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    let correct;
+    const value = state.drafts.get(index);
+    if (question.type === "find") {
+      const selected = new Set(value || []);
+      if (!selected.size) {
+        error.classList.add("incorrect");
+        error.textContent = "Chọn ít nhất một chữ rồi kiểm tra.";
+        error.focus();
+        return;
+      }
+      correct = tokenizedFind(question.snippet).every((word, i) => word.correct === selected.has(i));
+    } else if (question.type === "ending") {
+      const normalized = normalizeEnding(value || "");
+      if (!normalized) {
+        error.classList.add("incorrect");
+        error.textContent = "Nhập đuôi trước khi kiểm tra.";
+        form.elements.ending.focus();
+        return;
+      }
+      correct = normalized === normalizeEnding(question.answer);
+    } else {
+      const selected = new FormData(form).get("choice");
+      state.drafts.set(index, selected);
+      correct = selected === question.answer;
+    }
+    state.results.set(index, { correct });
+    redrawQuiz(item, mode, true);
+  });
+}
+
+function reviewVerse(review, [reference, verse], verseNumber) {
+  const solved = verseAnswers.get(review.id) || new Set();
+  let wordIndex = 0;
+  const line = verse.split(/(\[\[[^\]]+\]\])/gu).map(part => {
+    if (!part.startsWith("[[")) return h(part);
+    const [word, caseId] = part.slice(2, -2).split("|");
+    const key = `${verseNumber}-${wordIndex++}`;
+    const result = solved.has(key);
+    return `<button type="button" class="verse-word${result ? " solved " + caseId : ""}" data-verse-word="${key}"
+      aria-haspopup="dialog"${result ? ` aria-label="${h(word)} · ${lessonsById[caseId].name} · Đã đúng"` : ""}>${h(word)}</button>`;
+  }).join("");
+  return `<article class="verse"><p class="reference">${h(reference)}</p><p class="pali-quote pali" lang="pi">${line}</p></article>`;
+}
+
+function renderReview(review) {
+  const allowed = lessons.slice(0, review.count);
+  main.innerHTML = `<div class="wrap study">
+    ${studyNav(review)}
+    <header class="study-hero">
+      <div class="subtitle"><span class="eyebrow">${review.count} cách</span></div>
+      <h1 id="page-title" tabindex="-1">${review.name}</h1>
+      <p class="lead">${allowed.map(lesson => lesson.name).join(" · ")}</p>
+    </header>
+    <div class="review-area">
+      <section class="study-section" aria-labelledby="verse-title">
+        <div class="section-intro">
+          <h2 id="verse-title">Nhận diện trong câu tụng</h2>
+          <p class="muted">Bấm vào từng chữ gạch dưới và chọn cách. Khi chọn đúng, chữ hiện màu.</p>
+        </div>
+        <div class="example-list" id="review-verses">${review.lines.map((line, index) => reviewVerse(review, line, index)).join("")}</div>
+        <p id="review-status" class="review-status" role="status"></p>
+      </section>
+      <section class="study-section" aria-labelledby="review-quiz-title">
+        <h2 id="review-quiz-title">Trắc nghiệm</h2>
+        <div id="review-quiz" class="quiz-wrap"></div>
+      </section>
+    </div>
+  </div>`;
+  redrawQuiz(review, "review");
+}
+
+function openReviewWord(review, trigger, key) {
+  const [lineIndex, wordIndex] = key.split("-").map(Number);
+  const [word, answer, reason] = [...review.lines[lineIndex][1].matchAll(/\[\[([^\]]+)\]\]/gu)][wordIndex][1].split("|");
+  const candidates = lessons.slice(0, review.count);
+  showDialog(trigger, `<h2 id="dialog-title" class="pali" lang="pi">${h(word)}</h2>
+    <p>Chữ này thuộc cách nào?</p>
+    <div class="dialog-cases">
+      ${candidates.map(lesson => `<button type="button" class="button" data-case="${lesson.id}">${lesson.name}</button>`).join("")}
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <div class="row-actions dialog-actions"><button class="button" type="button" data-action="close-dialog">Đóng</button></div>`);
+  const feedback = dialog.querySelector(".feedback");
+  dialog.querySelectorAll("[data-case]").forEach(button => button.addEventListener("click", () => {
+    if (button.dataset.case !== answer) {
+      feedback.className = "feedback incorrect";
+      feedback.textContent = "Chưa đúng. Đọc lại cả cụm rồi thử một cách khác.";
+      return;
+    }
+    const solved = verseAnswers.get(review.id) || new Set();
+    solved.add(key);
+    verseAnswers.set(review.id, solved);
+    trigger.classList.add(answer, "solved");
+    trigger.setAttribute("aria-label", `${word} · ${lessonsById[answer].name} · Đã đúng`);
+    feedback.className = "feedback correct";
+    feedback.textContent = `Đúng. ${reason}`;
+    document.querySelector("#review-status").textContent = `${word} · ${lessonsById[answer].name}. ${reason}`;
+  }));
+}
+
+function showDialog(trigger, content) {
+  dialogTrigger = trigger;
+  dialogBody.innerHTML = content;
+  dialog.showModal();
+}
+
+dialog.addEventListener("close", () => {
+  if (dialogTrigger?.isConnected) dialogTrigger.focus();
+  dialogTrigger = null;
+});
+
+function route() {
+  if (dialog.open) dialog.close();
+  currentRoute = location.hash.slice(1);
+  const lesson = Object.hasOwn(lessonsById, currentRoute) ? lessonsById[currentRoute] : null;
+  const review = Object.hasOwn(reviewsById, currentRoute) ? reviewsById[currentRoute] : null;
+  if (lesson) renderLesson(lesson);
+  else if (review) renderReview(review);
+  else renderHome();
+  document.title = lesson || review ? `${(lesson || review).name} · Học Pāli` : "Học Pāli qua bài tụng quen";
+  storageNotice.hidden = storageAvailable;
+  const sourcesJump = currentRoute === "nguon";
+  if (sourcesJump) {
+    const details = document.querySelector("#source-details");
+    details.open = true;
+    details.querySelector("summary").focus();
+    details.scrollIntoView({ block: "start" });
+  } else {
+    window.scrollTo(0, 0);
+    if (currentRoute) document.querySelector("#page-title").focus({ preventScroll: true });
+  }
+}
+
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView({ block: "start" });
+});
+
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("button");
+  if (!trigger) return;
+  const { action, item, word, verseWord } = trigger.dataset;
+  if (word) openWord(trigger, word);
+  if (verseWord) openReviewWord(reviewsById[currentRoute], trigger, verseWord);
+  if (action === "close-dialog") dialog.close();
+  if (action === "confirm-reset") {
+    showDialog(trigger, `<h2 id="dialog-title">Xóa tiến độ?</h2>
+      <p>Toàn bộ dấu hoàn thành và kết quả đang làm của khóa học sẽ được xóa.</p>
+      <div class="row-actions dialog-actions">
+        <button type="button" class="button" data-action="close-dialog" autofocus>Hủy</button>
+        <button type="button" class="button danger" data-action="reset">Xóa tiến độ</button>
+      </div>`);
+  }
+  if (action === "reset") {
+    completed.clear();
+    exerciseStates.clear();
+    verseAnswers.clear();
+    saveProgress();
+    dialog.close();
+    renderHome();
+    main.querySelector(".cleanup").focus({ preventScroll: true });
+  }
+  if (action === "finish") {
+    const active = lessonsById[item] || reviewsById[item];
+    if (!active || !canComplete(active, active.number ? 3 : reviewQuestions(active).length)) return;
+    completed.add(item);
+    saveProgress();
+    const mode = active.number && trigger.closest("#full-quiz") ? "full" : active.number ? "short" : "review";
+    redrawQuiz(active, mode);
+    const updated = document.querySelector(`#${mode}-quiz .done-note`);
+    if (updated) {
+      updated.tabIndex = -1;
+      updated.focus({ preventScroll: true });
+    }
+  }
+});
+
+window.addEventListener("hashchange", route);
+route();
+  </script>
+</body>
+</html>
