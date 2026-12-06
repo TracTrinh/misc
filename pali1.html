@@ -229,7 +229,28 @@ summary::-webkit-details-marker { display: none; }
 .exercise legend { font-weight: 700; margin-bottom: var(--s1); }
 .exercise .reference { margin-top: var(--s1); }
 .quiz-target { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: .19em; }
-.quiz-target.pill { color: var(--case); }
+.reading {
+  display: grid; gap: var(--s3); border: 1px solid var(--line); border-inline-start: 3px solid var(--case);
+  border-radius: var(--radius-sm); background: var(--surface); padding: var(--s3) var(--s4); font-size: .93rem;
+}
+.reading-lines { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s1) var(--s3); margin: 0; }
+.reading-lines dt { color: var(--muted); font-weight: 650; }
+.reading-lines dd { margin: 0; }
+.reading-lines dd.pali { font-size: 1.12rem; }
+.glossary { margin-block: var(--s3); padding: 0 var(--s3); border-radius: var(--radius-sm); background: var(--accent-soft); }
+.glossary > summary { min-height: var(--touch); display: flex; align-items: center; list-style: none; cursor: pointer; font-size: .87rem; font-weight: 700; color: var(--accent); }
+.glossary > summary::before { content: "+"; margin-inline-end: var(--s2); }
+.glossary[open] > summary::before { content: "−"; }
+.glossary dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr)); gap: var(--s2); margin: 0; padding-bottom: var(--s3); }
+.glossary dl div { min-width: 0; padding: var(--s1) var(--s2); border-inline-start: 1px solid var(--line-strong); }
+.glossary dt { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.glossary dd { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.sample-case { padding: .08em .23em; }
+.sample-analysis dl { grid-template-columns: 1fr; }
+.sample-analysis dl div { display: grid; gap: var(--s1); }
+.sample-analysis .sample-meaning { display: block; margin-bottom: var(--s1); color: var(--ink); font-weight: 650; }
+.sample-analysis .pill { display: inline-block; margin: 0 var(--s1) var(--s1) 0; font-size: .72rem; }
+.reading > .sample-analysis { margin: 0; }
 .choices { display: grid; gap: var(--s2); margin-block: var(--s3); }
 .choice { display: flex; align-items: center; gap: var(--s3); min-height: var(--touch); padding: var(--s2) var(--s3); border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius-sm); cursor: pointer; }
 .choice:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
@@ -273,6 +294,7 @@ dialog::backdrop { background: #182c23a8; }
 .dialog-cases .button { min-width: 0; padding-inline: var(--s2); overflow-wrap: anywhere; }
 
 @media (min-width: 39rem) {
+  .sample-analysis dl div { grid-template-columns: minmax(5.5rem, 1fr) minmax(0, 2.6fr); gap: var(--s2); }
   .stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .home-reference { width: min(100%, 47rem); }
   .inside, .example, .exercise, .verse, .memory { padding: var(--s5); }
@@ -320,6 +342,39 @@ const sources = {
   extra: "Ví dụ bổ sung"
 };
 
+const nominativeReading = {
+  "Chủ ngữ thực hiện hành động": [
+    "Đức Phật dạy Pháp.",
+    "The Buddha teaches the Dhamma.",
+    "Buddho dhammaṁ deseti.",
+    "Buddho là người dạy. Dhammaṁ là điều được dạy, nên thuộc Accusative trong câu chủ động này."
+  ],
+  "Sau “là” hoặc “trở thành”": [
+    "Anh ấy là một người tốt.",
+    "He is a good person.",
+    "So kalyāṇo puriso.",
+    "So là chủ ngữ. Kalyāṇo puriso là cụm nói anh ấy là người thế nào. Puriso và kalyāṇo đều ở Nominative. Pāli có thể lược chữ “là” và không cần một chữ riêng tương ứng với mạo từ “a”. Nếu eka mang nghĩa đếm “một”, xét dạng của nó trong câu cụ thể."
+  ],
+  "Chủ ngữ trong câu bị động": [
+    "Pháp được Đức Phật khéo thuyết.",
+    "The Dhamma is well taught by the Buddha.",
+    "Svākkhāto bhagavatā dhammo.",
+    "Dhammo là điều được thuyết và là chủ ngữ. Svākkhāto đi với dhammo. Bhagavatā cho biết ai thuyết và thuộc Instrumental."
+  ],
+  "Phân từ đi với chủ ngữ": [
+    "Vị tỳ-kheo vừa đi vừa nghe Pháp.",
+    "The monk, while walking, listens to the Dhamma.",
+    "Gacchanto bhikkhu dhammaṁ suṇāti.",
+    "Gacchanto diễn tả việc đang đi của bhikkhu và hòa hợp với bhikkhu. Một phân từ cũng có thể mang cách khác nếu đi với một danh từ ở cách đó. Đối chiếu Bhikkhu sīghaṁ gacchati, “Vị tỳ-kheo đi nhanh” / “The monk walks quickly”. Sīghaṁ bổ nghĩa cho gacchati và dùng như trạng từ."
+  ],
+  "Cụm gọi tên cùng một người": [
+    "Ānanda, đệ tử của Đức Thế Tôn, đi đến.",
+    "Ānanda, a disciple of the Blessed One, arrives.",
+    "Ānando, bhagavato sāvako, āgacchati.",
+    "Ānando và sāvako cùng chỉ một người. Sāvako là danh từ chính trong phần nói thêm nên ở Nominative. Bhagavato vẫn là Genitive vì trả lời “đệ tử của ai?”. Cách đặt một cụm bên cạnh để định danh như vậy gọi là apposition."
+  ]
+};
+
 const sourceLinks = {
   ratana: [
     ["Ratanasutta (Snp 2.1), bản đối chiếu SuttaCentral", "https://dhammatalks.net/suttacentral/sc2016/sc/pi/snp2.1.html"]
@@ -331,6 +386,7 @@ const sourceLinks = {
     ["Bhaddekarattasutta (MN 131), Pāli", "https://mail.dhammatalks.net/suttacentral/sc2016/sc/pi/mn131.html"],
     ["Aggappasādasutta (AN 4.34), Pāli", "https://dhammatalks.net/suttacentral/sc2016/sc/pi/an4.34.html"],
     ["Pāli Primer, Lily de Silva", "https://budsas.panha.vn/uni/u-palicb/e05.html"],
+    ["A Practical Guide to Pāli Grammar · Phân từ", "https://ancient-buddhist-texts.net/Textual-Studies/Grammar/Guide-to-Pali-Grammar.htm"],
     ["Pāli Grammar, Allan R. Bomhard · So sánh", "https://ibc-elibrary.thanhsiang.org/files/public/An%20Introductory%20Grammar%20of%20the%20Pali%20Language%20-%20Bomhard.pdf#page=136"],
     ["Wijesekera, Syntax of the Cases in the Pali Nikayas", "https://ancient-buddhist-texts.net/Textual-Studies/Syntax-of-the-Cases/00-Case-Forms.htm"]
   ]
@@ -349,19 +405,31 @@ const lessons = [
       ["Cùng một chữ paṇītaṁ", "Ở đầu kệ 6, paṇītaṁ đi với amataṁ, điều được chứng đạt (Accusative). Trong điệp khúc idampi dhamme ratanaṁ paṇītaṁ, chữ ấy đi với ratanaṁ (Nominative)."]
     ],
     groups: [
-      ["Chủ ngữ", "Tìm người hay sự vật mà hành động hoặc lời chúc đang nói đến.", [
+      ["Chủ ngữ thực hiện hành động", "Tìm ai làm việc gì. Với lời chúc, tìm người hay sự vật được nhắc đến.", [
         ["n-satta","metta","Đoạn Sabbe sattā","Sabbe [[sattā]] … averā hontu.","Mong tất cả chúng sinh không có oán thù.","Sattā là đối tượng được chúc. Hontu ở số nhiều đi với nhóm này.","satta","số nhiều","đực","chúng sinh"],
         ["n-buddha","ratana","Bhavana · Kệ 7 · Yaṁ buddhaseṭṭho","Yaṁ [[buddhaseṭṭho]] parivaṇṇayī suciṁ…","Điều thanh tịnh mà Đức Phật tối thượng đã tán thán…","Buddhaseṭṭho là người tán thán (parivaṇṇayī).","buddhaseṭṭha","số ít","đực","Đức Phật tối thượng"],
-        ["n-bhuta","ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","Sabbeva [[bhūtā]] sumanā bhavantu.","Mong tất cả chúng sinh đều hoan hỷ.","Bhūtā là chủ ngữ của lời chúc với bhavantu. Cùng chữ này ở kệ 4 là Vocative vì người nói gọi trực tiếp.","bhūta","số nhiều","đực","các chúng sinh"],
+        ["n-bhuta","ratana","Bhavana · Kệ 3 · Yānīdha bhūtāni","Sabbeva [[bhūtā]] sumanā bhavantu.","Mong tất cả chúng sinh đều hoan hỷ.","Mong ai? Sabbeva bhūtā là chủ ngữ. Mong họ thế nào? Sumanā nói họ được mong sẽ hoan hỷ. Ở kệ 4, bhūtā là Vocative vì người nói gọi trực tiếp.","bhūta","số nhiều","đực","các chúng sinh"],
         ["n-muni","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ","Khayaṁ virāgaṁ amataṁ paṇītaṁ, yadajjhagā [[sakyamunī]] samāhito.","Sự đoạn tận, ly tham, bất tử thù thắng mà bậc Thánh dòng Sakya với tâm định tĩnh đã chứng đạt.","Sakyamunī là người đã chứng đạt (ajjhagā).","sakyamuni","số ít","đực","bậc Thánh dòng Sakya"],
         ["n-itthi","metta","Đoạn Sabbe sattā","Sabbā [[itthiyo]] … averā hontu.","Mong tất cả nữ giới không có oán thù.","Itthiyo là chủ ngữ. Sabbā đi theo số nhiều và giống cái của itthiyo.","itthī","số nhiều","cái","nữ giới"],
         ["n-muninda","jaya","Jayamaṅgala Aṭṭhagāthā · Kệ 1","Dānādidhammavidhinā jitavā [[munindo]].","Bậc Chúa của các bậc hiền trí đã chiến thắng bằng pháp bố thí và các pháp lành khác.","Munindo là người đã chiến thắng (jitavā).","muninda","số ít","đực","bậc Chúa của các bậc hiền trí"]
       ]],
-      ["Vị ngữ", "Chữ nói thêm người ấy là ai hoặc ra sao có thể cùng cách với chủ ngữ.", [
+      ["Sau “là” hoặc “trở thành”", "Tách chủ ngữ và phần nói chủ ngữ là ai, là gì hay ở trạng thái nào.", [
+        ["n-good","extra","Câu minh họa · Anh ấy là một người tốt","So [[kalyāṇo]] puriso.","Anh ấy là một người tốt.","Kalyāṇo nghĩa là tốt. Nó mô tả puriso trong cụm vị ngữ và hòa hợp với puriso.","kalyāṇa","số ít","đực","tốt"],
         ["n-avera","metta","Đoạn Sabbe sattā","Sabbe sattā … [[averā]] hontu.","Mong tất cả chúng sinh không có oán thù.","Averā nói chúng sinh được mong là ra sao và đi cùng sabbe sattā ở số nhiều.","avera","số nhiều","đực","không có oán thù"],
         ["n-paccaya","metta","Đoạn Idaṁ me puññaṁ","Idaṁ me puññaṁ nibbānassa [[paccayo]] hotu.","Mong phước này của con làm duyên cho Niết-bàn.","Paccayo nói phước này sẽ là gì. Chữ đích là paccayo.","paccaya","số ít","đực","điều kiện, duyên"],
         ["n-panita","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ, dòng điệp khúc","Idampi dhamme ratanaṁ [[paṇītaṁ]].","Đây cũng là châu báu thù thắng nơi Pháp.","Paṇītaṁ đi với ratanaṁ trong câu giới thiệu châu báu nơi Pháp.","paṇīta","số ít","trung tính","thù thắng"],
         ["n-bhagava","refuge","Lễ Tam bảo · Ân đức Phật","Itipi so bhagavā arahaṁ [[sammāsambuddho]]…","Đức Thế Tôn ấy là bậc A-la-hán, bậc Chánh Đẳng Giác…","Sammāsambuddho nói Đức Thế Tôn là ai.","sammāsambuddha","số ít","đực","bậc Chánh Đẳng Giác"]
+      ]],
+      ["Chủ ngữ trong câu bị động", "Hỏi điều gì được làm. Điều ấy có thể là chủ ngữ dù người thực hiện nằm ở chỗ khác trong câu.", [
+        ["n-passive","refuge","Lễ Tam bảo · Ân đức Pháp","Svākkhāto bhagavatā [[dhammo]].","Pháp được Đức Phật khéo thuyết.","Dhammo là điều được thuyết và là chủ ngữ. Bhagavatā chỉ người thuyết.","dhamma","số ít","đực","Pháp"],
+        ["n-svakkhato","refuge","Lễ Tam bảo · Ân đức Pháp","[[Svākkhāto]] bhagavatā dhammo.","Pháp được Đức Phật khéo thuyết.","Svākkhāto là phân từ nói Pháp đã được thuyết ra sao và hòa hợp với dhammo.","svākkhāta","số ít","đực","được khéo thuyết"]
+      ]],
+      ["Phân từ đi với chủ ngữ", "Một từ có gốc động từ có thể mô tả chủ ngữ và đổi dạng để hòa hợp với chủ ngữ đó.", [
+        ["n-walk","extra","Câu minh họa · Vị tỳ-kheo vừa đi vừa nghe","[[Gacchanto]] bhikkhu dhammaṁ suṇāti.","Vị tỳ-kheo vừa đi vừa nghe Pháp.","Gacchanto mô tả bhikkhu đang làm gì trong lúc nghe và hòa hợp với bhikkhu.","gacchanta (gacchati)","số ít","đực","đang đi"],
+        ["n-samahito","ratana","Bhavana · Kệ 6 · Khayaṁ virāgaṁ","… yadajjhagā sakyamunī [[samāhito]].","… điều mà bậc Thánh dòng Sakya, với tâm định tĩnh, đã chứng đạt.","Samāhito mô tả Sakyamunī. Nó có cùng Nominative, số ít, giống đực với chữ đó.","samāhita","số ít","đực","định tĩnh"]
+      ]],
+      ["Cụm gọi tên cùng một người", "Tìm tên và cụm nói thêm về chính người đó. Xét chữ chính và chữ đi kèm riêng.", [
+        ["n-apposition","extra","Câu minh họa · Ānanda, đệ tử của Đức Thế Tôn","Ānando, bhagavato [[sāvako]], āgacchati.","Ānanda, đệ tử của Đức Thế Tôn, đi đến.","Sāvako chỉ cùng một người với Ānando và cùng ở Nominative. Bhagavato trả lời “đệ tử của ai?”.","sāvaka","số ít","đực","đệ tử"]
       ]]
     ]
   },
@@ -612,6 +680,204 @@ const reviews = [
     ]
   }
 ];
+// Nghĩa dùng trong câu luyện tập. Giữ phần này ở mức từ vựng để người học tự phân tích câu.
+const wordMeanings = {
+  abhiyujjhita: "đã giao chiến", addhā: "chắc chắn", adesayi: "đã dạy", adho: "ở dưới",
+  amataṁ: "bất tử", antalikkhe: "hư không", appamattā: "chuyên tâm", arahato: "bậc A-la-hán",
+  "arahaṁ": "bậc A-la-hán", ariyasaccāni: "các Thánh đế", asampakampiyo: "không thể lay động",
+  athopi: "và thêm nữa", "attānaṁ": "chính mình", avecca: "thấy rõ, thấu suốt", averā: "không oán thù",
+  avīcito: "địa ngục Avīci", aṭṭha: "tám", bahujanahitāya: "lợi ích của nhiều người",
+  bahujanasukhāya: "an vui của nhiều người", "baliṁ": "lễ vật", bhadante: "bạch ngài",
+  bhagavato: "Đức Thế Tôn", bhagavatā: "Đức Thế Tôn", bhagavā: "Đức Thế Tôn", bhante: "bạch ngài",
+  bhavaggā: "cõi cao nhất", bhavantu: "mong được, mong trở nên", bhavatu: "mong có",
+  bhikkhave: "này các tỳ-kheo", bhikkhu: "vị tỳ-kheo", bhikkhū: "các vị tỳ-kheo",
+  bhummāni: "thuộc mặt đất", bhājemi: "tôi chia", "bhāsitaṁ": "lời được nói",
+  bhūtā: "các chúng sinh", bhūtāni: "các chúng sinh", buddhaseṭṭho: "Đức Phật tối thượng",
+  buddho: "Đức Phật", "buddhaṁ": "Đức Phật", buddhe: "Đức Phật", buddhāya: "Đức Phật",
+  byādhi: "bệnh", ca: "và", catubbhi: "bốn", "ciraṁ": "lâu dài",
+  dakkhiṇeyyā: "đáng được cúng dường", deseti: "giảng dạy", dhamm: "Pháp",
+  "dhammavaraṁ": "Pháp tối thắng", "dhammaṁ": "Pháp", dhamme: "Pháp", dhammena: "Pháp",
+  dhammesu: "các pháp", dhammo: "Pháp", dhammānudhammapaṭipattiyā: "sự thực hành đúng theo Pháp",
+  dhāvanti: "chạy", dhīvaro: "người đánh cá", dinnāni: "được dâng", disāya: "phương hướng",
+  divā: "ban ngày", dukkhā: "khổ đau", dānādidhammavidhinā: "phương pháp bố thí và các pháp lành khác",
+  etena: "này", etesu: "những vị ấy", "evaṁ": "như vậy; vâng", gacchāmi: "tôi đi",
+  gacchati: "đi", gacchanto: "đang đi", gāmehi: "các làng", haranti: "mang đến", hi: "quả vậy; nhấn lời",
+  hitāya: "lợi ích", hontu: "mong được, mong là", hotu: "mong là, mong có",
+  idampi: "đây cũng", "idaṁ": "đây, này", imāya: "này", itipi: "cũng như vậy", itthiyo: "nữ giới",
+  jarā: "già", jayamaṅgalāni: "những điều chiến thắng và an lành", jitavā: "đã chiến thắng", jāti: "sinh",
+  kalyāṇo: "tốt, lành", karotha: "hãy làm", "khayaṁ": "sự đoạn tận", kho: "tiếng nhấn lời",
+  kiñci: "bất cứ điều gì", "macchaṁ": "con cá", mahapphalāni: "có quả lớn", makkaṭo: "con khỉ",
+  mama: "tôi / của tôi", manussā: "người ta", maraṇamhā: "chết", me: "tôi / của tôi",
+  "mettaṁ": "tâm từ", muccantu: "mong thoát", munindo: "vị đứng đầu các bậc hiền trí",
+  mānusiyā: "thuộc loài người", mārātirekam: "vượt hơn Ma vương",
+  na: "không", "nagaraṁ": "thành phố", namo: "kính lễ", narāya: "người đàn ông",
+  ne: "họ", "nibbānagāmiṁ": "dẫn đến Niết-bàn", nisāmetha: "hãy lắng nghe",
+  "paccassosuṁ": "đã đáp lời", paccuppannesu: "hiện tại", pajāya: "chúng sinh, giống loài",
+  "paramaṁ": "cao nhất", pariharantu: "mong gìn giữ", parimuccissāmi: "tôi sẽ thoát",
+  parivaṇṇayī: "đã tán thán", pasatthā: "được tán thán", passati: "thấy",
+  pathavissito: "cắm vào đất", pavisanti: "đi vào", "paṇītaṁ": "thù thắng", paṭipattiyā: "sự thực hành",
+  puggalā: "những người, những vị", puratthimāya: "phía đông", puriso: "người, người đàn ông",
+  puttena: "người con", "puññabhāgaṁ": "phần phước", "puññaṁ": "phước",
+  pāpuṇantu: "mong đạt đến", pāṇātipātā: "sự sát sinh", pūjemi: "tôi lễ kính",
+  rakkhatha: "hãy bảo vệ", "ratanaṁ": "châu báu", "rathaṁ": "cỗ xe", ratto: "ban đêm",
+  "rukkhaṁ": "cây", "sabbarattiṁ": "suốt đêm", "sabbasattānaṁ": "tất cả chúng sinh",
+  sabbe: "tất cả", sabbeva: "tất cả, không sót ai", sabbā: "tất cả",
+  saccena: "sự thật", saddhammarājassa: "bậc vua Chánh pháp", saddhammo: "Chánh pháp",
+  saggesu: "các cõi trời", sagāravā: "có lòng tôn kính", saha: "cùng, với", sakkacca: "chú tâm",
+  sakyamunī: "bậc Thánh dòng Sakya", samatthi: "có điều ngang bằng", samaye: "lúc, thời điểm",
+  sammāsambuddhassa: "bậc Chánh Đẳng Giác", sammāsambuddho: "bậc Chánh Đẳng Giác", samo: "ngang bằng",
+  samādhinā: "sự định tâm", samādiyāmi: "tôi thọ trì", samāgatāni: "đã tụ hội", samāhito: "định tĩnh",
+  "sappurisaṁ": "bậc chân nhân", "saraṇaṁ": "nơi nương tựa", "sataṁ": "các bậc chân nhân",
+  sattā: "chúng sinh", saṁhīrati: "bị cuốn đi", saṅgh: "Tăng", saṅghe: "Tăng",
+  "sikkhāpadaṁ": "điều học", siyā: "có thể là", so: "vị ấy, anh ấy", "sīghaṁ": "nhanh",
+  "suciṁ": "thanh tịnh", sugatassa: "Đức Thiện Thệ", "sukhāvahaṁ": "đem lại an vui",
+  sukhī: "an vui", sumanā: "hoan hỷ", suppaṭipanno: "đã khéo thực hành",
+  suvatthi: "sự an lành", suṇantu: "mong hãy nghe", suṇāti: "nghe", svākkhāto: "được khéo thuyết",
+  sāvako: "đệ tử", sāvakasaṅgho: "Tăng chúng đệ tử", sāvakā: "các đệ tử",
+  "tasmiṁ": "ấy", tasmā: "vì thế", tassa: "ấy", "tathūpamaṁ": "giống như vậy",
+  "taṁ": "ấy, đó", te: "bạn / các vị ấy", tejasā: "oai lực", tena: "ấy", ti: "tiếng khép lời trích",
+  tiṭṭhatu: "mong tồn tại", "uddhaṁ": "lên trên", va: "hay, hoặc", vadāmi: "tôi nói",
+  veramaṇī: "sự tránh xa", vijjati: "có, tìm thấy", "virāgaṁ": "ly tham", vā: "hay, hoặc",
+  vātehi: "các luồng gió", yadajjhagā: "điều mà đã chứng đạt",
+  yathindakhīlo: "như cột trụ", "yaṁ": "điều mà, cái nào", ye: "những ai, những vị nào",
+  yo: "người mà", yāni: "những gì, những ai", yānīdha: "những ai ở đây", yāva: "đến tận",
+  ñatvā: "sau khi hiểu", āgacchati: "đi đến", āharati: "mang đến", ānando: "Ānanda",
+  āruhati: "leo lên", "āsavakkhayāvahaṁ": "đưa đến đoạn tận các lậu hoặc",
+  abhirūpā: "đẹp", agge: "vị tối thượng", attanova: "như của mình",
+  atthi: "có", brahmacārisu: "các bậc sống Phạm hạnh", daḷhena: "kiên cố",
+  devo: "trời", eva: "chính, thật vậy", "gimhānaṁ": "mùa nóng",
+  gotamasāsanamhi: "giáo pháp Gotama", jāyatī: "sinh ra", kālena: "đúng thời",
+  manasā: "tâm", mā: "đừng", mādhurā: "người Mādhura", māse: "tháng",
+  nibbānassa: "Niết-bàn", nikkāmino: "đã lìa dục", no: "tiểu từ nhấn ý",
+  "pabbataṁ": "núi", "paccattaṁ": "tự mình", paccayo: "duyên, điều kiện",
+  "pajaṁ": "người dân", pasannā: "có lòng tin", pavassatu: "mong mưa xuống",
+  pāṭaliputtakehi: "người Pāṭaliputta", rakkhatu: "mong bảo hộ", rājā: "vua",
+  "saddhiṁ": "cùng với", sahāyakehi: "những người bạn", "samaṁ": "điều ngang bằng",
+  sammā: "đúng, thuận", seyyo: "tốt hơn", soko: "sầu", suppayuttā: "khéo tinh cần",
+  sutā: "sự học hỏi", "suyiṭṭhaṁ": "được cúng dường tốt đẹp", "sīlaṁ": "giới hạnh",
+  tathāgatena: "Như Lai", taṇhāya: "ái", veditabbo: "có thể tự biết rõ",
+  vigacchantu: "mong lìa xa", viññūhi: "những người có trí",
+  yathāladdhasampattito: "sự tốt đẹp đã có được", āruhanti: "leo lên"
+};
+
+function glossaryEntries(snippet) {
+  const words = new Map();
+  for (const word of snippet.match(/\p{L}+/gu) || []) {
+    const key = word.toLowerCase().normalize("NFC");
+    if (!words.has(key)) words.set(key, [word, wordMeanings[key]]);
+  }
+  return [...words.values()];
+}
+// Vai trò theo thứ tự xuất hiện trong từng câu. Chữ trước dấu hai chấm là mã biến cách.
+const caseCodes = {
+  N: "nominative", A: "accusative", I: "instrumental", D: "dative",
+  B: "ablative", G: "genitive", L: "locative", V: "vocative"
+};
+
+const sampleRoles = {
+  "n-satta": "N:Đi với sattā, chỉ tất cả chúng sinh|N:Chữ chính của chủ ngữ|N:Nói chúng sinh được mong sẽ thế nào|Động từ ở số nhiều, tạo lời chúc",
+  "n-buddha": "A:Mở phần nói về điều được tán thán|N:Người tán thán|Động từ “đã tán thán”|A:Nêu tính chất thanh tịnh của điều được tán thán",
+  "n-bhuta": "N:Sabbe đi với bhūtā ở Nominative số nhiều. Eva là tiểu từ nhấn mạnh “tất cả”|N:Chữ chính của chủ ngữ, “các chúng sinh”|N:Nêu trạng thái được mong cho bhūtā, “hoan hỷ”. Đây là tính từ hòa hợp với bhūtā ở Nominative số nhiều|Động từ ở số nhiều, tạo lời chúc “mong … được”. Trong tiếng Anh tương ứng với “may … be”",
+  "n-muni": "A:Điều đã chứng đạt|A:Điều đã chứng đạt|A:Điều đã chứng đạt|A:Mô tả amataṁ là thù thắng|Ghép yad (điều mà, Accusative) và ajjhagā (đã chứng đạt)|N:Người đã chứng đạt|N:Mô tả trạng thái của Sakyamunī",
+  "n-itthi": "N:Đi với itthiyo ở giống cái số nhiều|N:Chữ chính của chủ ngữ|N:Nói những người ấy được mong sẽ thế nào|Động từ ở số nhiều, tạo lời chúc",
+  "n-muninda": "I:Nêu phương pháp chiến thắng|Cho biết việc đã làm là chiến thắng|N:Bậc đã chiến thắng",
+  "n-good": "N:Chủ ngữ, “anh ấy”|N:Mô tả puriso là người thế nào|N:Chữ chính trong cụm “người tốt”, nói anh ấy là ai",
+  "n-avera": "N:Chỉ toàn bộ nhóm sattā|N:Chủ ngữ của lời chúc|N:Nêu trạng thái mong muốn cho sattā|Động từ ở số nhiều, tạo lời chúc",
+  "n-paccaya": "N:Chỉ rõ puññaṁ nào, “phước này”|G:Cho biết phước của ai|N:Chủ ngữ, điều được mong làm duyên|Nêu điều mà phước làm duyên cho. Có thể phân tích Genitive hoặc Dative|N:Nói phước ấy mong sẽ là gì|Động từ tạo lời chúc",
+  "n-panita": "Idaṁ chỉ “đây” ở Nominative. Pi thêm ý “cũng”|L:Nơi có châu báu|N:Chữ chính trong cụm “châu báu thù thắng”|N:Mô tả ratanaṁ",
+  "n-bhagava": "Mở lời nêu các ân đức|N:Chỉ vị đang được nói tới|N:Đức Thế Tôn là vị được nói tới|N:Một danh hiệu của vị ấy|N:Danh hiệu khác của cùng vị ấy",
+  "n-passive": "N:Nói Pháp đã được thuyết ra sao|I:Người thuyết Pháp|N:Chủ ngữ bị động, điều được thuyết",
+  "n-walk": "N:Phân từ đi với bhikkhu, cho biết vị ấy đang đi|N:Chủ ngữ, người nghe|A:Điều vị ấy nghe|Động từ “nghe”",
+  "n-samahito": "Ghép yad (điều mà, Accusative) và ajjhagā (đã chứng đạt)|N:Người đã chứng đạt|N:Phân từ mô tả vị ấy ở trạng thái định tĩnh",
+  "n-apposition": "N:Chủ ngữ, người đi đến|G:Cho biết đệ tử của ai|N:Gọi tên cùng một người với Ānando|Động từ “đi đến”",
+  "a-buddha": "A:Bậc mà người tụng hướng đến|A:Vai trò của bậc ấy, là nơi nương tựa|Động từ “con đi”",
+  "a-puja": "I:Đi với dhammānudhammapaṭipattiyā để chỉ “sự thực hành này”|I:Nêu phương tiện lễ kính|A:Đối tượng được lễ kính|Động từ “con lễ kính”",
+  "a-attana": "N:Nói những người được chúc sẽ ở trạng thái an vui|A:Chính những người ấy là đối tượng được gìn giữ|Động từ diễn tả lời chúc gìn giữ",
+  "a-bhasita": "Nối ý, “và hơn nữa”|Bổ nghĩa cho suṇantu, chỉ cách lắng nghe|Động từ trong lời chúc “mong hãy nghe”|A:Điều được nghe",
+  "a-ratha": "A:Đích đi vào|Động từ “đi vào”",
+  "a-nagara": "N:Chủ ngữ, những người chạy|B:Điểm chạy từ đó|A:Đích chạy đến|Động từ “chạy”",
+  "a-cira": "A:Dùng như trạng từ chỉ thời gian kéo dài|Động từ trong lời chúc tồn tại|N:Điều được mong tồn tại",
+  "a-ratti": "Cho ý vượt hơn Ma vương|Diễn tả việc giao chiến trong đoạn kệ|A:Chỉ thời gian giao chiến",
+  "a-sappurisa": "A:Nói bậc chân nhân được ví thế nào|A:Người được đem ra ví|Động từ “ta nói”|N:Chỉ lại bậc chân nhân, chủ ngữ của passati|A:Điều được thấy|Bổ nghĩa cho passati, “một cách thấu suốt”|Động từ “thấy”",
+  "a-sarana": "A:Pháp là điều hướng đến|A:Nêu vai trò “làm nơi nương tựa”|Động từ “con đi”",
+  "l-anta": "Ghép yāni (Nominative, những ai) và idha (ở đây)|N:Các chúng sinh tụ hội|N:Phân từ nói bhūtāni đã tụ hội|N:Mô tả nhóm ở mặt đất|Nối hai khả năng, “hay”|N:Chỉ lại những chúng sinh nào|Nối khả năng thứ hai, “hay”|L:Nơi nhóm thứ hai hiện diện",
+  "l-sagga": "L:Nơi có châu báu|Nối một khả năng, “hay”|N:Đi với ratanaṁ để chỉ bất cứ châu báu nào|N:Chữ chính trong cụm nói về châu báu|N:Mô tả ratanaṁ",
+  "l-buddha": "Idaṁ chỉ “đây” ở Nominative. Pi thêm ý “cũng”|L:Nơi có châu báu|N:Chữ chính trong cụm “châu báu thù thắng”|N:Mô tả ratanaṁ",
+  "l-disa": "L:Mô tả disāya là hướng đông|L:Nêu hướng đang rải tâm từ|N:Chỉ toàn bộ nhóm sattā|N:Chủ ngữ của lời chúc|N:Nêu trạng thái được mong|Động từ tạo lời chúc",
+  "l-samaya": "L:Đi với samaye để chỉ thời điểm ấy|L:Nêu thời điểm",
+  "l-paccuppanna": "Tóm lại cách vừa nói, “như vậy”|Tiểu từ nhấn ý|V:Lời gọi các tỳ-kheo|L:Mô tả dhammesu là các pháp hiện tại|L:Chỉ phạm vi của điều được nói|Phủ định saṁhīrati|Động từ “bị cuốn đi”",
+  "l-dhamma": "L:Điều được kính trọng|Động từ ở số nhiều, tạo lời chúc|N:Nói những người được chúc sẽ có lòng kính trọng",
+  "l-pasanna": "N:Chủ ngữ của cụm “những ai có lòng tin”|V:Lời gọi các tỳ-kheo|L:Đối tượng của niềm tin|N:Mô tả ye là những người có lòng tin|L:Đối tượng của niềm tin, bậc tối thượng|N:Chỉ lại những người đó|N:Nêu trạng thái có lòng tin của te",
+  "l-etesu": "L:Các vị nhận vật dâng|N:Chỉ vật đã dâng, điều đang được nói tới|N:Nói các vật ấy đem lại quả lớn",
+  "l-brahma": "Nêu việc cúng dường được thực hiện tốt|L:Nêu các vị nhận sự cúng dường",
+  "i-sacca": "I:Đi với saccena để chỉ “sự thật này”|I:Cơ sở cho lời chúc|N:Điều được mong có|Động từ tạo lời chúc",
+  "i-manas": "N:Chỉ những vị đang được nói đến|N:Mô tả ye là những vị tinh cần|I:Nêu phương tiện tinh cần, với tâm|I:Mô tả manasā là tâm kiên cố|N:Mô tả những vị ấy đã lìa dục|L:Nêu phạm vi, trong giáo pháp Gotama",
+  "i-vinnu": "Bổ nghĩa cho việc biết, “tự mình”|Nêu điều có thể hoặc cần được tự biết|I:Người tự biết rõ",
+  "i-vata": "Trong từ nối có yathā (như) và indakhīlo (cột trụ, Nominative)|N:Mô tả cột trụ cắm vào đất|Động từ giả định, “có thể là”|I:Chỉ số lượng bốn của vātehi|I:Tác nhân có thể làm lay động|N:Mô tả cột trụ không thể lay động",
+  "i-tatha": "Phủ định điều được nói đến|Tiểu từ nhấn ý phủ định trong câu này|N:Điều tương đương, được nói là không có|Động từ “có”|I:Như Lai là chuẩn so sánh",
+  "i-dhamma": "Phủ định samatthi|I:Đi với dhammena để chỉ “Pháp ấy”|I:Pháp là chuẩn so sánh|Ghép samaṁ (điều ngang bằng, Nominative) và atthi (có)|N:Chỉ bất cứ điều gì có thể đem so",
+  "i-samadhi": "I:Định là chuẩn so sánh|I:Đi với samādhinā để chỉ “định ấy”|N:Điều ngang bằng được nói đến|Phủ định vijjati|Động từ “tìm thấy, có”",
+  "i-dhammaraja": "N:Người bảo hộ|Động từ tạo lời chúc bảo hộ|I:Chỉ cách bảo hộ|Ghép attano (của mình, Genitive) và iva (như)|A:Người dân được bảo hộ|A:Lặp lại để nhấn ý “từng người”",
+  "i-kalena": "I:Chỉ thời điểm thích hợp|Bổ nghĩa cho pavassatu, “mưa thuận”|N:Trời là chủ ngữ|Động từ trong lời chúc mưa xuống",
+  "i-saddhim": "I:Người đồng hành|Chữ chỉ sự đi cùng|A:Đích leo lên|Động từ “leo lên”",
+  "i-saha": "N:Chủ ngữ, con khỉ|I:Người đi cùng|Chữ chỉ sự đi cùng|A:Đích leo lên|Động từ “leo lên”",
+  "g-sugata": "N:Chỉ những vị được nói đến|N:Nói các vị ấy đáng nhận cúng dường|G:Cho biết đệ tử của ai|N:Nói những vị ấy là ai",
+  "g-bhagava": "N:Nói Tăng chúng đã thực hành ra sao|G:Cho biết Tăng chúng là đệ tử của ai|N:Tăng chúng là chủ ngữ",
+  "g-me": "N:Đi với puññaṁ để chỉ “phước này”|G:Cho biết phước của ai|N:Chủ ngữ của lời chúc|N:Nêu kết quả mong muốn của phước ấy|Động từ tạo lời chúc",
+  "g-mama": "G:Cho biết phần phước của ai|A:Điều được chia|D:Người nhận phần phước|Động từ “con chia”",
+  "g-raja": "N:Những người được cầu chúc|G:Cho biết Pháp ấy là của ai|Nêu việc xảy ra trước, “sau khi hiểu”|A:Điều được hiểu|A:Mô tả dhammaṁ là điều đem lại an vui|Động từ trong lời chúc đạt đến",
+  "g-masa": "G:Cho biết tháng thuộc mùa nào|L:Chỉ thời điểm, “vào tháng”",
+  "g-sata": "N:Đi với puggalā để chỉ những vị ấy|N:Chữ chính chỉ những vị được nói đến|Chỉ số lượng tám của puggalā|G:Chỉ những người tán thán|N:Mô tả puggalā là những vị được tán thán",
+  "d-te": "Taṁ đi với tejasā trong cụm “nhờ oai lực ấy”|I:Cơ sở cho lời chúc|Động từ tạo lời chúc|D:Người nhận lời chúc|N:Điều được mong cho người đó",
+  "d-nara": "N:Người mang cá|D:Người nhận cá|A:Vật được mang|Động từ “mang đến”",
+  "d-tassa": "Lời kính lễ|D:Chỉ rõ “vị ấy” trong cụm được kính lễ|D:Danh hiệu của vị được kính lễ|D:Danh hiệu của cùng vị ấy|D:Danh hiệu của cùng vị ấy",
+  "d-buddha": "Lời kính lễ|D:Bậc được kính lễ",
+  "d-hita": "A:Mô tả Pháp được ví như thế nào|A:Điều được dạy|Động từ “đã dạy”|A:Mô tả Pháp là điều dẫn đến Niết-bàn|Nhấn ý mức cao nhất trong cụm nói về lợi ích|D:Nêu mục đích của việc thuyết Pháp",
+  "d-bahu": "D:Nêu mục đích hướng đến lợi ích|D:Nêu mục đích hướng đến an vui",
+  "ab-dukkha": "B:Điều được thoát khỏi|Động từ tạo lời chúc thoát khỏi",
+  "ab-pana": "B:Hành vi cần tránh|Nêu sự tránh xa, đi cùng cụm chỉ điều học|A:Điều được thọ trì|Động từ “con thọ trì”",
+  "ab-marana": "Khẳng định điều nói sau là chắc chắn|I:Đi với paṭipattiyā để chỉ “sự thực hành này”|I:Nêu phương tiện để thoát|B:Cả cụm nêu điều được thoát khỏi. Đuôi -amhā nằm ở maraṇamhā|Động từ “con sẽ thoát khỏi”",
+  "ab-sampatti": "B:Điều có thể lìa xa|Tạo lời chúc phủ định, “mong đừng”|Động từ “lìa xa”",
+  "ab-tanha": "B:Nguồn phát sinh của sầu|Động từ “sinh ra”|N:Điều sinh ra",
+  "ab-tasma": "B:Dùng như “vì thế” để dẫn lời dặn|Tiểu từ nhấn lời|V:Gọi trực tiếp các chúng sinh|Động từ ngôi thứ hai “hãy lắng nghe”|V:Đi với bhūtā để gọi tất cả chúng sinh",
+  "ab-tasma2": "B:Nêu lý do “vì thế”|Tiểu từ nhấn lời|A:Những người được bảo vệ|Động từ ngôi thứ hai “hãy bảo vệ”|N:Mô tả những người đang được dặn hãy chuyên tâm",
+  "ab-bhava": "Chỉ hướng lên trên|Nêu giới hạn “đến tận”|B:Giới hạn trên|Nối hai vế bằng “và”|Chỉ hướng xuống dưới|Nêu giới hạn “đến tận”|B:Giới hạn dưới",
+  "ab-suta": "N:Giới hạnh là điều được đánh giá|Tiểu từ nhấn mạnh|B:Điều đem ra so sánh|N:Nói giới hạnh tốt hơn",
+  "ab-patali": "N:Những người được mô tả|B:Nhóm dùng làm chuẩn so sánh|N:Mô tả nhóm Mādhurā",
+  "v-bhante": "Lời đáp “vâng”|V:Lời thưa trực tiếp với Đức Phật|Tiếng khép lời trích|Tiểu từ nhấn ý|N:Chỉ nhóm tỳ-kheo ấy|N:Chủ ngữ, các vị đáp lời|Người được đáp lời|Động từ “đáp lời”",
+  "v-bhadante": "V:Lời thưa trực tiếp với Đức Phật|Tiếng khép lời trích|N:Chỉ nhóm tỳ-kheo ấy|N:Chủ ngữ, các vị đáp lời|Người được đáp lời|Động từ “đáp lời”",
+  "reading-active": "N:Chủ ngữ, người dạy|A:Điều được dạy|Động từ “dạy”",
+  "reading-manner": "N:Chủ ngữ, người đi|Bổ nghĩa cho gacchati, cho biết đi như thế nào|Động từ “đi”"
+};
+
+const roleAliases = {
+  "n-svakkhato": "n-passive", "a-panita": "n-muni", "l-sangha": "l-buddha",
+  "i-patipatti": "a-puja", "i-vidhi": "n-muninda", "i-bhagava": "n-passive",
+  "d-satta": "g-mama", "ab-grama": "a-nagara", "ab-avici": "ab-bhava",
+  "v-bhuta": "ab-tasma", "v-bhikkhu": "l-paccuppanna"
+};
+
+const readingRoleIds = {
+  "Chủ ngữ thực hiện hành động": "reading-active",
+  "Sau “là” hoặc “trở thành”": "n-good",
+  "Chủ ngữ trong câu bị động": "n-passive",
+  "Phân từ đi với chủ ngữ": "n-walk",
+  "Cụm gọi tên cùng một người": "n-apposition"
+};
+
+function annotatedWords(id, snippet) {
+  const roles = sampleRoles[roleAliases[id] || id]?.split("|") || [];
+  return [...snippet.matchAll(/\p{L}+(?:-\p{L}+)*/gu)].map(([word], index) => {
+    const code = roles[index]?.match(/^([NAIDBGLV]):/u);
+    const key = word.toLowerCase().normalize("NFC");
+    return {
+      word,
+      meaning: wordMeanings[key] || (key.includes("-") ? key.split("-").map(part => wordMeanings[part]).join(", ") : ""),
+      caseId: code ? caseCodes[code[1]] : "",
+      role: roles[index]?.slice(code ? code[0].length : 0)
+    };
+  });
+}
 const lessonsById = Object.fromEntries(lessons.map(lesson => [lesson.id, lesson]));
 const reviewsById = Object.fromEntries(reviews.map(review => [review.id, review]));
 const roadmap = [
@@ -681,17 +947,6 @@ const useChoices = ["Chủ ngữ", "Vị ngữ", "Tân ngữ", "Người nhận"
   "Công cụ hoặc phương tiện", "So sánh ngang bằng", "Sở hữu hoặc quan hệ", "Nguyên nhân",
   "Gọi trực tiếp người nghe", "Nơi chốn hoặc phương hướng", "Đích đi đến"];
 
-const meaningDistractors = {
-  nominative: ["trong hư không","không có dục vọng","những bậc được lễ kính"],
-  accusative: ["tất cả chúng sinh","đối với Pháp","lời chúc an lành"],
-  locative: ["từ cõi trời","nhờ sự thật này","suốt cả đêm"],
-  instrumental: ["nơi Đức Phật","sự an vui","đến các bậc sống Phạm hạnh"],
-  genitive: ["bởi Đức Thế Tôn","cho người đang nghe","ở nơi hội họp"],
-  dative: ["lời chúc của bạn","từ những người có trí","sau khi hành lễ"],
-  ablative: ["ở cõi thấp nhất","nhờ sự giúp đỡ","quả của việc làm"],
-  vocative: ["do các vị tỳ-kheo","của bậc Đạo sư","cho những người đang nghe"]
-};
-
 const confusableCases = {
   nominative: ["accusative","vocative","ablative"],
   accusative: ["nominative","locative","dative"],
@@ -722,7 +977,7 @@ function optionsFor(answer, candidates, slot) {
 
 function exampleQuestion(type, id, slot, allowed = lessons) {
   const ex = examplesById[id];
-  const { lesson, use, gloss } = ex;
+  const { lesson, use } = ex;
   const base = { source: ex.source, reference: ex.reference, snippet: marked(ex.pali), why: ex.why };
   if (type === "case") {
     const order = confusableCases[lesson.id];
@@ -731,14 +986,9 @@ function exampleQuestion(type, id, slot, allowed = lessons) {
     return { ...base, type: "choice", label: "Chữ được đánh dấu thuộc cách nào?",
       answer: lesson.name, options: optionsFor(lesson.name, candidates, slot) };
   }
-  if (type === "use") {
-    const candidates = lesson.groups.map(group => group[0]).concat(useChoices);
-    return { ...base, type: "choice", targetCase: lesson.id, label: "Chữ được đánh dấu có vai trò gì trong câu?",
-      answer: use, options: optionsFor(use, candidates, slot) };
-  }
-  const candidates = drillExamples[lesson.id].map(key => examplesById[key].gloss);
-  return { ...base, type: "choice", label: "Chọn nghĩa của chữ được đánh dấu trong câu.",
-    answer: gloss, options: optionsFor(gloss, candidates.concat(meaningDistractors[lesson.id]), slot) };
+  const candidates = lesson.groups.map(group => group[0]).concat(useChoices);
+  return { ...base, type: "choice", label: "Chữ được đánh dấu dùng theo tình huống nào?",
+    answer: use, options: optionsFor(use, candidates, slot) };
 }
 
 function endingQuestion(lesson, variant) {
@@ -763,15 +1013,30 @@ function findQuestion(lesson, variant) {
 function lessonQuestions(lesson) {
   const keys = drillExamples[lesson.id];
   const questions = [
-    findQuestion(lesson, 0), exampleQuestion("use", keys[0], 1), exampleQuestion("meaning", keys[1], 2),
-    findQuestion(lesson, 1), exampleQuestion("use", keys[2], 0), exampleQuestion("meaning", keys[3], 1),
-    endingQuestion(lesson, 0), exampleQuestion("use", keys[4], 2), exampleQuestion("meaning", keys[5], 0),
+    findQuestion(lesson, 0), exampleQuestion("use", keys[0], 1), exampleQuestion("case", keys[1], 2),
+    findQuestion(lesson, 1), exampleQuestion("use", keys[2], 0), exampleQuestion("case", keys[3], 1),
+    endingQuestion(lesson, 0), exampleQuestion("use", keys[4], 2), exampleQuestion("case", keys[5], 0),
     endingQuestion(lesson, 1), exampleQuestion("use", keys[6], 1)
   ];
+  if (lesson.number === 1) {
+    questions.splice(7, 4,
+      exampleQuestion("use", "n-good", 2), exampleQuestion("use", "n-passive", 0),
+      exampleQuestion("use", "n-walk", 1), exampleQuestion("use", "n-apposition", 2),
+      { type: "find", source: "extra", reference: "Câu minh họa · Vị tỳ-kheo đi nhanh",
+        label: "Bấm vào tất cả các chữ thuộc Nominative.",
+        snippet: "[[Bhikkhu]] sīghaṁ gacchati.",
+        why: "Bhikkhu là người đi. Sīghaṁ diễn tả đi như thế nào và dùng như trạng từ với gacchati." },
+      { type: "find", source: "extra", reference: "Câu minh họa · Người tốt đi nhanh",
+        label: "Bấm vào tất cả các chữ thuộc Nominative.",
+        snippet: "[[Kalyāṇo]] [[puriso]] sīghaṁ gacchati.",
+        why: "Kalyāṇo mô tả puriso và mang cùng Nominative. Sīghaṁ diễn tả cách đi và bổ nghĩa cho gacchati." },
+      endingQuestion(lesson, 1)
+    );
+  }
   if (lesson.number === 2) {
     questions.push(
       { ...exampleQuestion("use", "n-avera", 1), recap: true },
-      { ...exampleQuestion("meaning", "n-itthi", 2), recap: true }
+      { ...exampleQuestion("case", "n-itthi", 2), recap: true }
     );
   }
   if (lesson.number > 2) {
@@ -1004,7 +1269,8 @@ function renderLesson(lesson) {
         <div id="lesson-examples" class="study-section"></div>
       </section>
       <section class="study-section" aria-labelledby="short-title">
-        <h2 id="short-title">Kiểm tra nhanh</h2>
+        <div class="section-intro"><h2 id="short-title">Kiểm tra nhanh</h2>
+          <p class="muted">Đọc nghĩa từng từ rồi xem từ nào đi với từ nào trong câu.</p></div>
         <div id="short-quiz" class="quiz-wrap"></div>
       </section>
     </div>
@@ -1044,24 +1310,73 @@ function renderExamples(lesson, source) {
   const rest = current.examples.length > 2
     ? [{ ...current, use: `Thêm ví dụ về ${current.use.toLocaleLowerCase("vi")}`, examples: current.examples.slice(2) }, ...other]
     : other;
+  const isNominative = lesson.id === "nominative";
+  const missing = isNominative ? lesson.groups.filter(([use]) => !groups.some(group => group.use === use))
+    .map(([use, description]) => ({ use, description, examples: [] })) : [];
   container.innerHTML = `
     <div class="section-intro"><h3>${h(current.use)}</h3><p class="muted">${h(current.description)}</p></div>
+    ${isNominative ? renderReading(current.use) : ""}
     <div class="example-list">${short.map(exampleCard).join("")}</div>
-    ${rest.length ? disclosure("Các cách dùng và ví dụ khác", `<div class="subtopics">
-      ${rest.map(group => disclosure(h(group.use), `<p class="muted">${h(group.description)}</p>${group.examples.map(exampleCard).join("")}`)).join("")}</div>`) : ""}`;
+    ${rest.length || missing.length ? disclosure(isNominative ? "4 tình huống còn lại và ví dụ thêm" : "Các cách dùng và ví dụ khác",
+      `<div class="subtopics">${rest.concat(missing).map(group => disclosure(h(group.use), `
+        <p class="muted">${h(group.description)}</p>
+        ${isNominative ? renderReading(group.use) : ""}
+        ${group.examples.map(exampleCard).join("")}`)).join("")}</div>`) : ""}`;
+}
+
+function renderReading(use) {
+  const reading = Object.hasOwn(nominativeReading, use) ? nominativeReading[use] : null;
+  if (!reading) return "";
+  const [vi, en, pali, why] = reading;
+  const entries = annotatedWords(readingRoleIds[use], pali);
+  return `<article class="reading">
+    <dl class="reading-lines">
+      <dt>Việt</dt><dd>${h(vi)}</dd>
+      <dt>Anh</dt><dd lang="en">${h(en)}</dd>
+      <dt>Pāli</dt><dd lang="pi" class="pali">${h(pali)}</dd>
+    </dl>
+    <p>${h(why)}</p>
+    ${renderSampleAnalysis(entries)}
+    ${use === "Phân từ đi với chủ ngữ" ? `
+      <p class="pali" lang="pi">Bhikkhu sīghaṁ gacchati.</p>
+      ${renderSampleAnalysis(annotatedWords("reading-manner", "Bhikkhu sīghaṁ gacchati."))}` : ""}
+  </article>`;
 }
 
 function exampleCard(ex) {
+  const entries = annotatedWords(ex.id, ex.pali);
   const parts = ex.pali.split(/(\[\[[^\]]+\]\])/gu);
-  const quote = parts.map(part => part.startsWith("[[")
-    ? `<button type="button" class="word" data-word="${ex.id}" aria-haspopup="dialog">${h(part.slice(2, -2))}</button>`
-    : h(part)).join("");
+  let index = 0;
+  const quote = parts.map(part => {
+    if (part.startsWith("[[")) {
+      index++;
+      return `<button type="button" class="word" data-word="${ex.id}" aria-haspopup="dialog">${h(part.slice(2, -2))}</button>`;
+    }
+    return part.split(/(\p{L}+(?:-\p{L}+)*)/gu).map((word, position) => {
+      if (position % 2 === 0) return h(word);
+      const entry = entries[index++];
+      return entry?.caseId === ex.lesson.id ? `<span class="pill sample-case ${entry.caseId}">${h(word)}</span>` : h(word);
+    }).join("");
+  }).join("");
   return `<article class="example">
     <p class="reference">${sourceReference(ex.source, ex.reference)}</p>
     <p class="pali pali-quote" lang="pi">${quote}</p>
     <p class="explanation">${h(ex.why)}</p>
+    ${renderSampleAnalysis(entries)}
     <details class="translation"><summary>Xem bản dịch</summary><p>${h(ex.vi)}</p></details>
   </article>`;
+}
+
+function renderSampleAnalysis(entries) {
+  return `<details class="glossary sample-analysis" open>
+    <summary>Nghĩa và vai trò từng từ</summary>
+    <dl>${entries.map(({ word, meaning, role, caseId }) => `<div>
+      <dt lang="pi" class="pali">${h(word)}</dt>
+      <dd><span class="sample-meaning">${h(meaning)}</span>
+        ${caseId ? `<span class="pill tag ${caseId}">${lessonsById[caseId].name}${word.toLowerCase() === "sabbeva" ? " (sabbe)" : ""}</span> ` : ""}
+        ${h(role)}</dd>
+    </div>`).join("")}</dl>
+  </details>`;
 }
 
 function openWord(trigger, id) {
@@ -1113,21 +1428,31 @@ function tokenizedFind(text) {
   }));
 }
 
-function plainMarkedSnippet(snippet, targetCase) {
+function plainMarkedSnippet(snippet) {
   return snippet.split(/(‹[^›]+›)/gu).map(part => part.startsWith("‹")
-    ? `<strong class="quiz-target${targetCase ? " pill " + targetCase : ""}">${h(part.slice(1, -1))}</strong>` : h(part)).join("");
+    ? `<strong class="quiz-target">${h(part.slice(1, -1))}</strong>` : h(part)).join("");
+}
+
+function renderGlossary(snippet) {
+  const entries = glossaryEntries(snippet);
+  return `<details class="glossary" open>
+    <summary>Nghĩa từng từ</summary>
+    <dl>${entries.map(([word, meaning]) => `<div><dt lang="pi" class="pali">${h(word)}</dt>
+      <dd>${h(meaning || "—")}</dd></div>`).join("")}</dl>
+  </details>`;
 }
 
 function renderQuestionInput(item, question, answered, value) {
+  const glossary = renderGlossary(question.snippet);
   if (question.type === "find") {
     const chosen = value || [];
     return `<div class="pali pali-quote pick-words" lang="pi">
       ${tokenizedFind(question.snippet).map((word, index) => /^\p{L}|^[“‘]\p{L}/u.test(word.text)
         ? `<button type="button" class="pick-word${answered && word.correct ? " answer-correct " + item.id : ""}" data-token="${index}"
             aria-pressed="${chosen.includes(index)}"${answered ? " disabled" : ""}>${h(word.text)}</button>`
-        : `<span>${h(word.text)}</span>`).join("")}</div>`;
+        : `<span>${h(word.text)}</span>`).join("")}</div>${glossary}`;
   }
-  const quote = `<p class="pali pali-quote" lang="pi">${plainMarkedSnippet(question.snippet, question.targetCase)}</p>`;
+  const quote = `<p class="pali pali-quote" lang="pi">${plainMarkedSnippet(question.snippet)}</p>` + glossary;
   if (question.type === "ending") {
     return quote + `<label class="ending">Điền đuôi
       <input name="ending" type="text" required maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -1270,7 +1595,9 @@ function reviewVerse(review, [reference, verse], verseNumber) {
     return `<button type="button" class="verse-word${result ? " solved " + caseId : ""}" data-verse-word="${key}"
       aria-haspopup="dialog"${result ? ` aria-label="${h(word)} · ${lessonsById[caseId].name} · Đã đúng"` : ""}>${h(word)}</button>`;
   }).join("");
-  return `<article class="verse"><p class="reference">${h(reference)}</p><p class="pali-quote pali" lang="pi">${line}</p></article>`;
+  const words = verse.replace(/\[\[([^|]+)\|[^\]]+\]\]/gu, "$1");
+  return `<article class="verse"><p class="reference">${h(reference)}</p>
+    <p class="pali-quote pali" lang="pi">${line}</p>${renderGlossary(words)}</article>`;
 }
 
 function renderReview(review) {
