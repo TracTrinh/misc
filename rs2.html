@@ -51,17 +51,6 @@ body{
 .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;background:var(--bg-inner);border:1px solid var(--sep);border-radius:4px;padding:.85rem 1.2rem;margin-bottom:2.2rem;font-size:.8rem;color:#7a4f28;line-height:1.6}
 .legend-item{display:flex;align-items:center;gap:.35rem}
 
-/* Toggle hien/an phan dich Viet */
-.view-options{display:flex;justify-content:center;margin:-.7rem 0 2rem}
-.translation-toggle{display:inline-flex;align-items:center;gap:.55rem;background:var(--bg-inner);border:1px solid var(--sep);border-radius:999px;padding:.48rem .85rem .48rem .55rem;color:#6b4c22;font-size:.82rem;line-height:1;box-shadow:1px 1px 5px var(--shadow);cursor:pointer;user-select:none}
-.translation-toggle input{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
-.translation-switch{position:relative;display:inline-block;width:2.35rem;height:1.25rem;border-radius:999px;background:#d7c098;transition:background .2s ease}
-.translation-switch::after{content:'';position:absolute;top:.17rem;left:.18rem;width:.91rem;height:.91rem;border-radius:50%;background:#fffdf7;box-shadow:0 1px 3px rgba(80,45,10,.25);transition:transform .2s ease}
-.translation-toggle input:checked + .translation-switch{background:var(--gold-l)}
-.translation-toggle input:checked + .translation-switch::after{transform:translateX(1.06rem)}
-.translation-toggle input:focus-visible + .translation-switch{outline:2px solid var(--gold);outline-offset:3px}
-.translation-text{white-space:nowrap}
-
 /* ── Section label ── */
 .section-label{font-family:var(--font-ttl);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);text-align:center;margin:2.8rem 0 1.2rem;display:flex;align-items:center;gap:.8rem}
 .section-label::before,.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--sep))}
@@ -129,7 +118,7 @@ body{
 .token.a.ai .pali-w{color:var(--ca);font-style:italic}
 .token.b.bi .pali-w{color:var(--cb);font-style:italic}
 
-/* Geminata đỏ nghiêng bên trong pali-w */
+/* Geminata đỏ bên trong pali-w */
 .r{color:var(--cr)}
 
 /* Biến cách nghiêng bên trong pali-w — kế thừa màu của token cha */
@@ -158,6 +147,8 @@ body{
   font-style:normal;
 }
 
+.note p{margin-top:.55em}
+
 /* ── Dòng saccena ── */
 .sacca .pali-w{color:var(--crimson)}
 
@@ -168,7 +159,6 @@ html.translation-off .gloss,
 html.translation-off .note,
 html.translation-off .footer{display:none}
 html.translation-off .header{margin-bottom:1.35rem}
-html.translation-off .view-options{margin-bottom:2.15rem}
 html.translation-off .stanza{padding:1.2rem 1.6rem;margin-bottom:1.15rem}
 html.translation-off .stanza-num{margin-bottom:.75rem}
 html.translation-off .iline{gap:.16rem 1.35rem;margin-bottom:.55rem;align-items:baseline}
@@ -215,6 +205,8 @@ html.translation-off .breath{font-size:1.18em}
 .reader-controls button:hover{background:rgba(212,168,67,.14)}
 .reader-controls button:active{background:rgba(201,169,110,.35)}
 
+#toggle-vietnamese[aria-pressed="true"]{background:rgba(201,169,110,.35);color:var(--crimson)}
+.reader-controls button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 @media print{
   @page{size:A4;margin:1.8cm 1.5cm 1.8cm 1.5cm}
   body{
@@ -223,7 +215,7 @@ html.translation-off .breath{font-size:1.18em}
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  .legend,.view-options,.reader-controls{display:none}
+  .legend,.reader-controls{display:none}
   .header{margin-bottom:1rem;padding:1rem 0 .8rem}
   .header::before{display:none}
   .section-label{
@@ -281,7 +273,6 @@ html.translation-off .breath{font-size:1.18em}
   .stanza{padding:1rem 1rem 1rem 1.2rem;overflow:hidden}
   .pali-w{font-size:var(--reader-font-size)}
   .iline{gap:.1rem .8rem}
-  .view-options{margin:-.5rem 0 1.5rem}
   html.translation-off .iline{
     display:flex;
     flex-wrap:wrap;
@@ -335,69 +326,59 @@ try{
   <div class="title-viet">Kinh Châu Báu</div>
 </div>
 
-<div class="view-options" aria-label="Tùy chọn hiển thị">
-  <label class="translation-toggle" for="toggle-vietnamese">
-    <input id="toggle-vietnamese" type="checkbox">
-    <span class="translation-switch" aria-hidden="true"></span>
-    <span class="translation-text">Dịch Việt</span>
-  </label>
-</div>
-
-<!-- LEGEND (ẩn) -->
-
 <!-- ═══════════════════════════════
      KỆ 01 — NIDĀNA
 ════════════════════════════════ -->
-<div class="section-label">Dẫn nhập v4 — Nidāna</div>
+<div class="section-label">Dẫn nhập — Nidāna</div>
 <div class="stanza">
   <span class="stanza-num">01</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Paṇi<span class="r">dhā</span>na<span class="ai">to</span></span><span class="gloss">kể từ lời nguyện</span></span>
+    <span class="token a"><span class="pali-w">Paṇi<span class="r">dhā</span>na<span class="ai">to</span></span><span class="gloss">từ lời phát nguyện</span></span>
     <span class="token b"><span class="pali-w">pa<span class="r">ṭṭh</span>ā<span class="bi">ya</span>,</span><span class="gloss">bắt đầu</span></span>
     <span class="token a"><span class="pali-w">Tathāga<span class="ai">tassa</span></span><span class="gloss">của Như Lai</span></span>
   </div>
 
   <div class="iline">
     <span class="token b"><span class="pali-w">dasa</span><span class="gloss">mười</span></span>
-    <span class="token a"><span class="pali-w">pārami<span class="ai">yo</span>,</span><span class="gloss">ba-la-mật</span></span>
+    <span class="token a"><span class="pali-w">pārami<span class="ai">yo</span>,</span><span class="gloss">pháp ba-la-mật</span></span>
     <span class="token b"><span class="pali-w">dasa</span><span class="gloss">mười</span></span>
-    <span class="token a"><span class="pali-w">upa·pārami<span class="ai">yo</span>,</span><span class="gloss">trung ba-la-mật</span></span>
+    <span class="token a"><span class="pali-w">upa·pārami<span class="ai">yo</span>,</span><span class="gloss">pháp ba-la-mật bậc trung</span></span>
     <span class="token b"><span class="pali-w">dasa</span><span class="gloss">mười</span></span>
-    <span class="token a"><span class="pali-w">parama<span class="r">tth</span>a·pārami<span class="ai">yoti</span></span><span class="gloss">thắng nghĩa ba-la-mật</span></span>
+    <span class="token a"><span class="pali-w">parama<span class="r">tth</span>a·pārami<span class="ai">yoti</span></span><span class="gloss">pháp ba-la-mật tối thượng</span></span>
     <span class="breath">◎</span>
   </div>
 
   <div class="iline">
-    <span class="token b"><span class="pali-w">samatiṁsa</span><span class="gloss">ba mươi</span></span>
-    <span class="token a"><span class="pali-w">pārami<span class="ai">yo</span>,</span><span class="gloss">ba-la-mật</span></span>
+    <span class="token b"><span class="pali-w">samatiṁsa</span><span class="gloss">tròn ba mươi</span></span>
+    <span class="token a"><span class="pali-w">pārami<span class="ai">yo</span>,</span><span class="gloss">pháp ba-la-mật</span></span>
     <span class="token b"><span class="pali-w">pañca</span><span class="gloss">năm</span></span>
-    <span class="token a"><span class="pali-w">mahā·pari<span class="r">cc</span>āge</span><span class="gloss">đại xả thí</span></span>
+    <span class="token a"><span class="pali-w">mahā·pari<span class="r">cc</span>āge</span><span class="gloss">đại thí</span></span>
     <span class="breath">◎</span>
   </div>
 
   <div class="iline">
-    <span class="token b"><span class="pali-w">loka<span class="r">tth</span>a·cariyaṁ,</span><span class="gloss">hành vì lợi thế gian</span></span>
-    <span class="token a"><span class="pali-w">ñāta<span class="r">tth</span>a·cariyaṁ,</span><span class="gloss">hành vì lợi thân tộc</span></span>
-    <span class="token b"><span class="pali-w">Bu<span class="r">ddh</span>a<span class="r">tth</span>a·cariya<span class="bi">nti</span></span><span class="gloss">hành vì Phật đạo</span></span>
+    <span class="token b"><span class="pali-w">loka<span class="r">tth</span>a·cariyaṁ,</span><span class="gloss">hạnh vì lợi ích thế gian</span></span>
+    <span class="token a"><span class="pali-w">ñāta<span class="r">tth</span>a·cariyaṁ,</span><span class="gloss">hạnh vì lợi ích thân quyến</span></span>
+    <span class="token b"><span class="pali-w">Bu<span class="r">ddh</span>a<span class="r">tth</span>a·cariya<span class="bi">nti</span></span><span class="gloss">hạnh vì quả vị Phật</span></span>
     <span class="breath">◎</span>
   </div>
 
   <div class="iline">
     <span class="token a"><span class="pali-w">tis<span class="ai">so</span></span><span class="gloss">ba</span></span>
-    <span class="token b"><span class="pali-w">cariyā<span class="bi">yo</span></span><span class="gloss">hạnh hành</span></span>
-    <span class="token a"><span class="pali-w">pacchima·bhave,</span><span class="gloss">kiếp chót</span></span>
-    <span class="token b"><span class="pali-w">ga<span class="r">bh</span>ha·vo<span class="r">kk</span>antiṁ,</span><span class="gloss">sự thụ thai</span></span>
-    <span class="token a"><span class="pali-w">jātiṁ,</span><span class="gloss">sự sinh ra</span></span>
+    <span class="token b"><span class="pali-w">cariyā<span class="bi">yo</span>,</span><span class="gloss">hạnh ấy</span></span>
+    <span class="token a"><span class="pali-w">pacchima·bhave</span><span class="gloss">trong kiếp chót</span></span>
+    <span class="token b"><span class="pali-w">ga<span class="r">bbh</span>a·vo<span class="r">kk</span>antiṁ,</span><span class="gloss">sự nhập thai</span></span>
+    <span class="token a"><span class="pali-w">jātiṁ,</span><span class="gloss">sự đản sinh</span></span>
     <span class="token b"><span class="pali-w">abhi·ni<span class="r">kkh</span>amanaṁ</span><span class="gloss">sự xuất gia</span></span>
-    <span class="token a"><span class="pali-w">padhāna·cariyaṁ</span><span class="gloss">hạnh tinh tấn</span></span>
+    <span class="token a"><span class="pali-w">padhāna·cariyaṁ</span><span class="gloss">hạnh tinh cần</span></span>
     <span class="breath">◎</span>
   </div>
 
   <div class="iline">
-    <span class="token b"><span class="pali-w">Bodhi·pa<span class="r">ll</span>aṅke</span><span class="gloss">tại tòa Bồ-đề</span></span>
-    <span class="token a"><span class="pali-w">Māra·vijayaṁ</span><span class="gloss">sự chiến thắng Ma-vương</span></span>
-    <span class="token b"><span class="pali-w">sa<span class="r">bb</span>a<span class="r">ññu</span>·tañ<span class="r">ñā</span>ṇap·<span class="r">p</span>aṭi·vedhaṁ</span><span class="gloss">sự thông đạt trí nhất thiết trí</span></span>
+    <span class="token b"><span class="pali-w">Bodhi·pa<span class="r">ll</span>aṅke</span><span class="gloss">nơi bảo tọa Bồ-đề</span></span>
+    <span class="token a"><span class="pali-w">Māra·vijayaṁ</span><span class="gloss">sự chiến thắng Ma vương</span></span>
+    <span class="token b"><span class="pali-w">sa<span class="r">bb</span>a<span class="r">ññu</span>·tañ<span class="r">ñā</span>ṇap·<span class="r">p</span>aṭi·vedhaṁ</span><span class="gloss">sự chứng ngộ trí Toàn tri</span></span>
     <span class="breath">◎</span>
   </div>
 
@@ -409,74 +390,74 @@ try{
   </div>
 
   <div class="iline">
-    <span class="token b"><span class="pali-w">sa<span class="r">bb</span>epi·<span class="bi">me</span></span><span class="gloss">tất cả những</span></span>
-    <span class="token a"><span class="pali-w">Buddha·guṇe</span><span class="gloss">Phật đức này</span></span>
+    <span class="token b"><span class="pali-w">sa<span class="r">bb</span>epi·<span class="bi">me</span></span><span class="gloss">tất cả … này</span></span>
+    <span class="token a"><span class="pali-w">Buddha·guṇe</span><span class="gloss">ân đức Phật</span></span>
     <span class="token b"><span class="pali-w">āva<span class="r">jj</span>e<span class="bi">tvā</span></span><span class="gloss">sau khi hướng tâm đến</span></span>
-    <span class="token a"><span class="pali-w">Vesāli<span class="ai">yā</span></span><span class="gloss">ở Vesāli</span></span>
+    <span class="token a"><span class="pali-w">Vesāli<span class="ai">yā</span></span><span class="gloss">của thành Vesāli</span></span>
     <span class="token b"><span class="pali-w">tīsu</span><span class="gloss">trong ba</span></span>
-    <span class="token a"><span class="pali-w">pākāran·tare<span class="ai">su</span></span><span class="gloss">khoảng giữa các vòng thành</span></span>
+    <span class="token a"><span class="pali-w">pākāran·tare<span class="ai">su</span></span><span class="gloss">khoảng giữa các vòng tường thành</span></span>
     <span class="breath">◎</span>
   </div>
 
   <div class="iline">
-    <span class="token b"><span class="pali-w">tiyāma·ra<span class="r">tt</span>iṁ</span><span class="gloss">suốt đêm ba canh</span></span>
+    <span class="token b"><span class="pali-w">tiyāma·ra<span class="r">tt</span>iṁ</span><span class="gloss">suốt ba canh đêm</span></span>
     <span class="token a"><span class="pali-w">pari<span class="r">tt</span>aṁ</span><span class="gloss">kinh hộ trì</span></span>
-    <span class="token b"><span class="pali-w">karo<span class="bi">nto</span></span><span class="gloss">đang tụng đọc</span></span>
+    <span class="token b"><span class="pali-w">karo<span class="bi">nto</span></span><span class="gloss">tụng</span></span>
     <span class="token a"><span class="pali-w">āyasmā</span><span class="gloss">tôn giả</span></span>
-    <span class="token b"><span class="pali-w">Ānanda·<span class="r">tth</span>ero</span><span class="gloss">Ānanda trưởng lão</span></span>
+    <span class="token b"><span class="pali-w">Ānanda·<span class="r">tth</span>ero</span><span class="gloss">trưởng lão Ānanda</span></span>
     <span class="token a"><span class="pali-w">viya,</span><span class="gloss">như</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">kāru<span class="r">ññ</span>a·ci<span class="r">tt</span>aṁ</span><span class="gloss">tâm bi mẫn</span></span>
-    <span class="token a"><span class="pali-w">upa<span class="r">ṭṭh</span>ape<span class="ai">tvā</span></span><span class="gloss">sau khi an trú</span></span>
+    <span class="token a"><span class="pali-w">upa<span class="r">ṭṭh</span>ape<span class="ai">tvā</span></span><span class="gloss">sau khi khởi lên</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Bắt đầu từ lời nguyện thuở xa xưa của Như Lai — mười ba-la-mật, mười trung ba-la-mật, mười thắng nghĩa ba-la-mật (tổng cộng ba mươi ba-la-mật); năm đại xả thí; ba hạnh hành vì lợi thế gian, lợi thân tộc, và Phật đạo; ba hạnh hành đó trong kiếp chót: sự thụ thai, sự sinh ra, sự xuất gia, hạnh tinh tấn; sự chiến thắng Ma-vương tại tòa Bồ-đề; sự thông đạt trí nhất thiết trí; sự chuyển Pháp luân và chín pháp siêu thế — sau khi hướng tâm đến tất cả những Phật đức này, [Đức Phật truyền dạy kinh này để] tụng đọc suốt đêm ba canh trong ba khoảng giữa các vòng thành ở Vesāli, như tôn giả Ānanda trưởng lão đã an trú tâm bi mẫn mà tụng đọc.</div>
+  <div class="note">Sau khi hướng tâm đến tất cả các ân đức Phật này, kể từ lời phát nguyện của Như Lai: mười pháp ba-la-mật, mười pháp ba-la-mật bậc trung và mười pháp ba-la-mật tối thượng, tổng cộng ba mươi pháp; năm đại thí; ba hạnh: vì lợi ích thế gian, vì lợi ích thân quyến, vì quả vị Phật; trong kiếp chót: sự nhập thai, sự đản sinh, sự xuất gia, hạnh tinh cần, sự chiến thắng Ma vương và sự chứng ngộ trí Toàn tri nơi bảo tọa Bồ-đề, sự chuyển Pháp luân, cùng chín pháp siêu thế; và sau khi khởi tâm bi mẫn như tôn giả trưởng lão Ānanda, người đã tụng kinh hộ trì suốt ba canh đêm trong khoảng giữa ba vòng tường thành Vesāli, … <em>(nối sang kệ 02)</em><p><em>Mục 01–02 là lời dẫn theo bản tụng hộ trì. Chính kinh Khp 6 / Snp 2.1 bắt đầu từ mục 03 (Yānīdha…).</em></p></div>
 </div>
 
 <!-- ═══════════════════════════════
      KỆ 02 — PARITA
 ════════════════════════════════ -->
-<div class="section-label">Lời giới thiệu — Parita</div>
+<div class="section-label">Lời giới thiệu — Paritta</div>
 <div class="stanza">
   <span class="stanza-num">02</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Koṭī·sata·saha<span class="r">ss</span>esu</span><span class="gloss">trong hàng trăm ngàn triệu</span></span>
+    <span class="token a"><span class="pali-w">Koṭī·sata·saha<span class="r">ss</span>esu</span><span class="gloss">trong trăm ngàn koṭi (một ngàn tỷ)</span></span>
     <span class="token b"><span class="pali-w">ca<span class="r">kk</span>avāḷesu</span><span class="gloss">thế giới</span></span>
     <span class="token a"><span class="pali-w">devatā</span><span class="gloss">chư thiên</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">Ya<span class="r">ss</span>ā'naṁ</span><span class="gloss">lời ban phúc của kinh này</span></span>
-    <span class="token a"><span class="pali-w">paṭigga<span class="r">ṇh</span>anti</span><span class="gloss">tiếp nhận</span></span>
-    <span class="token b"><span class="pali-w">yañca</span><span class="gloss">và điều mà</span></span>
+    <span class="token b"><span class="pali-w">Ya<span class="r">ss</span>ā'ṇaṁ</span><span class="gloss">uy lệnh của kinh ấy</span></span>
+    <span class="token a"><span class="pali-w">paṭigga<span class="r">ṇh</span>anti</span><span class="gloss">kính nhận</span></span>
+    <span class="token b"><span class="pali-w">yañca</span><span class="gloss">và kinh nào</span></span>
     <span class="token a"><span class="pali-w">Vesāliyā</span><span class="gloss">ở Vesāli</span></span>
-    <span class="token b"><span class="pali-w">pure</span><span class="gloss">trong kinh thành</span></span>
+    <span class="token b"><span class="pali-w">pure</span><span class="gloss">trong thành</span></span>
     <span class="breath">◎</span>
   </div>
 
   <hr class="idiv">
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">rogā·manu<span class="r">ss</span>a·du<span class="r">bh</span>i<span class="r">kkh</span>a·sambhūtaṁ</span><span class="gloss">phát sinh từ dịch bệnh, phi nhân, đói kém</span></span>
+    <span class="token a"><span class="pali-w">rogā·manu<span class="r">ss</span>a·du<span class="r">bbh</span>i<span class="r">kkh</span>a·sambhūtaṁ</span><span class="gloss">phát sinh từ bệnh tật, phi nhân, nạn đói</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">tividhaṁ</span><span class="gloss">ba loại</span></span>
-    <span class="token a"><span class="pali-w">bhayaṁ,</span><span class="gloss">tai hoạ</span></span>
+    <span class="token a"><span class="pali-w">bhayaṁ,</span><span class="gloss">tai họa</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">khi<span class="r">pp</span>a'mantara·dhāpesi,</span><span class="gloss">đã khiến tan biến mau chóng</span></span>
+    <span class="token b"><span class="pali-w">khi<span class="r">pp</span>a'mantara·dhāpesi,</span><span class="gloss">đã khiến mau chóng biến mất</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">pari<span class="r">tt</span>aṁ</span><span class="gloss">kinh hộ trì</span></span>
     <span class="token b"><span class="pali-w">taṁ</span><span class="gloss">ấy</span></span>
     <span class="token a"><span class="pali-w">bhaṇāma</span><span class="gloss">chúng ta hãy tụng</span></span>
-    <span class="token b"><span class="pali-w">he</span><span class="gloss">nào</span></span>
+    <span class="token b"><span class="pali-w">he</span><span class="gloss">này các vị</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Chư thiên trong hàng trăm ngàn triệu thế giới đón nhận lời ban phúc này — và kinh hộ trì ấy đã khiến tan biến mau chóng ba loại tai hoạ phát sinh từ dịch bệnh, phi nhân và đói kém trong kinh thành Vesāli — kinh hộ trì ấy, nào chúng ta hãy cùng tụng đọc.</div>
+  <div class="note">… này các vị, chúng ta hãy tụng kinh hộ trì ấy. Chư thiên trong trăm ngàn koṭi thế giới đều kính nhận uy lệnh của kinh ấy. Chính kinh ấy đã nhanh chóng dẹp tan ba mối họa ở thành Vesāli do bệnh tật, phi nhân và nạn đói gây ra.<p><em>Tách âm ghép: roga + amanussa + dubbhikkha (bệnh tật, phi nhân, nạn đói).</em></p></div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -487,16 +468,16 @@ try{
   <span class="stanza-num">03</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những gì ở đây</span></span>
+    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những … nào ở đây</span></span>
     <span class="token b"><span class="pali-w">bhūtāni</span><span class="gloss">chúng sinh</span></span>
     <span class="token a"><span class="pali-w">samāgatāni,</span><span class="gloss">đã tụ hội</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">Bhu<span class="r">mm</span>āni</span><span class="gloss">thuộc địa giới</span></span>
+    <span class="token b"><span class="pali-w">Bhu<span class="r">mm</span>āni</span><span class="gloss">ở trên mặt đất</span></span>
     <span class="token a"><span class="pali-w">vā</span><span class="gloss">hay</span></span>
-    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những gì</span></span>
+    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những vị nào</span></span>
     <span class="token a"><span class="pali-w">va</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">trên không trung</span></span>
+    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">giữa không trung</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">sa<span class="r">bb</span>eva</span><span class="gloss">tất cả</span></span>
@@ -505,14 +486,14 @@ try{
     <span class="token b"><span class="pali-w">bhavantu,</span><span class="gloss">mong được</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">athopi</span><span class="gloss">hơn nữa</span></span>
-    <span class="token b"><span class="pali-w">sa<span class="r">kk</span>acca</span><span class="gloss">chú tâm</span></span>
+    <span class="token a"><span class="pali-w">athopi</span><span class="gloss">và rồi</span></span>
+    <span class="token b"><span class="pali-w">sa<span class="r">kk</span>acca</span><span class="gloss">một cách cung kính</span></span>
     <span class="token a"><span class="pali-w">suṇantu</span><span class="gloss">hãy lắng nghe</span></span>
-    <span class="token b"><span class="pali-w">bhāsitaṁ</span><span class="gloss">lời này</span></span>
+    <span class="token b"><span class="pali-w">bhāsitaṁ</span><span class="gloss">lời được nói ra</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những chúng sinh nào đã tụ hội ở đây, dù thuộc địa giới hay không trung, mong tất cả đều hoan hỷ, và hãy chú tâm lắng nghe lời này.</div>
+  <div class="note">Những chúng sinh nào đã tụ hội nơi đây, dù ở trên mặt đất hay giữa không trung, mong tất cả đều hoan hỷ, và hãy cung kính lắng nghe lời này.</div>
 </div>
 
 <div class="stanza">
@@ -520,36 +501,36 @@ try{
 
   <div class="iline">
     <span class="token a"><span class="pali-w">Tasmā</span><span class="gloss">vì vậy</span></span>
-    <span class="token b"><span class="pali-w">hi</span><span class="gloss">thật vậy</span></span>
+    <span class="token b"><span class="pali-w">hi</span><span class="gloss">quả thật</span></span>
     <span class="token a"><span class="pali-w">bhūtā</span><span class="gloss">hỡi chúng sinh</span></span>
-    <span class="token b"><span class="pali-w">nisāmetha</span><span class="gloss">hãy chú ý lắng nghe</span></span>
+    <span class="token b"><span class="pali-w">nisāmetha</span><span class="gloss">hãy lắng nghe</span></span>
     <span class="token a"><span class="pali-w">sa<span class="r">bb</span>e,</span><span class="gloss">tất cả</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">me<span class="r">tt</span>aṁ</span><span class="gloss">từ tâm</span></span>
+    <span class="token b"><span class="pali-w">me<span class="r">tt</span>aṁ</span><span class="gloss">lòng từ</span></span>
     <span class="token a"><span class="pali-w">karotha</span><span class="gloss">hãy rải</span></span>
-    <span class="token b"><span class="pali-w">mānusiyā</span><span class="gloss">đối với nhân loại</span></span>
-    <span class="token a"><span class="pali-w">pajāya,</span><span class="gloss">chúng sanh</span></span>
+    <span class="token b"><span class="pali-w">mānusiyā</span><span class="gloss">thuộc loài người</span></span>
+    <span class="token a"><span class="pali-w">pajāya,</span><span class="gloss">đến chúng sinh</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">divā</span><span class="gloss">ban ngày</span></span>
     <span class="token a"><span class="pali-w">ca</span><span class="gloss">và</span></span>
     <span class="token b"><span class="pali-w">ra<span class="r">tt</span>o</span><span class="gloss">ban đêm</span></span>
-    <span class="token a"><span class="pali-w">ca</span><span class="gloss">cũng</span></span>
+    <span class="token a"><span class="pali-w">ca</span><span class="gloss">và</span></span>
     <span class="token b"><span class="pali-w">haranti</span><span class="gloss">mang đến</span></span>
-    <span class="token a"><span class="pali-w">ye</span><span class="gloss">những ai</span></span>
-    <span class="token b"><span class="pali-w">baliṁ,</span><span class="gloss">lễ vật cúng dường</span></span>
+    <span class="token a"><span class="pali-w">ye</span><span class="gloss">những người nào</span></span>
+    <span class="token b"><span class="pali-w">baliṁ,</span><span class="gloss">lễ vật dâng cúng</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">tasmā</span><span class="gloss">vì vậy</span></span>
-    <span class="token b"><span class="pali-w">hi</span><span class="gloss">thật vậy</span></span>
+    <span class="token b"><span class="pali-w">hi</span><span class="gloss">quả thật</span></span>
     <span class="token a"><span class="pali-w">ne</span><span class="gloss">họ</span></span>
-    <span class="token b"><span class="pali-w">ra<span class="r">kkh</span>atha</span><span class="gloss">hãy bảo hộ</span></span>
-    <span class="token a"><span class="pali-w">a<span class="r">pp</span>ama<span class="r">tt</span>ā</span><span class="gloss">không phóng dật</span></span>
+    <span class="token b"><span class="pali-w">ra<span class="r">kkh</span>atha</span><span class="gloss">hãy hộ trì</span></span>
+    <span class="token a"><span class="pali-w">a<span class="r">pp</span>ama<span class="r">tt</span>ā</span><span class="gloss">không xao lãng</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Vì vậy, hỡi tất cả chúng sinh, hãy chú tâm lắng nghe; hãy rải tâm từ đến chúng sanh nhân loại. Những ai ngày đêm mang lễ vật cúng dường, vì vậy hãy không phóng dật mà bảo hộ họ.</div>
+  <div class="note">Vì vậy, hỡi tất cả chúng sinh, hãy lắng nghe. Hãy rải lòng từ đến loài người, những người ngày đêm mang lễ vật dâng cúng các vị. Vì vậy, hãy hộ trì họ, đừng xao lãng.</div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -561,43 +542,43 @@ try{
   <span class="stanza-num">05</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yaṁ</span><span class="gloss">bất kỳ</span></span>
-    <span class="token b"><span class="pali-w">kiñci</span><span class="gloss">thứ gì</span></span>
-    <span class="token a"><span class="pali-w">vi<span class="r">tt</span>aṁ</span><span class="gloss">tài sản</span></span>
-    <span class="token b"><span class="pali-w">idha</span><span class="gloss">ở đây</span></span>
-    <span class="token a"><span class="pali-w">vā</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">huraṁ</span><span class="gloss">ở cõi kia</span></span>
-    <span class="token a"><span class="pali-w">vā,</span><span class="gloss">hoặc</span></span>
+    <span class="token a"><span class="pali-w">Yaṁ</span><span class="gloss">bất cứ</span></span>
+    <span class="token b"><span class="pali-w">kiñci</span><span class="gloss">gì</span></span>
+    <span class="token a"><span class="pali-w">vi<span class="r">tt</span>aṁ</span><span class="gloss">của cải</span></span>
+    <span class="token b"><span class="pali-w">idha</span><span class="gloss">ở đời này</span></span>
+    <span class="token a"><span class="pali-w">vā</span><span class="gloss">hay</span></span>
+    <span class="token b"><span class="pali-w">huraṁ</span><span class="gloss">ở đời khác</span></span>
+    <span class="token a"><span class="pali-w">vā,</span><span class="gloss">hay</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">sa<span class="r">gg</span>esu</span><span class="gloss">trên các cõi trời</span></span>
     <span class="token a"><span class="pali-w">vā</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">yaṁ</span><span class="gloss">bất kỳ</span></span>
-    <span class="token a"><span class="pali-w">ratanaṁ</span><span class="gloss">châu báu nào</span></span>
+    <span class="token b"><span class="pali-w">yaṁ</span><span class="gloss">nào</span></span>
+    <span class="token a"><span class="pali-w">ratanaṁ</span><span class="gloss">châu báu</span></span>
     <span class="token b"><span class="pali-w">paṇītaṁ</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">na</span><span class="gloss">không</span></span>
-    <span class="token b"><span class="pali-w">no</span><span class="gloss">nào</span></span>
-    <span class="token a"><span class="pali-w">samaṁ</span><span class="gloss">sánh bằng</span></span>
+    <span class="token b"><span class="pali-w">no</span><span class="gloss">hề</span></span>
+    <span class="token a"><span class="pali-w">samaṁ</span><span class="gloss">ngang bằng</span></span>
     <span class="token b"><span class="pali-w">a<span class="r">tth</span>i</span><span class="gloss">có</span></span>
     <span class="token a"><span class="pali-w">Tathāgat<span class="ai">ena</span>,</span><span class="gloss">với Như Lai</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">idampi</span><span class="gloss">đây cũng là</span></span>
-    <span class="token a"><span class="pali-w">Buddhe</span><span class="gloss">nơi Phật</span></span>
+    <span class="token a"><span class="pali-w">Buddhe</span><span class="gloss">nơi đức Phật</span></span>
     <span class="token b"><span class="pali-w">ratanaṁ</span><span class="gloss">châu báu</span></span>
     <span class="token a"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Dù có tài sản nào ở đây hay ở cõi kia, dù có châu báu thù thắng nào trên các cõi trời — không có gì sánh bằng Như Lai. Đây cũng là châu báu thù thắng nơi Đức Phật. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Bất cứ của cải gì ở đời này hay đời khác, hoặc châu báu thù thắng nào trên các cõi trời, không có gì sánh bằng Như Lai. Đây cũng là châu báu thù thắng nơi đức Phật. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <div class="stanza">
@@ -606,20 +587,20 @@ try{
   <div class="iline">
     <span class="token a"><span class="pali-w">Khayaṁ</span><span class="gloss">sự đoạn tận</span></span>
     <span class="token b"><span class="pali-w">virāgaṁ</span><span class="gloss">sự ly tham</span></span>
-    <span class="token a"><span class="pali-w">amataṁ</span><span class="gloss">bất tử</span></span>
+    <span class="token a"><span class="pali-w">amataṁ</span><span class="gloss">sự bất tử</span></span>
     <span class="token b"><span class="pali-w">paṇītaṁ,</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">yada<span class="r">jjh</span>agā</span><span class="gloss">điều mà đã chứng đạt</span></span>
-    <span class="token b"><span class="pali-w">Sakya·munī</span><span class="gloss">Thích-ca Mâu-ni</span></span>
-    <span class="token a"><span class="pali-w">samāhito,</span><span class="gloss">với tâm định</span></span>
+    <span class="token a"><span class="pali-w">yada<span class="r">jjh</span>agā</span><span class="gloss">điều mà … đã chứng đạt</span></span>
+    <span class="token b"><span class="pali-w">Sakya·munī</span><span class="gloss">bậc Thích-ca Mâu-ni</span></span>
+    <span class="token a"><span class="pali-w">samāhito,</span><span class="gloss">với tâm định tĩnh</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">na</span><span class="gloss">không có</span></span>
-    <span class="token a"><span class="pali-w">tena</span><span class="gloss">với</span></span>
-    <span class="token b"><span class="pali-w">dhammena</span><span class="gloss">Pháp ấy</span></span>
-    <span class="token a"><span class="pali-w">sama<span class="r">tth</span>i</span><span class="gloss">gì sánh bằng</span></span>
-    <span class="token b"><span class="pali-w">kiñci,</span><span class="gloss">bất kỳ thứ gì</span></span>
+    <span class="token b"><span class="pali-w">na</span><span class="gloss">không</span></span>
+    <span class="token a"><span class="pali-w">tena</span><span class="gloss">ấy</span></span>
+    <span class="token b"><span class="pali-w">dhammena</span><span class="gloss">với Pháp</span></span>
+    <span class="token a"><span class="pali-w">sama<span class="r">tth</span>i</span><span class="gloss">có … ngang bằng</span></span>
+    <span class="token b"><span class="pali-w">kiñci,</span><span class="gloss">bất cứ điều gì</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">idampi</span><span class="gloss">đây cũng là</span></span>
@@ -628,32 +609,32 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Sự đoạn tận, ly tham, bất tử thù thắng — điều mà Thích-ca Mâu-ni đã chứng đạt với tâm định — không có bất kỳ thứ gì sánh bằng Pháp ấy. Đây cũng là châu báu thù thắng nơi Pháp. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Sự đoạn tận, sự ly tham, sự bất tử thù thắng mà bậc Thích-ca Mâu-ni đã chứng đạt với tâm định tĩnh: không có bất cứ điều gì sánh bằng Pháp ấy. Đây cũng là châu báu thù thắng nơi Pháp. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <div class="stanza">
   <span class="stanza-num">07</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yaṁ</span><span class="gloss">điều mà</span></span>
-    <span class="token b"><span class="pali-w">Buddha·se<span class="r">ṭṭh</span>o</span><span class="gloss">Phật tối thắng</span></span>
-    <span class="token a"><span class="pali-w">pari·va<span class="r">ṇṇ</span>ayī</span><span class="gloss">đã tán thán</span></span>
-    <span class="token b"><span class="pali-w">suciṁ,</span><span class="gloss">thanh tịnh</span></span>
+    <span class="token a"><span class="pali-w">Yaṁ</span><span class="gloss">định mà</span></span>
+    <span class="token b"><span class="pali-w">Buddha·se<span class="r">ṭṭh</span>o</span><span class="gloss">đức Phật tối thượng</span></span>
+    <span class="token a"><span class="pali-w">pari·va<span class="r">ṇṇ</span>ayī</span><span class="gloss">đã ca ngợi</span></span>
+    <span class="token b"><span class="pali-w">suciṁ,</span><span class="gloss">là thanh tịnh</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">samādhi·mānantarika<span class="r">ññ</span>a·māhu,</span><span class="gloss">định vô gián — gọi là</span></span>
+    <span class="token a"><span class="pali-w">samādhi·mānantarika<span class="r">ññ</span>a·māhu,</span><span class="gloss">gọi là định cho quả tức thì (vô gián)</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">Samādhinā</span><span class="gloss">với định ấy</span></span>
-    <span class="token a"><span class="pali-w">tena</span><span class="gloss">bằng</span></span>
-    <span class="token b"><span class="pali-w">samo</span><span class="gloss">tương đương</span></span>
+    <span class="token b"><span class="pali-w">Samādhinā</span><span class="gloss">với định</span></span>
+    <span class="token a"><span class="pali-w">tena</span><span class="gloss">ấy</span></span>
+    <span class="token b"><span class="pali-w">samo</span><span class="gloss">ngang bằng</span></span>
     <span class="token a"><span class="pali-w">na</span><span class="gloss">không</span></span>
     <span class="token b"><span class="pali-w">vi<span class="r">jj</span>ati,</span><span class="gloss">có</span></span>
   </div>
@@ -664,14 +645,14 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Điều mà Phật tối thắng đã tán thán là thanh tịnh, được gọi là định vô gián — không có định nào tương đương với định ấy. Đây cũng là châu báu thù thắng nơi Pháp. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Định mà đức Phật tối thượng ca ngợi là thanh tịnh được gọi là định cho quả tức thì. Không có định nào sánh bằng định ấy. Đây cũng là châu báu thù thắng nơi Pháp. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -683,28 +664,28 @@ try{
   <span class="stanza-num">08</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những vị</span></span>
-    <span class="token b"><span class="pali-w">pu<span class="r">gg</span>alā</span><span class="gloss">bậc cá nhân</span></span>
+    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những … nào</span></span>
+    <span class="token b"><span class="pali-w">pu<span class="r">gg</span>alā</span><span class="gloss">bậc, hạng người</span></span>
     <span class="token a"><span class="pali-w">a<span class="r">ṭṭh</span>a</span><span class="gloss">tám</span></span>
-    <span class="token b"><span class="pali-w">sataṁ</span><span class="gloss">được bậc thiện trí tán thán</span></span>
+    <span class="token b"><span class="pali-w">sataṁ</span><span class="gloss">bởi các bậc thiện trí</span></span>
     <span class="token a"><span class="pali-w">pasa<span class="r">tth</span>ā,</span><span class="gloss">được tán thán</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">ca<span class="r">tt</span>āri</span><span class="gloss">bốn</span></span>
-    <span class="token a"><span class="pali-w">etāni</span><span class="gloss">những</span></span>
+    <span class="token a"><span class="pali-w">etāni</span><span class="gloss">ấy</span></span>
     <span class="token b"><span class="pali-w">yugāni</span><span class="gloss">đôi</span></span>
     <span class="token a"><span class="pali-w">honti,</span><span class="gloss">là</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">te</span><span class="gloss">các vị ấy</span></span>
-    <span class="token a"><span class="pali-w">da<span class="r">kkh</span>iṇeyyā</span><span class="gloss">xứng đáng thọ nhận</span></span>
-    <span class="token b"><span class="pali-w">Sugatassa</span><span class="gloss">của Thiện Thệ</span></span>
+    <span class="token a"><span class="pali-w">da<span class="r">kkh</span>iṇeyyā</span><span class="gloss">xứng đáng được cúng dường</span></span>
+    <span class="token b"><span class="pali-w">Sugatassa</span><span class="gloss">của đức Thiện Thệ</span></span>
     <span class="token a"><span class="pali-w">sāvakā,</span><span class="gloss">đệ tử</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">etesu</span><span class="gloss">đối với các vị này</span></span>
-    <span class="token a"><span class="pali-w">di<span class="r">nn</span>āni</span><span class="gloss">những gì được cúng dường</span></span>
-    <span class="token b"><span class="pali-w">maha<span class="r">pp</span>halāni</span><span class="gloss">quả báu lớn</span></span>
+    <span class="token b"><span class="pali-w">etesu</span><span class="gloss">nơi các vị này</span></span>
+    <span class="token a"><span class="pali-w">di<span class="r">nn</span>āni</span><span class="gloss">những gì được dâng cúng</span></span>
+    <span class="token b"><span class="pali-w">maha<span class="r">pp</span>halāni</span><span class="gloss">có quả lớn</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -714,40 +695,40 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Tám bậc cá nhân được bậc thiện trí tán thán — bốn đôi ấy — là đệ tử của Thiện Thệ, xứng đáng thọ nhận cúng dường; những gì cúng dường đến các vị ấy đều mang quả báu lớn. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Tám bậc được các bậc thiện trí tán thán, hợp thành bốn đôi: các vị ấy là đệ tử của đức Thiện Thệ, xứng đáng được cúng dường; những gì dâng cúng đến các vị này đều có quả lớn. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <div class="stanza">
   <span class="stanza-num">09</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những vị</span></span>
+    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những vị nào</span></span>
     <span class="token b"><span class="pali-w">su<span class="r">pp</span>ayuttā</span><span class="gloss">khéo chuyên tâm</span></span>
     <span class="token a"><span class="pali-w">manasā</span><span class="gloss">với tâm</span></span>
     <span class="token b"><span class="pali-w">daḷhena,</span><span class="gloss">kiên cố</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">ni<span class="r">kk</span>āmino</span><span class="gloss">không còn tham dục</span></span>
-    <span class="token b"><span class="pali-w">Gotama·sāsanamhi,</span><span class="gloss">trong giáo pháp của Gotama</span></span>
+    <span class="token a"><span class="pali-w">ni<span class="r">kk</span>āmino</span><span class="gloss">đã thoát ly tham dục</span></span>
+    <span class="token b"><span class="pali-w">Gotama·sāsanamhi,</span><span class="gloss">trong giáo pháp của đức Gotama</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">te</span><span class="gloss">các vị ấy</span></span>
-    <span class="token b"><span class="pali-w">pa<span class="r">tt</span>i·pa<span class="r">tt</span>ā</span><span class="gloss">đã đạt được điều đáng đạt</span></span>
-    <span class="token a"><span class="pali-w">amataṁ</span><span class="gloss">bất tử</span></span>
-    <span class="token b"><span class="pali-w">vigayha,</span><span class="gloss">thể nhập vào</span></span>
+    <span class="token b"><span class="pali-w">pa<span class="r">tt</span>i·pa<span class="r">tt</span>ā</span><span class="gloss">đã đạt điều cần đạt</span></span>
+    <span class="token a"><span class="pali-w">amataṁ</span><span class="gloss">Bất tử</span></span>
+    <span class="token b"><span class="pali-w">vigayha,</span><span class="gloss">sau khi thể nhập</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">la<span class="r">ddh</span>ā</span><span class="gloss">đã đạt được</span></span>
-    <span class="token b"><span class="pali-w">mudhā</span><span class="gloss">không tốn công</span></span>
-    <span class="token a"><span class="pali-w">nibbutiṁ</span><span class="gloss">Niết-bàn</span></span>
-    <span class="token b"><span class="pali-w">bhuñjamānā</span><span class="gloss">đang thụ hưởng</span></span>
+    <span class="token a"><span class="pali-w">la<span class="r">ddh</span>ā</span><span class="gloss">đã có được</span></span>
+    <span class="token b"><span class="pali-w">mudhā</span><span class="gloss">không tốn kém gì</span></span>
+    <span class="token a"><span class="pali-w">nibbutiṁ</span><span class="gloss">sự tịch tịnh</span></span>
+    <span class="token b"><span class="pali-w">bhuñjamānā</span><span class="gloss">đang thọ hưởng</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -757,14 +738,14 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những vị khéo chuyên tâm với tâm kiên cố, không còn tham dục trong giáo pháp của Gotama — các vị ấy đã thể nhập bất tử, đã đạt điều đáng đạt, đang thụ hưởng Niết-bàn không tốn công. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Những vị khéo chuyên tâm, tâm kiên cố, đã thoát ly tham dục trong giáo pháp của đức Gotama, đã đạt điều cần đạt, đã thể nhập Bất tử và đang thọ hưởng sự tịch tịnh có được mà không tốn kém gì. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!<p><em>Theo chú giải, amataṁ (Bất tử) ở đây chỉ Niết-bàn, còn nibbutiṁ chỉ sự an tịnh khi nhập Thánh quả (phalasamāpatti). Chú giải cũng hiểu nikkāmino theo nghĩa rộng là đã thoát khỏi mọi phiền não.</em></p></div>
 </div>
 
 <div class="stanza">
@@ -772,24 +753,24 @@ try{
 
   <div class="iline">
     <span class="token a"><span class="pali-w">Yathinda·khīlo</span><span class="gloss">như cột trụ thành</span></span>
-    <span class="token b"><span class="pali-w">pathavi·<span class="r">ss</span>ito</span><span class="gloss">được cắm sâu vào đất</span></span>
-    <span class="token a"><span class="pali-w">siyā,</span><span class="gloss">ví như</span></span>
+    <span class="token b"><span class="pali-w">pathavi·<span class="r">ss</span>ito</span><span class="gloss">cắm sâu vào đất</span></span>
+    <span class="token a"><span class="pali-w">siyā,</span><span class="gloss">giả như có</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">ca<span class="r">tubb</span>hi</span><span class="gloss">bởi bốn</span></span>
     <span class="token a"><span class="pali-w">vātehi</span><span class="gloss">luồng gió</span></span>
-    <span class="token b"><span class="pali-w">asa<span class="r">mp</span>akampiyo,</span><span class="gloss">không thể rung chuyển</span></span>
+    <span class="token b"><span class="pali-w">asa<span class="r">mp</span>akampiyo,</span><span class="gloss">không thể lay chuyển</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">tathūpamaṁ</span><span class="gloss">tương tự như vậy</span></span>
-    <span class="token b"><span class="pali-w">sa<span class="r">pp</span>urisaṁ</span><span class="gloss">bậc thiện nhân</span></span>
-    <span class="token a"><span class="pali-w">vadāmi,</span><span class="gloss">ta gọi</span></span>
+    <span class="token a"><span class="pali-w">tathūpamaṁ</span><span class="gloss">ví như vậy</span></span>
+    <span class="token b"><span class="pali-w">sa<span class="r">pp</span>urisaṁ</span><span class="gloss">bậc chân nhân</span></span>
+    <span class="token a"><span class="pali-w">vadāmi,</span><span class="gloss">Ta nói</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">yo</span><span class="gloss">vị nào</span></span>
-    <span class="token a"><span class="pali-w">ariya·saccāni</span><span class="gloss">Thánh đế</span></span>
-    <span class="token b"><span class="pali-w">avecca</span><span class="gloss">sau khi thấu hiểu</span></span>
-    <span class="token a"><span class="pali-w">passati</span><span class="gloss">thấy rõ</span></span>
+    <span class="token b"><span class="pali-w">yo</span><span class="gloss">người nào</span></span>
+    <span class="token a"><span class="pali-w">ariya·saccāni</span><span class="gloss">các Thánh đế</span></span>
+    <span class="token b"><span class="pali-w">avecca</span><span class="gloss">sau khi thấu suốt</span></span>
+    <span class="token a"><span class="pali-w">passati</span><span class="gloss">thấy</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -799,40 +780,40 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Như cột trụ thành được cắm sâu vào đất, không thể bị bốn luồng gió rung chuyển — ta gọi bậc thiện nhân là tương tự như vậy, là vị thấy rõ các Thánh đế sau khi thấu hiểu. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Ví như cột trụ thành cắm sâu vào đất, gió từ bốn phương không sao lay chuyển, Ta nói bậc chân nhân thấy rõ các Thánh đế bằng tuệ thấu suốt cũng vững vàng như vậy. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <div class="stanza">
   <span class="stanza-num">11</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những vị</span></span>
-    <span class="token b"><span class="pali-w">ariya·saccāni</span><span class="gloss">Thánh đế</span></span>
+    <span class="token a"><span class="pali-w">Ye</span><span class="gloss">những vị nào</span></span>
+    <span class="token b"><span class="pali-w">ariya·saccāni</span><span class="gloss">các Thánh đế</span></span>
     <span class="token a"><span class="pali-w">vibhāvayanti,</span><span class="gloss">thấu hiểu rõ ràng</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">gambhīra·pa<span class="r">ññ</span>ena</span><span class="gloss">được tuệ sâu xa</span></span>
-    <span class="token a"><span class="pali-w">sude·sitāni,</span><span class="gloss">khéo giảng dạy</span></span>
+    <span class="token b"><span class="pali-w">gambhīra·pa<span class="r">ññ</span>ena</span><span class="gloss">bởi bậc có trí tuệ sâu xa</span></span>
+    <span class="token a"><span class="pali-w">su·desitāni,</span><span class="gloss">đã được khéo thuyết giảng</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">kiñcāpi</span><span class="gloss">dù rằng</span></span>
-    <span class="token a"><span class="pali-w">te</span><span class="gloss">họ</span></span>
-    <span class="token b"><span class="pali-w">honti</span><span class="gloss">có thể</span></span>
+    <span class="token b"><span class="pali-w">kiñcāpi</span><span class="gloss">dù cho</span></span>
+    <span class="token a"><span class="pali-w">te</span><span class="gloss">các vị ấy</span></span>
+    <span class="token b"><span class="pali-w">honti</span><span class="gloss">có là</span></span>
     <span class="token a"><span class="pali-w">bhusaṁ</span><span class="gloss">rất</span></span>
     <span class="token b"><span class="pali-w">pamattā,</span><span class="gloss">phóng dật</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">na</span><span class="gloss">không</span></span>
-    <span class="token b"><span class="pali-w">te</span><span class="gloss">họ</span></span>
-    <span class="token a"><span class="pali-w">bhavaṁ</span><span class="gloss">một kiếp sinh</span></span>
-    <span class="token b"><span class="pali-w">a<span class="r">ṭṭh</span>ama·mādiyanti</span><span class="gloss">thứ tám sẽ nhận lãnh</span></span>
+    <span class="token b"><span class="pali-w">te</span><span class="gloss">các vị ấy</span></span>
+    <span class="token a"><span class="pali-w">bhavaṁ</span><span class="gloss">kiếp sống</span></span>
+    <span class="token b"><span class="pali-w">a<span class="r">ṭṭh</span>ama·mādiyanti</span><span class="gloss">nhận lấy … thứ tám</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -842,33 +823,33 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những vị thấu hiểu rõ ràng các Thánh đế được tuệ sâu xa khéo giảng dạy — dù họ có phóng dật rất nhiều, họ cũng sẽ không còn nhận lãnh kiếp sinh thứ tám nữa. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Những vị thấy rõ các Thánh đế do bậc có trí tuệ sâu xa khéo thuyết giảng, dù rất phóng dật, cũng không thọ sinh lần thứ tám. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <!-- ═══════════════════════════════
      KỆ 12–13 — NHẬP LƯU
 ════════════════════════════════ -->
-<div class="section-label">Tăng bảo — Kệ 12–13 (Nhập lưu)</div>
+<div class="section-label">Tăng bảo — Kệ 12–14 (Nhập lưu)</div>
 <div class="stanza-pair">
   <div class="stanza">
     <span class="stanza-num">12</span>
 
     <div class="iline">
-      <span class="token a"><span class="pali-w">Sahāva<span class="r">ss</span>a</span><span class="gloss">đồng thời với</span></span>
-      <span class="token b"><span class="pali-w">da<span class="r">ss</span>ana·sampadāya,</span><span class="gloss">sự thành tựu tri kiến</span></span>
+      <span class="token a"><span class="pali-w">Sahāva<span class="r">ss</span>a</span><span class="gloss">ngay cùng lúc, nơi vị ấy</span></span>
+      <span class="token b"><span class="pali-w">da<span class="r">ss</span>ana·sampadāya,</span><span class="gloss">với sự thành tựu tri kiến</span></span>
     </div>
     <div class="iline">
-      <span class="token a"><span class="pali-w">taya<span class="r">ss</span>u</span><span class="gloss">ba điều này</span></span>
+      <span class="token a"><span class="pali-w">taya<span class="r">ss</span>u</span><span class="gloss">ba … ấy</span></span>
       <span class="token b"><span class="pali-w">dhammā</span><span class="gloss">pháp</span></span>
       <span class="token a"><span class="pali-w">jahitā</span><span class="gloss">được từ bỏ</span></span>
-      <span class="token b"><span class="pali-w">bhavanti:</span><span class="gloss">trở nên</span></span>
+      <span class="token b"><span class="pali-w">bhavanti:</span><span class="gloss">là, trở nên</span></span>
     </div>
     <div class="iline">
       <span class="token a"><span class="pali-w">sa<span class="r">kk</span>āya·di<span class="r">ṭṭh</span>i</span><span class="gloss">thân kiến</span></span>
@@ -876,25 +857,26 @@ try{
     </div>
     <div class="iline">
       <span class="token a"><span class="pali-w">sīla<span class="r">bb</span>ataṁ</span><span class="gloss">giới cấm thủ</span></span>
-      <span class="token b"><span class="pali-w">vāpi</span><span class="gloss">hoặc bất kỳ</span></span>
-      <span class="token a"><span class="pali-w">yada<span class="r">tth</span>i</span><span class="gloss">điều gì có</span></span>
-      <span class="token b"><span class="pali-w">kiñci</span><span class="gloss">bất luận thứ gì</span></span>
+      <span class="token b"><span class="pali-w">vāpi</span><span class="gloss">hoặc cả</span></span>
+      <span class="token a"><span class="pali-w">yada<span class="r">tth</span>i</span><span class="gloss">nào hiện có</span></span>
+      <span class="token b"><span class="pali-w">kiñci</span><span class="gloss">bất cứ điều gì</span></span>
       <span class="breath">◎</span>
     </div>
+    <div class="note">Ngay cùng lúc với sự thành tựu tri kiến, nơi vị ấy ba pháp được từ bỏ: thân kiến, hoài nghi, và bất cứ giới cấm thủ nào hiện có.</div>
   </div>
 
   <div class="stanza">
     <span class="stanza-num">13</span>
 
     <div class="iline">
-      <span class="token a"><span class="pali-w">Ca<span class="r">tūh</span>a·pāyehi</span><span class="gloss">khỏi bốn cõi khổ</span></span>
+      <span class="token a"><span class="pali-w">Ca<span class="r">tūh</span>a·pāyehi</span><span class="gloss">khỏi bốn đọa xứ</span></span>
       <span class="token b"><span class="pali-w">ca</span><span class="gloss">và</span></span>
-      <span class="token a"><span class="pali-w">vi<span class="r">pp</span>amutto,</span><span class="gloss">được giải thoát hoàn toàn</span></span>
+      <span class="token a"><span class="pali-w">vi<span class="r">pp</span>amutto,</span><span class="gloss">hoàn toàn thoát khỏi</span></span>
     </div>
     <div class="iline">
-      <span class="token b"><span class="pali-w">cha<span class="r">cc</span>ābhi<span class="r">ṭṭh</span>ānāni</span><span class="gloss">sáu trọng tội</span></span>
+      <span class="token b"><span class="pali-w">cha<span class="r">cc</span>ābhiṭhānāni</span><span class="gloss">sáu điều nghiêm trọng</span></span>
       <span class="token a"><span class="pali-w">a<span class="r">bh</span>abba</span><span class="gloss">không thể</span></span>
-      <span class="token b"><span class="pali-w">kātuṁ</span><span class="gloss">làm được</span></span>
+      <span class="token b"><span class="pali-w">kātuṁ</span><span class="gloss">làm</span></span>
       <span class="breath">◎</span>
     </div>
     <div class="iline">
@@ -904,14 +886,14 @@ try{
       <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
     </div>
     <div class="iline">
-      <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-      <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+      <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+      <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
       <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-      <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+      <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
       <span class="breath">◎</span>
     </div>
 
-    <div class="note">Đồng thời với sự thành tựu tri kiến, ba pháp được từ bỏ: thân kiến, hoài nghi, giới cấm thủ — dù có bất luận thứ gì. Vị ấy được giải thoát hoàn toàn khỏi bốn cõi khổ và không thể làm sáu trọng tội. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+    <div class="note">Vị ấy hoàn toàn thoát khỏi bốn đọa xứ và không thể phạm bất cứ điều nào trong sáu điều nghiêm trọng. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!<p><em>Theo chú giải, sáu điều ấy là giết mẹ, giết cha, giết một vị A-la-hán, cố ý làm thân Phật chảy máu, chia rẽ Tăng đoàn và nhận một vị khác làm Đạo sư.</em></p></div>
   </div>
 </div>
 
@@ -922,29 +904,29 @@ try{
   <span class="stanza-num">14</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Kiñcāpi</span><span class="gloss">dù rằng</span></span>
+    <span class="token a"><span class="pali-w">Kiñcāpi</span><span class="gloss">dù cho</span></span>
     <span class="token b"><span class="pali-w">so</span><span class="gloss">vị ấy</span></span>
     <span class="token a"><span class="pali-w">ka<span class="r">mm</span>a</span><span class="gloss">nghiệp</span></span>
-    <span class="token b"><span class="pali-w">karoti</span><span class="gloss">tạo</span></span>
+    <span class="token b"><span class="pali-w">karoti</span><span class="gloss">làm</span></span>
     <span class="token a"><span class="pali-w">pāpakaṁ,</span><span class="gloss">ác</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">kāyena</span><span class="gloss">bằng thân</span></span>
-    <span class="token a"><span class="pali-w">vācā</span><span class="gloss">khẩu</span></span>
+    <span class="token a"><span class="pali-w">vācā</span><span class="gloss">bằng lời</span></span>
     <span class="token b"><span class="pali-w">uda</span><span class="gloss">hay</span></span>
-    <span class="token a"><span class="pali-w">cetasā</span><span class="gloss">ý</span></span>
+    <span class="token a"><span class="pali-w">cetasā</span><span class="gloss">bằng ý</span></span>
     <span class="token b"><span class="pali-w">vā,</span><span class="gloss">hoặc</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">a<span class="r">bh</span>abba</span><span class="gloss">không thể</span></span>
     <span class="token b"><span class="pali-w">so</span><span class="gloss">vị ấy</span></span>
-    <span class="token a"><span class="pali-w">ta<span class="r">ss</span>a</span><span class="gloss">điều đó</span></span>
+    <span class="token a"><span class="pali-w">ta<span class="r">ss</span>a</span><span class="gloss">việc ấy</span></span>
     <span class="token b"><span class="pali-w">paṭiccha·dāya,</span><span class="gloss">che giấu</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">a<span class="r">bh</span>abbatā</span><span class="gloss">sự không thể</span></span>
-    <span class="token b"><span class="pali-w">di<span class="r">ṭṭh</span>a·padassa</span><span class="gloss">của bậc đã thấy đạo</span></span>
-    <span class="token a"><span class="pali-w">vu<span class="r">tt</span>ā</span><span class="gloss">được nói đến</span></span>
+    <span class="token a"><span class="pali-w">a<span class="r">bh</span>abbatā</span><span class="gloss">sự không thể [che giấu] ấy</span></span>
+    <span class="token b"><span class="pali-w">di<span class="r">ṭṭh</span>a·padassa</span><span class="gloss">của người đã thấy Niết-bàn</span></span>
+    <span class="token a"><span class="pali-w">vu<span class="r">tt</span>ā</span><span class="gloss">đã được nói đến</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -954,14 +936,14 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Dù vị ấy có tạo nghiệp ác bằng thân, khẩu hay ý — vị ấy không thể che giấu điều đó. Sự không thể che giấu đó được nói đến như đặc tính của bậc đã thấy đạo. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Dù vị ấy có tạo nghiệp ác bằng thân, lời hay ý, vị ấy cũng không thể che giấu việc ấy. Người đã thấy Niết-bàn được nói là không thể che giấu lỗi mình đã phạm. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!<p><em>Chú giải giải thích diṭṭhapadassa là “của người đã thấy Niết-bàn” (diṭṭhanibbānapadassa).</em></p></div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -973,19 +955,19 @@ try{
   <span class="stanza-num">15</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Vana<span class="r">pp</span>agumbe</span><span class="gloss">như bụi cây trong rừng</span></span>
+    <span class="token a"><span class="pali-w">Vana<span class="r">pp</span>agumbe</span><span class="gloss">lùm cây trong rừng</span></span>
     <span class="token b"><span class="pali-w">yatha</span><span class="gloss">như</span></span>
-    <span class="token a"><span class="pali-w">phu<span class="r">ss</span>itagge,</span><span class="gloss">đang nở rộ đầu ngọn</span></span>
+    <span class="token a"><span class="pali-w">phu<span class="r">ss</span>itagge,</span><span class="gloss">nở hoa đầu cành</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">gimhānamāse</span><span class="gloss">vào tháng hè</span></span>
+    <span class="token b"><span class="pali-w">gimhānamāse</span><span class="gloss">trong tháng của mùa nóng</span></span>
     <span class="token a"><span class="pali-w">pa<span class="r">ṭh</span>ama·smiṁ</span><span class="gloss">đầu tiên</span></span>
-    <span class="token b"><span class="pali-w">gimhe,</span><span class="gloss">của mùa hạ</span></span>
+    <span class="token b"><span class="pali-w">gimhe,</span><span class="gloss">vào mùa hạ</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">tathūpamaṁ</span><span class="gloss">tương tự như vậy</span></span>
+    <span class="token a"><span class="pali-w">tathūpamaṁ</span><span class="gloss">ví như vậy</span></span>
     <span class="token b"><span class="pali-w">Dhamma·varaṁ</span><span class="gloss">Pháp tối thắng</span></span>
-    <span class="token a"><span class="pali-w">adesayi,</span><span class="gloss">đã giảng dạy</span></span>
+    <span class="token a"><span class="pali-w">adesayi,</span><span class="gloss">Ngài đã thuyết giảng</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">Ni<span class="r">bb</span>āna·gāmiṁ</span><span class="gloss">dẫn đến Niết-bàn</span></span>
@@ -995,19 +977,19 @@ try{
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">Idampi</span><span class="gloss">đây cũng là</span></span>
-    <span class="token b"><span class="pali-w">Buddhe</span><span class="gloss">nơi Phật</span></span>
+    <span class="token b"><span class="pali-w">Buddhe</span><span class="gloss">nơi đức Phật</span></span>
     <span class="token a"><span class="pali-w">ratanaṁ</span><span class="gloss">châu báu</span></span>
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Như bụi cây trong rừng đang nở rộ đầu ngọn vào tháng đầu mùa hạ — tương tự như vậy, Ngài đã giảng dạy Pháp tối thắng dẫn đến Niết-bàn, vì lợi ích tối thượng. Đây cũng là châu báu thù thắng nơi Phật. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Như lùm cây trong rừng nở hoa đầu cành vào tháng đầu tiên của mùa hạ, cũng ví như vậy, Ngài đã thuyết giảng Pháp tối thắng dẫn đến Niết-bàn, vì lợi ích tối thượng. Đây cũng là châu báu thù thắng nơi đức Phật. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <div class="stanza">
@@ -1017,29 +999,29 @@ try{
     <span class="token a"><span class="pali-w">Varo</span><span class="gloss">bậc tối thắng</span></span>
     <span class="token b"><span class="pali-w">vara<span class="r">ññ</span>ū</span><span class="gloss">bậc biết điều tối thắng</span></span>
     <span class="token a"><span class="pali-w">varado</span><span class="gloss">bậc ban điều tối thắng</span></span>
-    <span class="token b"><span class="pali-w">varāharo,</span><span class="gloss">bậc mang điều tối thắng đến</span></span>
+    <span class="token b"><span class="pali-w">varāharo,</span><span class="gloss">bậc mang đến điều tối thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">anu<span class="r">tt</span>aro</span><span class="gloss">vô thượng</span></span>
+    <span class="token a"><span class="pali-w">anu<span class="r">tt</span>aro</span><span class="gloss">bậc vô thượng</span></span>
     <span class="token b"><span class="pali-w">Dhamma·varaṁ</span><span class="gloss">Pháp tối thắng</span></span>
-    <span class="token a"><span class="pali-w">adesayi</span><span class="gloss">đã giảng dạy</span></span>
+    <span class="token a"><span class="pali-w">adesayi</span><span class="gloss">đã thuyết giảng</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">Idampi</span><span class="gloss">đây cũng là</span></span>
-    <span class="token b"><span class="pali-w">Buddhe</span><span class="gloss">nơi Phật</span></span>
+    <span class="token b"><span class="pali-w">Buddhe</span><span class="gloss">nơi đức Phật</span></span>
     <span class="token a"><span class="pali-w">ratanaṁ</span><span class="gloss">châu báu</span></span>
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca b"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca a"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Bậc tối thắng, bậc biết điều tối thắng, bậc ban điều tối thắng, bậc mang điều tối thắng đến — bậc vô thượng đã giảng dạy Pháp tối thắng. Đây cũng là châu báu thù thắng nơi Phật. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Bậc tối thắng, biết điều tối thắng, ban điều tối thắng, mang đến điều tối thắng; bậc vô thượng đã thuyết giảng Pháp tối thắng. Đây cũng là châu báu thù thắng nơi đức Phật. Nhờ lời chân thật này, mong được an lành!</div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -1052,24 +1034,24 @@ try{
 
   <div class="iline">
     <span class="token a"><span class="pali-w">Khīṇaṁ</span><span class="gloss">đã đoạn tận</span></span>
-    <span class="token b"><span class="pali-w">purāṇaṁ</span><span class="gloss">nghiệp cũ</span></span>
-    <span class="token a"><span class="pali-w">nava</span><span class="gloss">mới</span></span>
-    <span class="token b"><span class="pali-w">na<span class="r">tth</span>i·sambhavaṁ,</span><span class="gloss">không còn tái sinh</span></span>
+    <span class="token b"><span class="pali-w">purāṇaṁ</span><span class="gloss">(nghiệp) cũ</span></span>
+    <span class="token a"><span class="pali-w">nava</span><span class="gloss">(nghiệp) mới</span></span>
+    <span class="token b"><span class="pali-w">na<span class="r">tth</span>i·sambhavaṁ,</span><span class="gloss">không còn khả năng sinh quả về sau</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">vira<span class="r">tt</span>a·ci<span class="r">tt</span>ā'yatike</span><span class="gloss">tâm ly tham đối với tương lai</span></span>
-    <span class="token b"><span class="pali-w">bhavasmiṁ,</span><span class="gloss">trong hữu</span></span>
+    <span class="token a"><span class="pali-w">vira<span class="r">tt</span>a·ci<span class="r">tt</span>ā'yatike</span><span class="gloss">tâm đã ly tham đối với … tương lai</span></span>
+    <span class="token b"><span class="pali-w">bhavasmiṁ,</span><span class="gloss">sự hiện hữu</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">te</span><span class="gloss">các vị ấy</span></span>
-    <span class="token b"><span class="pali-w">khīṇa·bījā</span><span class="gloss">hạt giống đã kiệt</span></span>
-    <span class="token a"><span class="pali-w">avirūḷhi·chandā,</span><span class="gloss">không còn ước muốn tăng trưởng</span></span>
+    <span class="token b"><span class="pali-w">khīṇa·bījā</span><span class="gloss">hạt giống đã tận</span></span>
+    <span class="token a"><span class="pali-w">avirūḷhi·chandā,</span><span class="gloss">không còn mong cầu tái hữu</span></span>
   </div>
   <div class="iline">
     <span class="token b"><span class="pali-w">ni<span class="r">bb</span>anti</span><span class="gloss">tịch diệt</span></span>
     <span class="token a"><span class="pali-w">dhīrā</span><span class="gloss">các bậc trí</span></span>
-    <span class="token b"><span class="pali-w">yathāyaṁ</span><span class="gloss">như</span></span>
-    <span class="token a"><span class="pali-w">padīpo</span><span class="gloss">ngọn đèn này</span></span>
+    <span class="token b"><span class="pali-w">yathāyaṁ</span><span class="gloss">như … này</span></span>
+    <span class="token a"><span class="pali-w">padīpo</span><span class="gloss">ngọn đèn</span></span>
     <span class="breath">◎</span>
   </div>
   <div class="iline">
@@ -1079,112 +1061,112 @@ try{
     <span class="token b"><span class="pali-w">paṇītaṁ:</span><span class="gloss">thù thắng</span></span>
   </div>
   <div class="iline">
-    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">do sự thật này</span></span>
-    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">bằng lời chân thật</span></span>
+    <span class="token sacca a"><span class="pali-w">etena</span><span class="gloss">bằng … này</span></span>
+    <span class="token sacca b"><span class="pali-w">saccena</span><span class="gloss">lời chân thật</span></span>
     <span class="token sacca a"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token sacca b"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Nghiệp cũ đã đoạn tận, không còn tái sinh mới, tâm ly tham đối với hữu trong tương lai — các bậc trí ấy, hạt giống đã kiệt, không còn ước muốn tăng trưởng, tịch diệt như ngọn đèn này. Đây cũng là châu báu thù thắng nơi Tăng. Do sự thật này, mong có được an lành!</div>
+  <div class="note">Nghiệp cũ đã tận, nghiệp mới không còn dẫn đến tái sinh. Tâm các vị đã ly tham đối với đời sau. Hạt giống đã tận, lòng mong cầu tái hữu không còn. Các bậc trí ấy tịch diệt như ngọn đèn này. Đây cũng là châu báu thù thắng nơi Tăng. Nhờ lời chân thật này, mong được an lành!<p><em>Theo chú giải, “nghiệp mới” là nghiệp đang làm trong hiện tại, như cúng dường Phật. Nghiệp ấy không còn cho quả về sau vì ái đã được đoạn trừ.</em></p></div>
 </div>
 
 <!-- ═══════════════════════════════
      KỆ 18–20 — KẾT
 ════════════════════════════════ -->
-<div class="section-label">Kết — Hồi hướng Tam Bảo — Kệ 18–20</div>
+<div class="section-label">Kết — Đảnh lễ Tam Bảo — Kệ 18–20</div>
 
 <div class="stanza refrain">
   <span class="stanza-num">18 — Buddhaṁ</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những gì ở đây</span></span>
+    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những … nào ở đây</span></span>
     <span class="token b"><span class="pali-w">bhūtāni</span><span class="gloss">chúng sinh</span></span>
     <span class="token a"><span class="pali-w">samāgatāni,</span><span class="gloss">đã tụ hội</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">thuộc địa giới</span></span>
+    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">ở trên mặt đất</span></span>
     <span class="token a"><span class="pali-w">vā</span><span class="gloss">hay</span></span>
-    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những gì</span></span>
+    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những vị nào</span></span>
     <span class="token a"><span class="pali-w">va</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">trên không trung</span></span>
+    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">giữa không trung</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">Như Lai</span></span>
-    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được trời người cúng dường</span></span>
+    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">bậc Như Lai</span></span>
+    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được chư thiên và loài người tôn kính</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">Buddhaṁ</span><span class="gloss">Phật</span></span>
-    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng con kính lễ</span></span>
+    <span class="token a"><span class="pali-w">Buddhaṁ</span><span class="gloss">đức Phật</span></span>
+    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng ta hãy đảnh lễ</span></span>
     <span class="token a"><span class="pali-w">—</span><span class="gloss"></span></span>
     <span class="token b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những chúng sinh đã tụ hội ở đây, dù thuộc địa giới hay không trung — chúng con kính lễ Đức Phật, Như Lai được trời người cúng dường. Mong có được an lành!</div>
+  <div class="note">Hỡi các chúng sinh đã tụ hội nơi đây, dù ở trên mặt đất hay giữa không trung, chúng ta hãy đảnh lễ đức Phật, bậc Như Lai được chư thiên và loài người tôn kính. Mong được an lành!</div>
 </div>
 
 <div class="stanza refrain">
   <span class="stanza-num">19 — Dhammaṁ</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những gì ở đây</span></span>
+    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những … nào ở đây</span></span>
     <span class="token b"><span class="pali-w">bhūtāni</span><span class="gloss">chúng sinh</span></span>
     <span class="token a"><span class="pali-w">samāgatāni,</span><span class="gloss">đã tụ hội</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">thuộc địa giới</span></span>
+    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">ở trên mặt đất</span></span>
     <span class="token a"><span class="pali-w">vā</span><span class="gloss">hay</span></span>
-    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những gì</span></span>
+    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những vị nào</span></span>
     <span class="token a"><span class="pali-w">va</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">trên không trung</span></span>
+    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">giữa không trung</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">Như Lai</span></span>
-    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được trời người cúng dường</span></span>
+    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">như thật (nói về Pháp)</span></span>
+    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được chư thiên và loài người tôn kính</span></span>
   </div>
   <div class="iline">
     <span class="token a"><span class="pali-w">Dhammaṁ</span><span class="gloss">Pháp</span></span>
-    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng con kính lễ</span></span>
+    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng ta hãy đảnh lễ</span></span>
     <span class="token a"><span class="pali-w">—</span><span class="gloss"></span></span>
     <span class="token b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những chúng sinh đã tụ hội ở đây, dù thuộc địa giới hay không trung — chúng con kính lễ Pháp, Như Lai được trời người cúng dường. Mong có được an lành!</div>
+  <div class="note">Hỡi các chúng sinh đã tụ hội nơi đây, dù ở trên mặt đất hay giữa không trung, chúng ta hãy đảnh lễ Pháp như thật, được chư thiên và loài người tôn kính. Mong được an lành!</div>
 </div>
 
 <div class="stanza refrain">
   <span class="stanza-num">20 — Saṁghaṁ</span>
 
   <div class="iline">
-    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những gì ở đây</span></span>
+    <span class="token a"><span class="pali-w">Yānīdha</span><span class="gloss">những … nào ở đây</span></span>
     <span class="token b"><span class="pali-w">bhūtāni</span><span class="gloss">chúng sinh</span></span>
     <span class="token a"><span class="pali-w">samāgatāni,</span><span class="gloss">đã tụ hội</span></span>
   </div>
   <div class="iline">
-    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">thuộc địa giới</span></span>
+    <span class="token b"><span class="pali-w">bhu<span class="r">mm</span>āni</span><span class="gloss">ở trên mặt đất</span></span>
     <span class="token a"><span class="pali-w">vā</span><span class="gloss">hay</span></span>
-    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những gì</span></span>
+    <span class="token b"><span class="pali-w">yāni</span><span class="gloss">những vị nào</span></span>
     <span class="token a"><span class="pali-w">va</span><span class="gloss">hoặc</span></span>
-    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">trên không trung</span></span>
+    <span class="token b"><span class="pali-w">anta·li<span class="r">kkh</span>e,</span><span class="gloss">giữa không trung</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">Như Lai</span></span>
-    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được trời người cúng dường</span></span>
+    <span class="token a"><span class="pali-w">Tathāgataṁ</span><span class="gloss">đã đi đúng đường (nói về Tăng)</span></span>
+    <span class="token b"><span class="pali-w">deva·manu<span class="r">ss</span>a·pūjitaṁ,</span><span class="gloss">được chư thiên và loài người tôn kính</span></span>
   </div>
   <div class="iline">
-    <span class="token a"><span class="pali-w">Saṁghaṁ</span><span class="gloss">Tăng</span></span>
-    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng con kính lễ</span></span>
+    <span class="token a"><span class="pali-w">Saṁghaṁ</span><span class="gloss">Tăng chúng</span></span>
+    <span class="token b"><span class="pali-w">nama<span class="r">ss</span>āma</span><span class="gloss">chúng ta hãy đảnh lễ</span></span>
     <span class="token a"><span class="pali-w">—</span><span class="gloss"></span></span>
     <span class="token b"><span class="pali-w">suva<span class="r">tth</span>i</span><span class="gloss">an lành</span></span>
-    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong có được</span></span>
+    <span class="token a"><span class="pali-w">hotu!</span><span class="gloss">mong được</span></span>
     <span class="breath">◎</span>
   </div>
 
-  <div class="note">Những chúng sinh đã tụ hội ở đây, dù thuộc địa giới hay không trung — chúng con kính lễ Tăng, Như Lai được trời người cúng dường. Mong có được an lành!</div>
+  <div class="note">Hỡi các chúng sinh đã tụ hội nơi đây, dù ở trên mặt đất hay giữa không trung, chúng ta hãy đảnh lễ Tăng chúng đã đi đúng đường, được chư thiên và loài người tôn kính. Mong được an lành!<p><em>Ở kệ 18, Tathāgataṁ là danh hiệu Như Lai của đức Phật. Ở kệ 19 và 20, cùng từ ấy lần lượt bổ nghĩa cho Pháp và Tăng, theo nghĩa “đã đi như thế” (tathā gato). Với Pháp, chú giải nói đến Đạo, vốn đi đến chỗ đoạn trừ phiền não, và Niết-bàn, được chứng ngộ đúng như thế. “Pháp như thật” là cách diễn ý ngắn gọn. Với Tăng, “đã đi đúng đường” nói đến con đường mà người thực hành vì lợi ích của chính mình cần đi.</em></p></div>
 </div>
 
 <!-- FOOTER -->
@@ -1193,18 +1175,20 @@ try{
   Đánh dấu theo hệ thống Pāḷi Chanting Markup Guidelines<br>
   <span style="color:var(--ca);font-weight:600">nâu</span> /
   <span style="color:var(--cb);font-weight:600">xanh lá</span> = cụm từ xen kẽ &nbsp;·&nbsp;
-  <span style="color:var(--cr);font-style:italic;font-weight:600">đỏ nghiêng</span> = phụ âm kép &nbsp;·&nbsp;
-  · = từ ghép &nbsp;·&nbsp;
-  <span style="color:var(--breath)">◎</span> = lấy hơi
+  <span style="color:var(--cr);font-style:italic;font-weight:600">đỏ</span> = phụ âm kép &nbsp;·&nbsp;
+  · = phân đoạn cho dễ đọc và ghi nhớ, không nhất thiết trùng với ranh giới ngữ pháp &nbsp;·&nbsp;
+  <span style="color:var(--breath)">◎</span> = lấy hơi &nbsp;·&nbsp; … = chỗ ghép nghĩa với từ bên cạnh
 </div>
 
 </div>
 
 <!-- Reader controls -->
-<div class="reader-controls" aria-label="Reader controls">
+<div class="reader-controls" role="group" lang="vi" aria-label="Điều khiển đọc">
   <button type="button" id="font-decrease" aria-label="Giảm cỡ chữ">A−</button>
   <button type="button" id="font-reset" aria-label="Reset cỡ chữ">A</button>
   <button type="button" id="font-increase" aria-label="Tăng cỡ chữ">A+</button>
+  <button type="button" id="toggle-vietnamese" aria-pressed="false" aria-label="Hiện bản dịch Việt" title="Hiện bản dịch Việt">V</button>
+  <button type="button" id="back-to-top" aria-label="Về đầu trang" title="Về đầu trang">↑</button>
 </div>
 
 <script>
@@ -1230,9 +1214,9 @@ try{
 
   function setTranslationVisible(showVietnamese){
     root.classList.toggle('translation-off', !showVietnamese);
-    if(toggle){
-      toggle.checked = showVietnamese;
-    }
+    toggle.setAttribute('aria-pressed', String(showVietnamese));
+    toggle.title = showVietnamese ? 'Ẩn bản dịch Việt' : 'Hiện bản dịch Việt';
+    toggle.setAttribute('aria-label', toggle.title);
   }
 
   var savedValue = null;
@@ -1250,14 +1234,26 @@ try{
     applyFont(savedFont, false);
   }
 
-  if(toggle){
-    toggle.addEventListener('change', function(){
-      setTranslationVisible(toggle.checked);
-      try{
-        localStorage.setItem(translationKey, String(toggle.checked));
-      }catch(error){}
+  toggle.addEventListener('click', function(){
+    // Keep the same Pāḷi line in view as the translations reflow.
+    var anchor = Array.from(document.querySelectorAll('.iline')).find(function(line){
+      return line.getBoundingClientRect().bottom > 0;
     });
-  }
+    var offset = anchor && anchor.getBoundingClientRect().top;
+    var show = root.classList.contains('translation-off');
+    setTranslationVisible(show);
+    if(anchor && window.scrollY > 0 && offset < window.innerHeight){
+      window.scrollBy({top:anchor.getBoundingClientRect().top - offset, behavior:'instant'});
+    }
+    try{
+      localStorage.setItem(translationKey, String(show));
+    }catch(error){}
+  });
+
+  document.getElementById('back-to-top').addEventListener('click', function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0, behavior:reduced ? 'instant' : 'smooth'});
+  });
 
   var decrease = document.getElementById('font-decrease');
   var reset = document.getElementById('font-reset');
